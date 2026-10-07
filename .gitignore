@@ -1,0 +1,24 @@
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Generated datasets, caches, and downloaded assets
+javanese_synthetic_dataset/
+javanese_synthetic_dataset_v2/
+real_javanese_cache.pkl
+javanese_fonts/
+
+# Model checkpoints and generated vocabularies
+models/
+*.pth
+*.pt
+*.ckpt
+vocab.json
+
+# Generated inference/training outputs
+ocr_result*.png
+*.log
+

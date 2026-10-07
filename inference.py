@@ -1,0 +1,281 @@
+import argparse
+import json
+import unicodedata
+from pathlib import Path
+
+import cv2
+import numpy as np
+import torch
+from PIL import Image, ImageDraw, ImageFont
+from torchvision import transforms
+
+
+IMAGE_HEIGHT = 64
+IMAGE_WIDTH = 512
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+
+class HubCRNN(torch.nn.Module):
+    def __init__(self, num_classes):
+        super().__init__()
+        self.crnn = torch.hub.load("baudm/parseq", "crnn", pretrained=False)
+        in_features = self.crnn.model.rnn[1].linear.in_features
+        self.crnn.model.rnn[1].linear = torch.nn.Linear(in_features, num_classes)
+
+    def forward(self, images):
+        features = self.crnn.model.cnn(images)
+        features = torch.nn.functional.adaptive_avg_pool2d(features, (1, None))
+        features = features.squeeze(2).permute(0, 2, 1)
+        logits = self.crnn.model.rnn(features)
+        return torch.nn.functional.log_softmax(logits, dim=2)
+
+
+# Practical default transliteration for common Javanese Unicode characters.
+# It is intentionally Latin-only so it can be rendered with ordinary fonts.
+AKSARA_BASE = {
+    "ꦏ": "ka", "ꦑ": "kha", "ꦒ": "ga", "ꦓ": "gha", "ꦔ": "nga",
+    "ꦕ": "ca", "ꦖ": "cha", "ꦗ": "ja", "ꦙ": "jha", "ꦚ": "nya",
+    "ꦛ": "ta", "ꦜ": "tha", "ꦝ": "da", "ꦞ": "dha", "ꦟ": "na",
+    "ꦠ": "ta", "ꦡ": "tha", "ꦢ": "da", "ꦣ": "dha", "ꦤ": "na",
+    "ꦥ": "pa", "ꦦ": "pha", "ꦧ": "ba", "ꦨ": "bha", "ꦩ": "ma",
+    "ꦪ": "ya", "ꦫ": "ra", "ꦭ": "la", "ꦮ": "wa", "ꦯ": "sha",
+    "ꦱ": "sa", "ꦲ": "ha", "ꦄ": "a", "ꦆ": "i", "ꦈ": "u",
+    "ꦌ": "e", "ꦎ": "o",
+}
+
+SANDHANGAN = {
+    "ꦶ": "i", "ꦷ": "ii", "ꦸ": "u", "ꦹ": "uu", "ꦺ": "e",
+    "ꦻ": "ai", "ꦼ": "ə", "ꦽ": "r", "ꦾ": "ya", "ꦿ": "ra",
+    "ꦁ": "ng", "ꦂ": "r", "ꦃ": "h", "ꦀ": "m",
+}
+
+PANGKON = "꧀"
+PUNCTUATION = {
+    "꧀": "",
+    "꧈": ",",
+    "꧉": ".",
+    "꧇": ":",
+}
+
+
+def transliterate(text):
+    """Convert common Javanese Unicode code points to readable Latin text."""
+    text = unicodedata.normalize("NFC", text)
+    output = []
+    pending = None
+    for char in text:
+        if char in AKSARA_BASE:
+            if pending is not None:
+                output.append(pending)
+            pending = AKSARA_BASE[char]
+        elif char in SANDHANGAN:
+            if pending is None:
+                output.append(SANDHANGAN[char])
+            else:
+                pending += SANDHANGAN[char]
+        elif char == PANGKON:
+            if pending is not None:
+                output.append(pending[:-1] if pending.endswith("a") else pending)
+                pending = None
+        elif char in PUNCTUATION:
+            if pending is not None:
+                output.append(pending)
+                pending = None
+            output.append(PUNCTUATION[char])
+        else:
+            if pending is not None:
+                output.append(pending)
+                pending = None
+            if char.isspace() or char.isascii():
+                output.append(char)
+    if pending is not None:
+        output.append(pending)
+    return " ".join("".join(output).split())
+
+
+def decode_predictions(predictions, idx_to_char):
+    indices = torch.argmax(predictions, dim=2)[0].tolist()
+    decoded = []
+    previous = -1
+    for index in indices:
+        if index != previous and index != 0:
+            decoded.append(idx_to_char.get(str(index), ""))
+        previous = index
+    return "".join(decoded)
+
+
+def load_model(model_path, vocab_path):
+    with open(vocab_path, encoding="utf-8") as file:
+        char_to_idx = json.load(file)
+    idx_to_char = {str(index): char for char, index in char_to_idx.items()}
+    model = HubCRNN(len(char_to_idx) + 1).to(DEVICE)
+    checkpoint = torch.load(model_path, map_location=DEVICE, weights_only=True)
+    model.load_state_dict(checkpoint["model_state"])
+    model.eval()
+    return model, idx_to_char
+
+
+def preprocess_crop(image):
+    """Prepare a crop without changing the appearance learned during training."""
+    if image.ndim == 3:
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    else:
+        gray = image.copy()
+
+    return np.asarray(gray, dtype=np.uint8)
+
+
+def recognize(model, idx_to_char, image):
+    """Recognize one preprocessed EasyOCR text-region crop with the CRNN."""
+    gray = preprocess_crop(image)
+    prepared = fit_line(gray)
+    rgb = cv2.cvtColor(prepared, cv2.COLOR_GRAY2RGB)
+    tensor = transforms.Compose(
+        [
+            transforms.ToTensor(),
+            transforms.Normalize(mean=[0.5] * 3, std=[0.5] * 3),
+        ]
+    )(Image.fromarray(rgb)).unsqueeze(0).to(DEVICE)
+    with torch.inference_mode():
+        prediction = model(tensor)
+    aksara_text = decode_predictions(prediction, idx_to_char)
+    return aksara_text, transliterate(aksara_text)
+
+
+def fit_line(gray):
+    """Resize a cropped line without stretching it, then pad to model dimensions."""
+    source_height, source_width = gray.shape[:2]
+    scale = min(IMAGE_HEIGHT / source_height, IMAGE_WIDTH / source_width)
+    resized_width = max(1, min(IMAGE_WIDTH, round(source_width * scale)))
+    resized_height = max(1, min(IMAGE_HEIGHT, round(source_height * scale)))
+    resized = cv2.resize(
+        gray, (resized_width, resized_height), interpolation=cv2.INTER_CUBIC
+    )
+    canvas = np.full((IMAGE_HEIGHT, IMAGE_WIDTH), 255, dtype=np.uint8)
+    y_offset = (IMAGE_HEIGHT - resized_height) // 2
+    x_offset = 0
+    canvas[y_offset : y_offset + resized_height, x_offset : x_offset + resized_width] = resized
+    return canvas
+
+
+def draw_label(image, box, text):
+    draw = ImageDraw.Draw(image)
+    x, y = box
+    font_size = max(20, min(48, image.width // 35))
+    try:
+        font = ImageFont.truetype("arial.ttf", font_size)
+    except OSError:
+        font = ImageFont.load_default()
+    left, top, right, bottom = draw.textbbox((x, y), text, font=font)
+    draw.rectangle((left, top, right + 4, bottom + 2), fill=(255, 255, 255))
+    draw.text((x + 2, y + 1), text, fill=(0, 0, 0), font=font)
+
+
+def prepare_detections(detections, image_shape):
+    """Keep EasyOCR regions independent for CRNN recognition."""
+    image_height, image_width = image_shape[:2]
+    candidates = []
+    for points, _detected_text, confidence in detections:
+        polygon = np.asarray(points, dtype=np.int32)
+        x, y, width, height = cv2.boundingRect(polygon)
+        if width < max(20, int(image_width * 0.015)):
+            continue
+        if height < max(12, int(image_height * 0.025)):
+            continue
+        candidates.append(
+            {
+                "x0": x,
+                "y0": y,
+                "x1": x + width,
+                "y1": y + height,
+                "confidence": confidence,
+            }
+        )
+
+    return sorted(candidates, key=lambda box: (box["y0"], box["x0"]))
+
+
+def annotate(image_path, output_path, model_path, vocab_path):
+    image = cv2.imread(str(image_path))
+    if image is None:
+        raise FileNotFoundError(f"Could not read image: {image_path}")
+
+    try:
+        import easyocr
+    except ImportError as error:
+        raise RuntimeError(
+            "EasyOCR is required for text-region detection. Install it with: "
+            "D:\\anaconda3\\envs\\deeplearning\\python.exe -m pip install easyocr"
+        ) from error
+
+    model, idx_to_char = load_model(model_path, vocab_path)
+    reader = easyocr.Reader(["en"], gpu=DEVICE.type == "cuda")
+    detections = reader.readtext(image, detail=1, paragraph=False)
+    regions = prepare_detections(detections, image.shape)
+    canvas = Image.fromarray(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+    annotated_lines = []
+
+    if not regions:
+        raise RuntimeError(
+            "EasyOCR found no usable text regions. Try a tighter crop or improve image contrast."
+        )
+
+    for region_index, region in enumerate(regions, 1):
+        x0, y0 = region["x0"], region["y0"]
+        x1, y1 = region["x1"], region["y1"]
+        width, height = x1 - x0, y1 - y0
+        pad_x = max(5, int(width * 0.04))
+        pad_y = max(8, int(height * 0.20))
+        x0 = max(0, x0 - pad_x)
+        y0 = max(0, y0 - pad_y)
+        x1 = min(image.shape[1], x1 + pad_x)
+        y1 = min(image.shape[0], y1 + pad_y)
+
+        aksara_text, latin_text = recognize(model, idx_to_char, image[y0:y1, x0:x1])
+        annotated_lines.append(latin_text)
+
+        draw = ImageDraw.Draw(canvas)
+        draw.rectangle(
+            (x0, y0, x1, y1),
+            outline=(0, 180, 0),
+            width=3,
+        )
+        draw_label(canvas, (x0, max(0, y0 - 52)), latin_text or "[empty]")
+        print(
+            f"Region {region_index}: CRNN Aksara={aksara_text!r} | "
+            f"Latin={latin_text!r} | EasyOCR detector confidence={region['confidence']:.3f}"
+        )
+
+    print(f"CRNN Latin output: {' '.join(annotated_lines)}")
+
+    canvas.save(output_path)
+    print(f"Annotated image saved to: {output_path}")
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Run CRNN OCR with Latin annotations.")
+    parser.add_argument("--image", required=True, type=Path, help="Input image path.")
+    parser.add_argument(
+        "--model",
+        type=Path,
+        default=Path("models/best_aksara_jawa_final_v2.pth"),
+        help="Checkpoint path.",
+    )
+    parser.add_argument(
+        "--vocab",
+        type=Path,
+        default=Path("models/vocab_v2.json"),
+        help="Vocabulary JSON path.",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("ocr_result.png"),
+        help="Annotated output image path.",
+    )
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    args = parse_args()
+    annotate(args.image, args.output, args.model, args.vocab)
