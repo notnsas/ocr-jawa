@@ -242,19 +242,25 @@ def prepare_synthetic_v2(rebuild=False):
 
     rows = []
     for index in range(len(source_df)):
-        width_group = rng.choice(["short", "medium", "long"], p=[0.30, 0.40, 0.30])
+        width_group = rng.choice(
+            ["short", "medium", "full_line"], p=[0.30, 0.45, 0.25]
+        )
         if width_group == "short":
             target_width = int(rng.integers(45, 121))
         elif width_group == "medium":
             target_width = int(rng.integers(121, 281))
         else:
-            target_width = int(rng.integers(281, IMAGE_WIDTH - 8))
+            target_width = int(rng.integers(400, IMAGE_WIDTH - 8))
 
         font_size = int(rng.integers(42, 57))
         rendered, text = render_text_line(target_width, font_size, index * 17)
 
         # Preserve glyph proportions while varying the occupied height.
-        target_height = int(rng.integers(42, 61))
+        target_height = (
+            int(rng.integers(50, 61))
+            if width_group == "full_line"
+            else int(rng.integers(42, 61))
+        )
         source_height, source_width = rendered.shape[:2]
         scale = min(target_height / source_height, target_width / source_width)
         resized_width = max(1, round(source_width * scale))
