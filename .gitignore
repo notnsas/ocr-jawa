@@ -10,6 +10,7 @@ javanese_synthetic_dataset/
 javanese_synthetic_dataset_v2/
 real_javanese_cache.pkl
 javanese_fonts/
+manual_label_dataset_v1/
 
 # Model checkpoints and generated vocabularies
 models/
@@ -21,4 +22,3 @@ vocab.json
 # Generated inference/training outputs
 ocr_result*.png
 *.log
-

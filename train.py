@@ -90,6 +90,9 @@ SYNTH_V2_DIR = ROOT / "javanese_synthetic_dataset_v2"
 SYNTH_V2_IMG_DIR = SYNTH_V2_DIR / "images"
 SYNTH_V2_CSV = SYNTH_V2_DIR / "labels.csv"
 REAL_CACHE_PATH = ROOT / "real_javanese_cache.pkl"
+MANUAL_DATASET_DIR = ROOT / "manual_label_dataset_v1"
+MANUAL_LABELS_PATH = MANUAL_DATASET_DIR / "labels.csv"
+MANUAL_IMAGES_DIR = MANUAL_DATASET_DIR / "images"
 VOCAB_SAVE_PATH = MODEL_DIR / "vocab_v2.json"
 JAVANESE_FONT_PATH = ROOT / "javanese_fonts" / "NotoSansJavanese-Regular.ttf"
 REAL_ASPECT_MEAN = 9.28
@@ -715,11 +718,66 @@ def evaluate(model, dataloader, idx_to_char):
     return total_loss / len(dataloader), total_cer / len(dataloader)
 
 
+def load_manual_dataset():
+    if not MANUAL_LABELS_PATH.exists():
+        return [], []
+
+    manual_df = pd.read_csv(MANUAL_LABELS_PATH, encoding="utf-8-sig").fillna("")
+    manual_images = []
+    manual_texts = []
+    missing_files = []
+    for row in manual_df.itertuples(index=False):
+        filename = str(row.filename).strip()
+        text = unicodedata.normalize("NFC", str(row.text))
+        image_path = MANUAL_IMAGES_DIR / filename
+        if not image_path.exists():
+            missing_files.append(filename)
+            continue
+        if not text.strip():
+            print(f"Skipping manually labeled image with empty text: {image_path}")
+            continue
+        try:
+            with Image.open(image_path) as image:
+                manual_images.append(image.convert("RGB").copy())
+            manual_texts.append(text)
+        except (OSError, ValueError) as error:
+            print(f"Skipping unreadable manually labeled image {image_path}: {error}")
+
+    if missing_files:
+        print(
+            f"Warning: {len(missing_files)} manual label rows have no image: "
+            + ", ".join(missing_files)
+        )
+    print(f"Loaded {len(manual_images)} manually labeled real images.")
+    return manual_images, manual_texts
+
+
+def save_real_cache(image_list, text_list):
+    with open(REAL_CACHE_PATH, "wb") as file:
+        pickle.dump(
+            {
+                "images": image_list,
+                "texts": text_list,
+                "manual_data_included": True,
+            },
+            file,
+            protocol=pickle.HIGHEST_PROTOCOL,
+        )
+
+
 def preload_real_dataset(rebuild=False):
     if REAL_CACHE_PATH.exists() and not rebuild:
         print(f"Loading cached real dataset: {REAL_CACHE_PATH}")
         with open(REAL_CACHE_PATH, "rb") as file:
-            return pickle.load(file)
+            cached = pickle.load(file)
+        if isinstance(cached, dict):
+            return cached["images"], cached["texts"]
+        image_list, text_list = cached
+        manual_images, manual_texts = load_manual_dataset()
+        image_list.extend(manual_images)
+        text_list.extend(manual_texts)
+        save_real_cache(image_list, text_list)
+        return image_list, text_list
 
     print("Loading NusaAksara dataset from Hugging Face...")
     ds = load_dataset("NusaAksara/NusaAksara", "default")
@@ -777,8 +835,10 @@ def preload_real_dataset(rebuild=False):
             if (i + 1) % 100 == 0:
                 print(f"Processed {i + 1}/{len(jav_ds)} images...")
 
-    with open(REAL_CACHE_PATH, "wb") as file:
-        pickle.dump((image_list, text_list), file, protocol=pickle.HIGHEST_PROTOCOL)
+    manual_images, manual_texts = load_manual_dataset()
+    image_list.extend(manual_images)
+    text_list.extend(manual_texts)
+    save_real_cache(image_list, text_list)
     print(f"✅ Successfully preloaded and cached {len(image_list)} images!")
     return image_list, text_list
 
@@ -905,9 +965,15 @@ def main():
         "persistent_workers": False,
     }
 
-    train_size = int(0.85 * len(image_list))
-    real_train_imgs, real_train_txt = image_list[:train_size], text_list[:train_size]
-    real_val_imgs, real_val_txt = image_list[train_size:], text_list[train_size:]
+    split_rng = np.random.default_rng(2026)
+    split_indices = split_rng.permutation(len(image_list))
+    train_size = int(0.85 * len(split_indices))
+    train_indices = split_indices[:train_size]
+    val_indices = split_indices[train_size:]
+    real_train_imgs = [image_list[index] for index in train_indices]
+    real_train_txt = [text_list[index] for index in train_indices]
+    real_val_imgs = [image_list[index] for index in val_indices]
+    real_val_txt = [text_list[index] for index in val_indices]
 
     real_train_dataset = NusaAksaraJavaneseDataset(
         real_train_imgs,
