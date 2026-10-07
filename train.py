@@ -252,17 +252,25 @@ def prepare_synthetic_v2(rebuild=False):
         else:
             target_width = int(rng.integers(400, IMAGE_WIDTH - 8))
 
-        font_size = int(rng.integers(42, 57))
+        font_size = int(
+            rng.integers(34, 47) if width_group == "full_line" else rng.integers(42, 57)
+        )
         rendered, text = render_text_line(target_width, font_size, index * 17)
 
         # Preserve glyph proportions while varying the occupied height.
-        target_height = (
-            int(rng.integers(50, 61))
-            if width_group == "full_line"
-            else int(rng.integers(42, 61))
-        )
+        is_full_line = width_group == "full_line"
+        target_height = int(rng.integers(50, 61)) if is_full_line else int(rng.integers(42, 61))
         source_height, source_width = rendered.shape[:2]
-        scale = min(target_height / source_height, target_width / source_width)
+        if is_full_line:
+            # Full-line examples must occupy the model canvas horizontally.
+            scale = (IMAGE_WIDTH - 4) / source_width
+            while source_height * scale > IMAGE_HEIGHT - 2 and font_size > 24:
+                font_size -= 2
+                rendered, text = render_text_line(target_width, font_size, index * 17)
+                source_height, source_width = rendered.shape[:2]
+                scale = (IMAGE_WIDTH - 4) / source_width
+        else:
+            scale = min(target_height / source_height, target_width / source_width)
         resized_width = max(1, round(source_width * scale))
         resized_height = max(1, round(source_height * scale))
         combined = cv2.resize(
@@ -270,9 +278,30 @@ def prepare_synthetic_v2(rebuild=False):
             (resized_width, resized_height),
             interpolation=cv2.INTER_AREA,
         )
+        if is_full_line and resized_height > IMAGE_HEIGHT - 2:
+            resized_height = IMAGE_HEIGHT - 2
+            combined = cv2.resize(
+                combined,
+                (resized_width, resized_height),
+                interpolation=cv2.INTER_AREA,
+            )
+        if is_full_line:
+            ink_columns = np.where(np.any(combined < 245, axis=0))[0]
+            if len(ink_columns) > 0:
+                combined = combined[:, ink_columns[0] : ink_columns[-1] + 1]
+                combined = cv2.resize(
+                    combined,
+                    (IMAGE_WIDTH - 4, combined.shape[0]),
+                    interpolation=cv2.INTER_AREA,
+                )
+                resized_width = IMAGE_WIDTH - 4
+                resized_height = combined.shape[0]
 
         canvas = np.full((IMAGE_HEIGHT, IMAGE_WIDTH), 255, dtype=np.uint8)
-        left_margin = int(rng.integers(0, min(13, IMAGE_WIDTH - resized_width + 1)))
+        if is_full_line:
+            left_margin = max(0, (IMAGE_WIDTH - resized_width) // 2)
+        else:
+            left_margin = int(rng.integers(0, min(13, IMAGE_WIDTH - resized_width + 1)))
         top_margin = (IMAGE_HEIGHT - resized_height) // 2
         right_edge = min(IMAGE_WIDTH, left_margin + resized_width)
         canvas[
