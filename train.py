@@ -885,15 +885,25 @@ def main():
         IMAGE_WIDTH,
         apply_aug=True,
     )
-    loader_workers = 0 if args.stage2_only else DATA_LOADER_WORKERS
-    loader_kwargs = {
+    synth_loader_workers = 0 if args.stage2_only else DATA_LOADER_WORKERS
+    synth_loader_kwargs = {
         "batch_size": BATCH_SIZE,
         "collate_fn": collate_fn,
         "pin_memory": device.type == "cuda",
-        "num_workers": loader_workers,
-        "persistent_workers": loader_workers > 0,
+        "num_workers": synth_loader_workers,
+        "persistent_workers": synth_loader_workers > 0,
     }
-    synth_loader = DataLoader(synth_dataset, shuffle=True, **loader_kwargs)
+    synth_loader = DataLoader(synth_dataset, shuffle=True, **synth_loader_kwargs)
+
+    # Real samples are cached PIL images. On Windows, spawned workers pickle
+    # those images and import NumPy/OpenCV again, which can exhaust memory.
+    real_loader_kwargs = {
+        "batch_size": BATCH_SIZE,
+        "collate_fn": collate_fn,
+        "pin_memory": device.type == "cuda",
+        "num_workers": 0,
+        "persistent_workers": False,
+    }
 
     train_size = int(0.85 * len(image_list))
     real_train_imgs, real_train_txt = image_list[:train_size], text_list[:train_size]
@@ -916,8 +926,12 @@ def main():
         apply_aug=False,
     )
 
-    real_train_loader = DataLoader(real_train_dataset, shuffle=True, **loader_kwargs)
-    real_val_loader = DataLoader(real_val_dataset, shuffle=False, **loader_kwargs)
+    real_train_loader = DataLoader(
+        real_train_dataset, shuffle=True, **real_loader_kwargs
+    )
+    real_val_loader = DataLoader(
+        real_val_dataset, shuffle=False, **real_loader_kwargs
+    )
     real_finetune_dataset = NusaAksaraJavaneseDataset(
         real_train_imgs,
         real_train_txt,
@@ -928,7 +942,7 @@ def main():
         aug_transform=real_finetune_transform,
     )
     real_finetune_loader = DataLoader(
-        real_finetune_dataset, shuffle=True, **loader_kwargs
+        real_finetune_dataset, shuffle=True, **real_loader_kwargs
     )
     print(f"-> Dataloaders setup in {time.time() - t0:.2f}s")
 
