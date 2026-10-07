@@ -1,0 +1,304 @@
+"""Two-phase partial-unfreeze training for the Aksara Jawa CRNN."""
+
+import argparse
+import json
+import pickle
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import torch
+from torch.utils.data import DataLoader
+
+import train as base
+
+
+ROOT = Path(__file__).resolve().parent
+MODEL_DIR = ROOT / "models"
+SYNTH_CHECKPOINT = MODEL_DIR / "checkpoint_synthetic_partial_v2.pth"
+REAL_CHECKPOINT = MODEL_DIR / "best_aksara_jawa_partial_v2.pth"
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Fine-tune Aksara Jawa CRNN on synthetic data, then real data."
+    )
+    parser.add_argument("--synthetic-epochs", type=int, default=40)
+    parser.add_argument("--real-epochs", type=int, default=100)
+    parser.add_argument(
+        "--unfreeze-blocks",
+        type=int,
+        default=4,
+        choices=(3, 4, 5),
+        help="Number of final CNN stages to unfreeze in both phases.",
+    )
+    parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument("--learning-rate", type=float, default=2e-5)
+    parser.add_argument("--real-learning-rate", type=float, default=1e-5)
+    parser.add_argument("--rebuild-data", action="store_true")
+    parser.add_argument("--start-from-pretrained", action="store_true")
+    return parser.parse_args()
+
+
+def load_vocab(real_texts):
+    char_to_idx, idx_to_char, num_classes = base.build_or_load_vocab(
+        base.SYNTH_CSV, real_texts
+    )
+    return char_to_idx, idx_to_char, num_classes
+
+
+def load_cached_real_parts(rebuild):
+    try:
+        base.preload_real_dataset(rebuild=rebuild)
+    except UnicodeEncodeError:
+        # The cache is written before its completion marker; cp1252 terminals
+        # can fail only while printing that Unicode marker.
+        if not base.REAL_CACHE_PATH.exists():
+            raise
+    with open(base.REAL_CACHE_PATH, "rb") as file:
+        cached = pickle.load(file)
+
+    if not isinstance(cached, dict):
+        raise RuntimeError(
+            "The real-data cache has the old format. Run with --rebuild-data first."
+        )
+
+    images = cached["images"]
+    texts = cached["texts"]
+    manual_count = len(cached.get("manual_files", []))
+    if manual_count > len(images):
+        raise RuntimeError("Manual-data count in cache exceeds cached image count.")
+
+    if manual_count:
+        return (
+            images[:-manual_count],
+            texts[:-manual_count],
+            images[-manual_count:],
+            texts[-manual_count:],
+        )
+    return images, texts, [], []
+
+
+def configure_partial_unfreeze(model, block_count):
+    """Freeze early CNN stages; keep the final N stages and RNN trainable."""
+    cnn = model.crnn.model.cnn
+    stage_names = [
+        {"conv0", "relu0", "pooling0"},
+        {"conv1", "relu1", "pooling1"},
+        {"conv2", "batchnorm2", "relu2", "conv3", "relu3", "pooling2"},
+        {"conv4", "batchnorm4", "relu4", "conv5", "relu5", "pooling3"},
+        {"conv6", "batchnorm6", "relu6"},
+    ]
+    trainable_names = set().union(*stage_names[-block_count:])
+    for name, module in cnn.named_children():
+        trainable = name in trainable_names
+        for parameter in module.parameters():
+            parameter.requires_grad = trainable
+
+    for parameter in model.crnn.model.rnn.parameters():
+        parameter.requires_grad = True
+
+    trainable_cnn = sum(
+        parameter.numel()
+        for parameter in cnn.parameters()
+        if parameter.requires_grad
+    )
+    total_cnn = sum(parameter.numel() for parameter in cnn.parameters())
+    print(
+        f"Trainable CNN stages: last {block_count}/5 | "
+        f"CNN parameters: {trainable_cnn:,}/{total_cnn:,}"
+    )
+
+
+def load_model_weights(model, checkpoint_path, start_from_pretrained):
+    if start_from_pretrained or not checkpoint_path.exists():
+        if checkpoint_path.exists():
+            print("Ignoring previous partial checkpoint; starting from Parseq weights.")
+        else:
+            print("Starting from pretrained Parseq weights.")
+        return
+
+    checkpoint = torch.load(
+        checkpoint_path, map_location=base.device, weights_only=True
+    )
+    model.load_state_dict(checkpoint["model_state"])
+    print(f"Loaded partial-training checkpoint: {checkpoint_path}")
+
+
+def make_loader(images, texts, char_to_idx, batch_size, apply_aug):
+    dataset = base.NusaAksaraJavaneseDataset(
+        images,
+        texts,
+        char_to_idx,
+        base.IMAGE_HEIGHT,
+        base.IMAGE_WIDTH,
+        apply_aug=apply_aug,
+    )
+    return DataLoader(
+        dataset,
+        batch_size=batch_size,
+        shuffle=apply_aug,
+        collate_fn=base.collate_fn,
+        pin_memory=base.device.type == "cuda",
+        num_workers=0,
+        persistent_workers=False,
+    )
+
+
+def load_synthetic_samples():
+    if not base.SYNTH_V2_CSV.exists():
+        raise FileNotFoundError(
+            f"Missing synthetic dataset: {base.SYNTH_V2_CSV}. "
+            "Run train.py --rebuild-v2-data first."
+        )
+    frame = pd.read_csv(base.SYNTH_V2_CSV, encoding="utf-8-sig")
+    images = [
+        str(base.SYNTH_V2_IMG_DIR / filename) for filename in frame["filename"]
+    ]
+    return images, frame["text"].astype(str).tolist()
+
+
+def train_phase(
+    model,
+    loader,
+    optimizer,
+    idx_to_char,
+    epochs,
+    checkpoint_path,
+    scheduler_metric="train",
+    validation_loader=None,
+):
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
+        optimizer,
+        mode="min",
+        factor=0.5,
+        patience=3,
+        threshold=0.001,
+        min_lr=1e-7,
+    )
+    best_metric = float("inf")
+    for epoch in range(1, epochs + 1):
+        loss, train_cer = base.train_one_epoch(
+            model, loader, optimizer, idx_to_char, f"Partial phase - Epoch {epoch}"
+        )
+        if validation_loader is None:
+            metric = train_cer
+            val_cer = None
+        else:
+            _, val_cer = base.evaluate(model, validation_loader, idx_to_char)
+            metric = val_cer
+        scheduler.step(metric)
+        current_lr = optimizer.param_groups[0]["lr"]
+        message = (
+            f"Epoch {epoch:03d} | Loss: {loss:.4f} | Train CER: {train_cer:.4f}"
+        )
+        if val_cer is not None:
+            message += f" | Val CER: {val_cer:.4f}"
+        print(message + f" | LR: {current_lr:.2e}")
+
+        if metric < best_metric:
+            best_metric = metric
+            torch.save(
+                {
+                    "epoch": epoch,
+                    "best_cer": best_metric,
+                    "model_state": model.state_dict(),
+                    "optimizer_state": optimizer.state_dict(),
+                    "scheduler_state": scheduler.state_dict(),
+                },
+                checkpoint_path,
+            )
+
+
+def main():
+    args = parse_args()
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    base.prepare_synthetic_v2(rebuild=args.rebuild_data)
+    real_train_images, real_train_texts, manual_images, manual_texts = (
+        load_cached_real_parts(rebuild=args.rebuild_data)
+    )
+    all_real_texts = real_train_texts + manual_texts
+    _, _, num_classes = load_vocab(all_real_texts)
+    with open(base.VOCAB_SAVE_PATH, encoding="utf-8") as file:
+        char_to_idx = json.load(file)
+    idx_to_char = {int(index): char for char, index in char_to_idx.items()}
+
+    model = base.HubCRNN(num_classes=num_classes).to(base.device)
+    load_model_weights(model, SYNTH_CHECKPOINT, args.start_from_pretrained)
+    configure_partial_unfreeze(model, args.unfreeze_blocks)
+
+    synth_images, synth_texts = load_synthetic_samples()
+    synthetic_loader = make_loader(
+        synth_images, synth_texts, char_to_idx, args.batch_size, apply_aug=True
+    )
+    real_train_images = real_train_images + manual_images
+    real_train_texts = real_train_texts + manual_texts
+
+    split_rng = np.random.default_rng(2026)
+    indices = split_rng.permutation(len(real_train_images))
+    # Manual samples are appended after the real split and never enter validation.
+    manual_start = len(real_train_images) - len(manual_images)
+    nusa_indices = indices[indices < manual_start]
+    train_count = int(0.85 * len(nusa_indices))
+    nusa_train_indices = nusa_indices[:train_count]
+    nusa_val_indices = nusa_indices[train_count:]
+    manual_indices = indices[indices >= manual_start]
+    train_indices = np.concatenate([nusa_train_indices, manual_indices])
+    val_indices = nusa_val_indices
+    real_train_loader = make_loader(
+        [real_train_images[i] for i in train_indices],
+        [real_train_texts[i] for i in train_indices],
+        char_to_idx,
+        args.batch_size,
+        apply_aug=True,
+    )
+    real_val_loader = make_loader(
+        [real_train_images[i] for i in val_indices],
+        [real_train_texts[i] for i in val_indices],
+        char_to_idx,
+        args.batch_size,
+        apply_aug=False,
+    )
+    print(
+        f"Real split: train={len(train_indices)} including manual={len(manual_indices)}; "
+        f"validation={len(val_indices)} NusaAksara-only."
+    )
+
+    synthetic_optimizer = torch.optim.AdamW(
+        [p for p in model.parameters() if p.requires_grad],
+        lr=args.learning_rate,
+        weight_decay=1e-4,
+    )
+    print("\nPHASE 1: Synthetic partial fine-tuning")
+    train_phase(
+        model,
+        synthetic_loader,
+        synthetic_optimizer,
+        idx_to_char,
+        args.synthetic_epochs,
+        SYNTH_CHECKPOINT,
+    )
+    load_model_weights(model, SYNTH_CHECKPOINT, start_from_pretrained=False)
+    configure_partial_unfreeze(model, args.unfreeze_blocks)
+
+    real_optimizer = torch.optim.AdamW(
+        [p for p in model.parameters() if p.requires_grad],
+        lr=args.real_learning_rate,
+        weight_decay=1e-4,
+    )
+    print("\nPHASE 2: Real partial fine-tuning")
+    train_phase(
+        model,
+        real_train_loader,
+        real_optimizer,
+        idx_to_char,
+        args.real_epochs,
+        REAL_CHECKPOINT,
+        validation_loader=real_val_loader,
+    )
+    print(f"Best synthetic checkpoint: {SYNTH_CHECKPOINT}")
+    print(f"Best real checkpoint: {REAL_CHECKPOINT}")
+
+
+if __name__ == "__main__":
+    main()
