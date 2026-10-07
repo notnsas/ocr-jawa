@@ -33,8 +33,10 @@ def parse_args():
         help="Number of final CNN stages to unfreeze in both phases.",
     )
     parser.add_argument("--batch-size", type=int, default=64)
-    parser.add_argument("--learning-rate", type=float, default=2e-5)
-    parser.add_argument("--real-learning-rate", type=float, default=1e-5)
+    parser.add_argument("--cnn-learning-rate", type=float, default=2e-5)
+    parser.add_argument("--head-learning-rate", type=float, default=3e-4)
+    parser.add_argument("--real-cnn-learning-rate", type=float, default=1e-5)
+    parser.add_argument("--real-head-learning-rate", type=float, default=1e-4)
     parser.add_argument("--rebuild-data", action="store_true")
     parser.add_argument("--start-from-pretrained", action="store_true")
     return parser.parse_args()
@@ -158,6 +160,26 @@ def load_synthetic_samples():
     return images, frame["text"].astype(str).tolist()
 
 
+def make_optimizer(model, cnn_lr, head_lr):
+    cnn_parameters = [
+        parameter
+        for parameter in model.crnn.model.cnn.parameters()
+        if parameter.requires_grad
+    ]
+    head_parameters = [
+        parameter
+        for parameter in model.crnn.model.rnn.parameters()
+        if parameter.requires_grad
+    ]
+    return torch.optim.AdamW(
+        [
+            {"params": cnn_parameters, "lr": cnn_lr},
+            {"params": head_parameters, "lr": head_lr},
+        ],
+        weight_decay=1e-4,
+    )
+
+
 def train_phase(
     model,
     loader,
@@ -165,8 +187,8 @@ def train_phase(
     idx_to_char,
     epochs,
     checkpoint_path,
-    scheduler_metric="train",
     validation_loader=None,
+    monitor="loss",
 ):
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
         optimizer,
@@ -182,13 +204,16 @@ def train_phase(
             model, loader, optimizer, idx_to_char, f"Partial phase - Epoch {epoch}"
         )
         if validation_loader is None:
-            metric = train_cer
+            val_loss = None
             val_cer = None
+            metric = loss if monitor == "loss" else train_cer
         else:
-            _, val_cer = base.evaluate(model, validation_loader, idx_to_char)
-            metric = val_cer
+            val_loss, val_cer = base.evaluate(model, validation_loader, idx_to_char)
+            metric = val_loss if monitor == "loss" else val_cer
         scheduler.step(metric)
-        current_lr = optimizer.param_groups[0]["lr"]
+        current_lr = "/".join(
+            f"{group['lr']:.2e}" for group in optimizer.param_groups
+        )
         message = (
             f"Epoch {epoch:03d} | Loss: {loss:.4f} | Train CER: {train_cer:.4f}"
         )
@@ -201,7 +226,7 @@ def train_phase(
             torch.save(
                 {
                     "epoch": epoch,
-                    "best_cer": best_metric,
+                    "best_metric": best_metric,
                     "model_state": model.state_dict(),
                     "optimizer_state": optimizer.state_dict(),
                     "scheduler_state": scheduler.state_dict(),
@@ -264,10 +289,10 @@ def main():
         f"validation={len(val_indices)} NusaAksara-only."
     )
 
-    synthetic_optimizer = torch.optim.AdamW(
-        [p for p in model.parameters() if p.requires_grad],
-        lr=args.learning_rate,
-        weight_decay=1e-4,
+    synthetic_optimizer = make_optimizer(
+        model,
+        cnn_lr=args.cnn_learning_rate,
+        head_lr=args.head_learning_rate,
     )
     print("\nPHASE 1: Synthetic partial fine-tuning")
     train_phase(
@@ -277,14 +302,15 @@ def main():
         idx_to_char,
         args.synthetic_epochs,
         SYNTH_CHECKPOINT,
+        monitor="loss",
     )
     load_model_weights(model, SYNTH_CHECKPOINT, start_from_pretrained=False)
     configure_partial_unfreeze(model, args.unfreeze_blocks)
 
-    real_optimizer = torch.optim.AdamW(
-        [p for p in model.parameters() if p.requires_grad],
-        lr=args.real_learning_rate,
-        weight_decay=1e-4,
+    real_optimizer = make_optimizer(
+        model,
+        cnn_lr=args.real_cnn_learning_rate,
+        head_lr=args.real_head_learning_rate,
     )
     print("\nPHASE 2: Real partial fine-tuning")
     train_phase(
@@ -295,6 +321,7 @@ def main():
         args.real_epochs,
         REAL_CHECKPOINT,
         validation_loader=real_val_loader,
+        monitor="cer",
     )
     print(f"Best synthetic checkpoint: {SYNTH_CHECKPOINT}")
     print(f"Best real checkpoint: {REAL_CHECKPOINT}")
