@@ -752,13 +752,24 @@ def load_manual_dataset():
     return manual_images, manual_texts
 
 
-def save_real_cache(image_list, text_list):
+def manual_dataset_signature():
+    if not MANUAL_LABELS_PATH.exists():
+        return []
+    manual_df = pd.read_csv(MANUAL_LABELS_PATH, encoding="utf-8-sig").fillna("")
+    return [
+        str(filename).strip()
+        for filename in manual_df["filename"]
+        if (MANUAL_IMAGES_DIR / str(filename).strip()).exists()
+    ]
+
+
+def save_real_cache(image_list, text_list, manual_files=None):
     with open(REAL_CACHE_PATH, "wb") as file:
         pickle.dump(
             {
                 "images": image_list,
                 "texts": text_list,
-                "manual_data_included": True,
+                "manual_files": manual_files or [],
             },
             file,
             protocol=pickle.HIGHEST_PROTOCOL,
@@ -771,13 +782,18 @@ def preload_real_dataset(rebuild=False):
         with open(REAL_CACHE_PATH, "rb") as file:
             cached = pickle.load(file)
         if isinstance(cached, dict):
-            return cached["images"], cached["texts"]
-        image_list, text_list = cached
-        manual_images, manual_texts = load_manual_dataset()
-        image_list.extend(manual_images)
-        text_list.extend(manual_texts)
-        save_real_cache(image_list, text_list)
-        return image_list, text_list
+            current_manual_files = manual_dataset_signature()
+            if cached.get("manual_files") == current_manual_files:
+                return cached["images"], cached["texts"]
+            print("Manual dataset changed; rebuilding the real-data cache.")
+        else:
+            current_manual_files = manual_dataset_signature()
+            image_list, text_list = cached
+            manual_images, manual_texts = load_manual_dataset()
+            image_list.extend(manual_images)
+            text_list.extend(manual_texts)
+            save_real_cache(image_list, text_list, current_manual_files)
+            return image_list, text_list
 
     print("Loading NusaAksara dataset from Hugging Face...")
     ds = load_dataset("NusaAksara/NusaAksara", "default")
@@ -838,7 +854,7 @@ def preload_real_dataset(rebuild=False):
     manual_images, manual_texts = load_manual_dataset()
     image_list.extend(manual_images)
     text_list.extend(manual_texts)
-    save_real_cache(image_list, text_list)
+    save_real_cache(image_list, text_list, manual_dataset_signature())
     print(f"✅ Successfully preloaded and cached {len(image_list)} images!")
     return image_list, text_list
 
