@@ -219,7 +219,7 @@ def train_phase(
         )
         if val_cer is not None:
             message += f" | Val CER: {val_cer:.4f}"
-        print(message + f" | LR: {current_lr:.2e}")
+        print(message + f" | LR CNN/head: {current_lr}")
 
         if metric < best_metric:
             best_metric = metric
