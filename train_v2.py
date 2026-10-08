@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
+from matplotlib import pyplot as plt
 from torch.utils.data import DataLoader
 
 import train as base
@@ -47,6 +48,7 @@ def parse_args():
     parser.add_argument("--head-learning-rate", type=float, default=3e-4)
     parser.add_argument("--real-cnn-learning-rate", type=float, default=1e-5)
     parser.add_argument("--real-head-learning-rate", type=float, default=1e-4)
+    parser.add_argument("--plot-name", default="training_curves.png")
     parser.add_argument("--rebuild-data", action="store_true")
     parser.add_argument("--start-from-pretrained", action="store_true")
     return parser.parse_args()
@@ -176,7 +178,14 @@ def load_model_weights(model, checkpoint_path, start_from_pretrained):
     print(f"Loaded partial-training checkpoint: {checkpoint_path}")
 
 
-def make_loader(images, texts, char_to_idx, batch_size, apply_aug):
+def make_loader(
+    images,
+    texts,
+    char_to_idx,
+    batch_size,
+    apply_aug,
+    aug_transform=None,
+):
     dataset = base.NusaAksaraJavaneseDataset(
         images,
         texts,
@@ -184,6 +193,7 @@ def make_loader(images, texts, char_to_idx, batch_size, apply_aug):
         base.IMAGE_HEIGHT,
         base.IMAGE_WIDTH,
         apply_aug=apply_aug,
+        aug_transform=aug_transform or base.albu_transform,
     )
     return DataLoader(
         dataset,
@@ -194,6 +204,29 @@ def make_loader(images, texts, char_to_idx, batch_size, apply_aug):
         num_workers=0,
         persistent_workers=False,
     )
+
+
+def plot_training_history(histories, output_path):
+    phases = list(histories)
+    figure, axes = plt.subplots(1, 2, figsize=(14, 5))
+    for phase in phases:
+        history = histories[phase]
+        epochs = range(1, len(history["train_loss"]) + 1)
+        axes[0].plot(epochs, history["train_loss"], label=f"{phase} train")
+        axes[0].plot(epochs, history["val_loss"], "--", label=f"{phase} val")
+        axes[1].plot(epochs, history["train_cer"], label=f"{phase} train")
+        axes[1].plot(epochs, history["val_cer"], "--", label=f"{phase} val")
+
+    axes[0].set_title("CTC loss")
+    axes[1].set_title("Character error rate")
+    for axis in axes:
+        axis.set_xlabel("Epoch")
+        axis.grid(alpha=0.25)
+        axis.legend()
+    figure.tight_layout()
+    figure.savefig(output_path, dpi=150)
+    plt.close(figure)
+    print(f"Training curves saved to: {output_path}")
 
 
 def load_synthetic_samples():
@@ -248,6 +281,12 @@ def train_phase(
         min_lr=1e-7,
     )
     best_metric = float("inf")
+    history = {
+        "train_loss": [],
+        "val_loss": [],
+        "train_cer": [],
+        "val_cer": [],
+    }
     for epoch in range(1, epochs + 1):
         loss, train_cer = base.train_one_epoch(
             model, loader, optimizer, idx_to_char, f"Partial phase - Epoch {epoch}"
@@ -259,6 +298,10 @@ def train_phase(
         else:
             val_loss, val_cer = base.evaluate(model, validation_loader, idx_to_char)
             metric = val_loss if monitor == "loss" else val_cer
+        history["train_loss"].append(loss)
+        history["train_cer"].append(train_cer)
+        history["val_loss"].append(val_loss if val_loss is not None else float("nan"))
+        history["val_cer"].append(val_cer if val_cer is not None else float("nan"))
         scheduler.step(metric)
         current_lr = "/".join(
             f"{group['lr']:.2e}" for group in optimizer.param_groups
@@ -282,6 +325,7 @@ def train_phase(
                 },
                 checkpoint_path,
             )
+    return history
 
 
 def main():
@@ -311,8 +355,24 @@ def main():
         configure_exact_layer_unfreeze(model, args.unfreeze_layers)
 
     synth_images, synth_texts = load_synthetic_samples()
+    synth_split_rng = np.random.default_rng(2027)
+    synth_indices = synth_split_rng.permutation(len(synth_images))
+    synth_train_count = int(0.9 * len(synth_indices))
+    synth_train_indices = synth_indices[:synth_train_count]
+    synth_val_indices = synth_indices[synth_train_count:]
     synthetic_loader = make_loader(
-        synth_images, synth_texts, char_to_idx, args.batch_size, apply_aug=True
+        [synth_images[i] for i in synth_train_indices],
+        [synth_texts[i] for i in synth_train_indices],
+        char_to_idx,
+        args.batch_size,
+        apply_aug=True,
+    )
+    synthetic_val_loader = make_loader(
+        [synth_images[i] for i in synth_val_indices],
+        [synth_texts[i] for i in synth_val_indices],
+        char_to_idx,
+        args.batch_size,
+        apply_aug=False,
     )
     real_train_images = real_train_images + manual_images
     real_train_texts = real_train_texts + manual_texts
@@ -334,6 +394,7 @@ def main():
         char_to_idx,
         args.batch_size,
         apply_aug=True,
+        aug_transform=base.real_finetune_transform,
     )
     real_val_loader = make_loader(
         [real_train_images[i] for i in val_indices],
@@ -353,13 +414,15 @@ def main():
         head_lr=args.head_learning_rate,
     )
     print("\nPHASE 1: Synthetic partial fine-tuning")
-    train_phase(
+    histories = {}
+    histories["Synthetic"] = train_phase(
         model,
         synthetic_loader,
         synthetic_optimizer,
         idx_to_char,
         args.synthetic_epochs,
         SYNTH_CHECKPOINT,
+        validation_loader=synthetic_val_loader,
         monitor="loss",
     )
     load_model_weights(model, SYNTH_CHECKPOINT, start_from_pretrained=False)
@@ -374,7 +437,7 @@ def main():
         head_lr=args.real_head_learning_rate,
     )
     print("\nPHASE 2: Real partial fine-tuning")
-    train_phase(
+    histories["Real"] = train_phase(
         model,
         real_train_loader,
         real_optimizer,
@@ -384,6 +447,7 @@ def main():
         validation_loader=real_val_loader,
         monitor="cer",
     )
+    plot_training_history(histories, MODEL_DIR / args.plot_name)
     print(f"Best synthetic checkpoint: {SYNTH_CHECKPOINT}")
     print(f"Best real checkpoint: {REAL_CHECKPOINT}")
 
