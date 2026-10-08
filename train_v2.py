@@ -59,7 +59,7 @@ def parse_args():
     parser.add_argument(
         "--manual-repeat",
         type=int,
-        default=3,
+        default=1,
         help="Repeat manual training samples this many times; validation is never repeated.",
     )
     parser.add_argument("--plot-name", default="training_curves.png")
