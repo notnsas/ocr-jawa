@@ -19,6 +19,14 @@ MODEL_DIR = ROOT / "models" / "models_v2.1"
 SYNTH_CHECKPOINT = MODEL_DIR / "checkpoint_synthetic_partial_v2.pth"
 REAL_CHECKPOINT = MODEL_DIR / "best_aksara_jawa_partial_v2.pth"
 VOCAB_PATH = MODEL_DIR / "vocab_v2.json"
+LIGHT_REAL_TRANSFORM = base.A.Compose(
+    [
+        base.A.Lambda(image=base.replace_background, p=0.05),
+        base.A.Lambda(image=base.add_crumple_lighting, p=0.05),
+        base.A.GaussianBlur(blur_limit=3, p=0.03),
+        base.A.GaussNoise(var_limit=(2.0, 6.0), p=0.03),
+    ]
+)
 
 
 def parse_args():
@@ -48,6 +56,12 @@ def parse_args():
     parser.add_argument("--head-learning-rate", type=float, default=3e-4)
     parser.add_argument("--real-cnn-learning-rate", type=float, default=1e-5)
     parser.add_argument("--real-head-learning-rate", type=float, default=1e-4)
+    parser.add_argument(
+        "--manual-repeat",
+        type=int,
+        default=3,
+        help="Repeat manual training samples this many times; validation is never repeated.",
+    )
     parser.add_argument("--plot-name", default="training_curves.png")
     parser.add_argument("--rebuild-data", action="store_true")
     parser.add_argument("--start-from-pretrained", action="store_true")
@@ -330,6 +344,8 @@ def train_phase(
 
 def main():
     args = parse_args()
+    if args.manual_repeat < 1:
+        raise ValueError("--manual-repeat must be at least 1.")
     if args.unfreeze_layers is not None:
         global MODEL_DIR, SYNTH_CHECKPOINT, REAL_CHECKPOINT, VOCAB_PATH
         MODEL_DIR = ROOT / "models" / "models_v2.2"
@@ -386,6 +402,7 @@ def main():
     nusa_train_indices = nusa_indices[:train_count]
     nusa_val_indices = nusa_indices[train_count:]
     manual_indices = indices[indices >= manual_start]
+    manual_indices = np.repeat(manual_indices, args.manual_repeat)
     train_indices = np.concatenate([nusa_train_indices, manual_indices])
     val_indices = nusa_val_indices
     real_train_loader = make_loader(
@@ -394,7 +411,7 @@ def main():
         char_to_idx,
         args.batch_size,
         apply_aug=True,
-        aug_transform=base.real_finetune_transform,
+        aug_transform=LIGHT_REAL_TRANSFORM,
     )
     real_val_loader = make_loader(
         [real_train_images[i] for i in val_indices],
