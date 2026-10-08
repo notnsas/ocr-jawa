@@ -36,6 +36,12 @@ def parse_args():
             "10 CNN layers, in both phases."
         ),
     )
+    parser.add_argument(
+        "--unfreeze-layers",
+        type=int,
+        choices=(5, 10),
+        help="Unfreeze exactly the final N named CNN layers and freeze the rest.",
+    )
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--cnn-learning-rate", type=float, default=2e-5)
     parser.add_argument("--head-learning-rate", type=float, default=3e-4)
@@ -121,6 +127,36 @@ def configure_partial_unfreeze(model, block_count):
     total_cnn = sum(parameter.numel() for parameter in cnn.parameters())
     print(
         f"Trainable CNN scope: {trainable_description} | "
+        f"CNN parameters: {trainable_cnn:,}/{total_cnn:,}"
+    )
+
+
+def configure_exact_layer_unfreeze(model, layer_count):
+    """Freeze every CNN module except the final exact number of modules."""
+    cnn = model.crnn.model.cnn
+    layer_names = [name for name, _ in cnn.named_children()]
+    if layer_count > len(layer_names):
+        raise ValueError(
+            f"Cannot unfreeze {layer_count} CNN layers; model has only "
+            f"{len(layer_names)} named layers."
+        )
+    trainable_names = set(layer_names[-layer_count:])
+    for name, module in cnn.named_children():
+        trainable = name in trainable_names
+        for parameter in module.parameters():
+            parameter.requires_grad = trainable
+
+    for parameter in model.crnn.model.rnn.parameters():
+        parameter.requires_grad = True
+
+    trainable_cnn = sum(
+        parameter.numel()
+        for parameter in cnn.parameters()
+        if parameter.requires_grad
+    )
+    total_cnn = sum(parameter.numel() for parameter in cnn.parameters())
+    print(
+        f"Trainable CNN scope: exact last {layer_count} named layers | "
         f"CNN parameters: {trainable_cnn:,}/{total_cnn:,}"
     )
 
@@ -250,6 +286,12 @@ def train_phase(
 
 def main():
     args = parse_args()
+    if args.unfreeze_layers is not None:
+        global MODEL_DIR, SYNTH_CHECKPOINT, REAL_CHECKPOINT, VOCAB_PATH
+        MODEL_DIR = ROOT / "models" / "models_v2.2"
+        SYNTH_CHECKPOINT = MODEL_DIR / "checkpoint_synthetic_partial_v2.pth"
+        REAL_CHECKPOINT = MODEL_DIR / "best_aksara_jawa_partial_v2.pth"
+        VOCAB_PATH = MODEL_DIR / "vocab_v2.json"
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     base.prepare_synthetic_v2(rebuild=args.rebuild_data)
     real_train_images, real_train_texts, manual_images, manual_texts = (
@@ -263,7 +305,10 @@ def main():
 
     model = base.HubCRNN(num_classes=num_classes).to(base.device)
     load_model_weights(model, SYNTH_CHECKPOINT, args.start_from_pretrained)
-    configure_partial_unfreeze(model, args.unfreeze_blocks)
+    if args.unfreeze_layers is None:
+        configure_partial_unfreeze(model, args.unfreeze_blocks)
+    else:
+        configure_exact_layer_unfreeze(model, args.unfreeze_layers)
 
     synth_images, synth_texts = load_synthetic_samples()
     synthetic_loader = make_loader(
@@ -318,7 +363,10 @@ def main():
         monitor="loss",
     )
     load_model_weights(model, SYNTH_CHECKPOINT, start_from_pretrained=False)
-    configure_partial_unfreeze(model, args.unfreeze_blocks)
+    if args.unfreeze_layers is None:
+        configure_partial_unfreeze(model, args.unfreeze_blocks)
+    else:
+        configure_exact_layer_unfreeze(model, args.unfreeze_layers)
 
     real_optimizer = make_optimizer(
         model,
