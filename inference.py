@@ -63,34 +63,41 @@ def transliterate(text):
     text = unicodedata.normalize("NFC", text)
     output = []
     pending = None
+
+    def flush_pending():
+        nonlocal pending
+        if pending is not None:
+            output.append(pending)
+            pending = None
+
     for char in text:
         if char in AKSARA_BASE:
-            if pending is not None:
-                output.append(pending)
+            flush_pending()
             pending = AKSARA_BASE[char]
         elif char in SANDHANGAN:
             if pending is None:
                 output.append(SANDHANGAN[char])
             else:
-                pending += SANDHANGAN[char]
+                vowel = SANDHANGAN[char]
+                if vowel in {"i", "ii", "u", "uu", "e", "ai", "ə"}:
+                    pending = pending[:-1] + vowel
+                else:
+                    pending += vowel
         elif char == PANGKON:
             if pending is not None:
-                output.append(pending[:-1] if pending.endswith("a") else pending)
+                output.append(
+                    pending[:-1] if pending.endswith("a") else pending
+                )
                 pending = None
         elif char in PUNCTUATION:
-            if pending is not None:
-                output.append(pending)
-                pending = None
+            flush_pending()
             output.append(PUNCTUATION[char])
         else:
-            if pending is not None:
-                output.append(pending)
-                pending = None
+            flush_pending()
             if char.isspace() or char.isascii():
                 output.append(char)
-    if pending is not None:
-        output.append(pending)
-    return " ".join("".join(output).split())
+    flush_pending()
+    return "".join(output).strip()
 
 
 def decode_predictions(predictions, idx_to_char):
