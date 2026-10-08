@@ -14,9 +14,10 @@ import train as base
 
 
 ROOT = Path(__file__).resolve().parent
-MODEL_DIR = ROOT / "models"
+MODEL_DIR = ROOT / "models" / "models_v2.1"
 SYNTH_CHECKPOINT = MODEL_DIR / "checkpoint_synthetic_partial_v2.pth"
 REAL_CHECKPOINT = MODEL_DIR / "best_aksara_jawa_partial_v2.pth"
+VOCAB_PATH = MODEL_DIR / "vocab_v2.json"
 
 
 def parse_args():
@@ -29,8 +30,11 @@ def parse_args():
         "--unfreeze-blocks",
         type=int,
         default=4,
-        choices=(3, 4, 5),
-        help="Number of final CNN stages to unfreeze in both phases.",
+        choices=(3, 4, 5, 10),
+        help=(
+            "Unfreeze the final 3/4/5 logical CNN stages, or the final "
+            "10 CNN layers, in both phases."
+        ),
     )
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--cnn-learning-rate", type=float, default=2e-5)
@@ -46,6 +50,9 @@ def load_vocab(real_texts):
     char_to_idx, idx_to_char, num_classes = base.build_or_load_vocab(
         base.SYNTH_CSV, real_texts
     )
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    with open(VOCAB_PATH, "w", encoding="utf-8") as file:
+        json.dump(char_to_idx, file, ensure_ascii=False, indent=2)
     return char_to_idx, idx_to_char, num_classes
 
 
@@ -82,16 +89,22 @@ def load_cached_real_parts(rebuild):
 
 
 def configure_partial_unfreeze(model, block_count):
-    """Freeze early CNN stages; keep the final N stages and RNN trainable."""
+    """Freeze early CNN layers; keep the requested final layers trainable."""
     cnn = model.crnn.model.cnn
-    stage_names = [
-        {"conv0", "relu0", "pooling0"},
-        {"conv1", "relu1", "pooling1"},
-        {"conv2", "batchnorm2", "relu2", "conv3", "relu3", "pooling2"},
-        {"conv4", "batchnorm4", "relu4", "conv5", "relu5", "pooling3"},
-        {"conv6", "batchnorm6", "relu6"},
-    ]
-    trainable_names = set().union(*stage_names[-block_count:])
+    layer_names = [name for name, _ in cnn.named_children()]
+    if block_count == 10:
+        trainable_names = set(layer_names[-10:])
+        trainable_description = "last 10 CNN layers"
+    else:
+        stage_names = [
+            {"conv0", "relu0", "pooling0"},
+            {"conv1", "relu1", "pooling1"},
+            {"conv2", "batchnorm2", "relu2", "conv3", "relu3", "pooling2"},
+            {"conv4", "batchnorm4", "relu4", "conv5", "relu5", "pooling3"},
+            {"conv6", "batchnorm6", "relu6"},
+        ]
+        trainable_names = set().union(*stage_names[-block_count:])
+        trainable_description = f"last {block_count}/5 logical CNN stages"
     for name, module in cnn.named_children():
         trainable = name in trainable_names
         for parameter in module.parameters():
@@ -107,7 +120,7 @@ def configure_partial_unfreeze(model, block_count):
     )
     total_cnn = sum(parameter.numel() for parameter in cnn.parameters())
     print(
-        f"Trainable CNN stages: last {block_count}/5 | "
+        f"Trainable CNN scope: {trainable_description} | "
         f"CNN parameters: {trainable_cnn:,}/{total_cnn:,}"
     )
 
@@ -244,7 +257,7 @@ def main():
     )
     all_real_texts = real_train_texts + manual_texts
     _, _, num_classes = load_vocab(all_real_texts)
-    with open(base.VOCAB_SAVE_PATH, encoding="utf-8") as file:
+    with open(VOCAB_PATH, encoding="utf-8") as file:
         char_to_idx = json.load(file)
     idx_to_char = {int(index): char for char, index in char_to_idx.items()}
 
