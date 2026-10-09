@@ -56,7 +56,7 @@ def parse_args():
     parser.add_argument("--head-learning-rate", type=float, default=3e-4)
     parser.add_argument("--real-cnn-learning-rate", type=float, default=1e-5)
     parser.add_argument("--real-head-learning-rate", type=float, default=1e-4)
-    parser.add_argument("--synthetic-count", type=int, default=50000)
+    parser.add_argument("--synthetic-count", type=int, default=150000)
     parser.add_argument(
         "--manual-repeat",
         type=int,
