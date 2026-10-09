@@ -193,7 +193,7 @@ def split_javanese_clusters(text):
     return clusters
 
 
-def prepare_synthetic_v2(rebuild=False):
+def prepare_synthetic_v2(rebuild=False, target_count=None):
     if SYNTH_V2_CSV.exists() and SYNTH_V2_IMG_DIR.exists() and not rebuild:
         print(f"Loading cached v2 synthetic dataset: {SYNTH_V2_DIR}")
         return
@@ -244,7 +244,8 @@ def prepare_synthetic_v2(rebuild=False):
         return np.asarray(image), text
 
     rows = []
-    for index in range(len(source_df)):
+    sample_count = target_count or len(source_df)
+    for index in range(sample_count):
         width_group = rng.choice(
             ["short", "medium", "full_line"], p=[0.30, 0.45, 0.25]
         )
@@ -258,7 +259,9 @@ def prepare_synthetic_v2(rebuild=False):
         font_size = int(
             rng.integers(34, 47) if width_group == "full_line" else rng.integers(42, 57)
         )
-        rendered, text = render_text_line(target_width, font_size, index * 17)
+        rendered, text = render_text_line(
+            target_width, font_size, (index * 17) % len(source_df)
+        )
 
         # Preserve glyph proportions while varying the occupied height.
         is_full_line = width_group == "full_line"

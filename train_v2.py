@@ -56,6 +56,7 @@ def parse_args():
     parser.add_argument("--head-learning-rate", type=float, default=3e-4)
     parser.add_argument("--real-cnn-learning-rate", type=float, default=1e-5)
     parser.add_argument("--real-head-learning-rate", type=float, default=1e-4)
+    parser.add_argument("--synthetic-count", type=int, default=50000)
     parser.add_argument(
         "--manual-repeat",
         type=int,
@@ -346,6 +347,8 @@ def main():
     args = parse_args()
     if args.manual_repeat < 1:
         raise ValueError("--manual-repeat must be at least 1.")
+    if args.synthetic_count < 1:
+        raise ValueError("--synthetic-count must be at least 1.")
     if args.unfreeze_layers is not None:
         global MODEL_DIR, SYNTH_CHECKPOINT, REAL_CHECKPOINT, VOCAB_PATH
         MODEL_DIR = ROOT / "models" / "models_v2.2"
@@ -353,7 +356,13 @@ def main():
         REAL_CHECKPOINT = MODEL_DIR / "best_aksara_jawa_partial_v2.pth"
         VOCAB_PATH = MODEL_DIR / "vocab_v2.json"
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    base.prepare_synthetic_v2(rebuild=args.rebuild_data)
+    synthetic_rebuild = args.rebuild_data
+    if base.SYNTH_V2_CSV.exists() and not synthetic_rebuild:
+        synthetic_rebuild = len(pd.read_csv(base.SYNTH_V2_CSV)) != args.synthetic_count
+    base.prepare_synthetic_v2(
+        rebuild=synthetic_rebuild,
+        target_count=args.synthetic_count,
+    )
     real_train_images, real_train_texts, manual_images, manual_texts = (
         load_cached_real_parts(rebuild=args.rebuild_data)
     )
@@ -395,16 +404,14 @@ def main():
 
     split_rng = np.random.default_rng(2026)
     indices = split_rng.permutation(len(real_train_images))
-    # Manual samples are appended after the real split and never enter validation.
     manual_start = len(real_train_images) - len(manual_images)
-    nusa_indices = indices[indices < manual_start]
-    train_count = int(0.85 * len(nusa_indices))
-    nusa_train_indices = nusa_indices[:train_count]
-    nusa_val_indices = nusa_indices[train_count:]
-    manual_indices = indices[indices >= manual_start]
+    train_count = int(0.85 * len(indices))
+    train_indices = indices[:train_count]
+    val_indices = indices[train_count:]
+    manual_indices = train_indices[train_indices >= manual_start]
     manual_indices = np.repeat(manual_indices, args.manual_repeat)
-    train_indices = np.concatenate([nusa_train_indices, manual_indices])
-    val_indices = nusa_val_indices
+    non_manual_train_indices = train_indices[train_indices < manual_start]
+    train_indices = np.concatenate([non_manual_train_indices, manual_indices])
     real_train_loader = make_loader(
         [real_train_images[i] for i in train_indices],
         [real_train_texts[i] for i in train_indices],
@@ -422,7 +429,7 @@ def main():
     )
     print(
         f"Real split: train={len(train_indices)} including manual={len(manual_indices)}; "
-        f"validation={len(val_indices)} NusaAksara-only."
+        f"validation={len(val_indices)} mixed NusaAksara/manual."
     )
 
     synthetic_optimizer = make_optimizer(
