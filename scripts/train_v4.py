@@ -647,10 +647,12 @@ def compute_real_repeat(n_synth, n_real_base, real_ratio):
 
 
 def load_init_cnn_weights(model, init_checkpoint):
-    """Warm-start only the CNN backbone from a v3.x checkpoint.
+    """Warm-start from a checkpoint.
 
-    v3 checkpoints store it under 'crnn.model.cnn.*'; v4 uses 'cnn.*'.
-    Tensors transfer only on exact name/shape match; LSTM/heads stay fresh.
+    Same-architecture (v4) checkpoint: full strict load (CNN + BiLSTM +
+    all three heads). v3.x checkpoint: CNN-backbone tensors transfer via
+    'crnn.model.cnn.*' -> 'cnn.*' on exact name/shape match; LSTM/heads
+    stay fresh.
     """
     if not init_checkpoint:
         print("No --init-checkpoint given; CNN starts from Parseq pretraining.")
@@ -659,6 +661,12 @@ def load_init_cnn_weights(model, init_checkpoint):
     if not init_path.exists():
         raise FileNotFoundError(f"--init-checkpoint not found: {init_path}")
     checkpoint = torch.load(init_path, map_location=base.device, weights_only=True)
+    try:
+        model.load_state_dict(checkpoint["model_state"])
+        print(f"Warm-started full model from init checkpoint: {init_path}")
+        return
+    except RuntimeError as error:
+        print(f"Full load failed ({error}); trying CNN-backbone mapping...")
     own = model.state_dict()
     mapped = 0
     for key, value in checkpoint["model_state"].items():
