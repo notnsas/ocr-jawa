@@ -53,7 +53,7 @@ def load_model_4(model_path, vocab_path):
     return model, vocabs, rev
 
 
-def recognize_4(model, rev, image):
+def recognize_4(model, rev, image, decode="midgated"):
     """Recognize one EasyOCR crop with the tiered model."""
     gray = preprocess_crop(image)
     prepared = fit_line(gray)
@@ -70,14 +70,16 @@ def recognize_4(model, rev, image):
     )
     with torch.inference_mode():
         log_top, log_mid, log_bot = model(tensor)
-    triples = decode_tier_batch(log_top.cpu(), log_mid.cpu(), log_bot.cpu())[0]
+    triples = decode_tier_batch(
+        log_top.cpu(), log_mid.cpu(), log_bot.cpu(), mode=decode
+    )[0]
     aksara_text = recombine(
         [(rev["mid"][m], rev["top"][t], rev["bot"][b]) for t, m, b in triples]
     )
     return aksara_text, transliterate(aksara_text)
 
 
-def annotate(image_path, output_path, model_path, vocab_path):
+def annotate(image_path, output_path, model_path, vocab_path, decode):
     image = cv2.imread(str(image_path))
     if image is None:
         raise FileNotFoundError(f"Could not read image: {image_path}")
@@ -114,7 +116,7 @@ def annotate(image_path, output_path, model_path, vocab_path):
         x1 = min(image.shape[1], x1 + pad_x)
         y1 = min(image.shape[0], y1 + pad_y)
 
-        aksara_text, latin_text = recognize_4(model, rev, image[y0:y1, x0:x1])
+        aksara_text, latin_text = recognize_4(model, rev, image[y0:y1, x0:x1], decode)
         annotated_lines.append(latin_text)
         draw_label(canvas, (x0, max(0, y0 - 52)), latin_text or "[empty]")
         print(
@@ -152,9 +154,14 @@ def parse_args():
         default=DEFAULT_OUTPUT,
         help="Annotated output image path.",
     )
+    parser.add_argument(
+        "--decode-mode",
+        default="midgated",
+        choices=("joint", "midgated"),
+    )
     return parser.parse_args()
 
 
 if __name__ == "__main__":
     args = parse_args()
-    annotate(args.image, args.output, args.model, args.vocab)
+    annotate(args.image, args.output, args.model, args.vocab, args.decode_mode)

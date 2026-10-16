@@ -286,28 +286,81 @@ def collate_v4(batch):
     )
 
 
-def decode_tier_batch(log_top, log_mid, log_bot):
-    """Synchronized joint-blank tuple decode -> id tuples per sample."""
-    pred_t = log_top.argmax(dim=-1)
-    pred_m = log_mid.argmax(dim=-1)
-    pred_b = log_bot.argmax(dim=-1)
-    batch_size, steps = pred_m.shape
+def collapse_joint(top_ids, mid_ids, bot_ids):
+    """Reference rule: triple per step unless all-blank; collapse repeats."""
+    seq = []
+    prev = None
+    for triple in zip(top_ids, mid_ids, bot_ids):
+        key = 0 if triple == (0, 0, 0) else triple
+        if key != 0 and key != prev:
+            seq.append(key)
+        prev = key
+    return seq
+
+
+def collapse_sequence(top_ids, mid_ids, bot_ids, mode="midgated"):
+    """Decode one id-triple stream with the chosen rule."""
+    if mode == "midgated":
+        return _collapse_midgated(
+            list(top_ids), list(mid_ids), list(bot_ids)
+        )
+    return collapse_joint(top_ids, mid_ids, bot_ids)
+
+
+def decode_tier_batch(log_top, log_mid, log_bot, mode="midgated"):
+    """Tier-triple decode. Modes:
+
+    joint: emit a triple per timestep unless all-blank; collapse only
+        identical consecutive triples (reference rule).
+    midgated: group timesteps by MID identity; first non-blank/non-SPACE
+        mark wins per tier; all-blank timesteps are boundaries. Fixes
+        jitter-split repeats and cross-tier emission offsets.
+    """
+    pred_t = log_top.argmax(dim=-1).tolist()
+    pred_m = log_mid.argmax(dim=-1).tolist()
+    pred_b = log_bot.argmax(dim=-1).tolist()
     decoded = []
-    for b in range(batch_size):
-        seq = []
-        prev = None
-        for t in range(steps):
-            triple = (
-                pred_t[b, t].item(),
-                pred_m[b, t].item(),
-                pred_b[b, t].item(),
-            )
-            key = 0 if triple == (0, 0, 0) else triple
-            if key != 0 and key != prev:
-                seq.append(key)
-            prev = key
-        decoded.append(seq)
+    for t_ids, m_ids, b_ids in zip(pred_t, pred_m, pred_b):
+        decoded.append(collapse_sequence(t_ids, m_ids, b_ids, mode=mode))
     return decoded
+
+
+def _collapse_midgated(top_ids, mid_ids, bot_ids):
+    """Group adjacent steps by MID; first real mark wins per tier.
+
+    A mark arriving before its base opens a mid-less run that adopts the
+    base when it lands; all-blank steps are boundaries. Genuine repeats
+    without a blank gap collapse like standard CTC.
+    """
+    seq = []
+    cur_mid = None
+    cur_top = TIER_SPACE
+    cur_bot = TIER_SPACE
+    open_run = False
+
+    def flush():
+        if open_run and cur_mid not in (None, CTC_BLANK):
+            seq.append((cur_top, cur_mid, cur_bot))
+
+    for tv, mv, bv in zip(top_ids, mid_ids, bot_ids):
+        if tv == CTC_BLANK and mv == CTC_BLANK and bv == CTC_BLANK:
+            flush()
+            cur_mid, cur_top, cur_bot, open_run = None, TIER_SPACE, TIER_SPACE, False
+            continue
+        if open_run and mv != CTC_BLANK and mv != cur_mid and cur_mid is not None:
+            flush()
+            cur_mid, cur_top, cur_bot, open_run = None, TIER_SPACE, TIER_SPACE, False
+        if not open_run:
+            cur_mid = mv if mv != CTC_BLANK else None
+            cur_top, cur_bot, open_run = TIER_SPACE, TIER_SPACE, True
+        if mv != CTC_BLANK and cur_mid is None:
+            cur_mid = mv  # mark-first opener adopts its base
+        if tv not in (CTC_BLANK, TIER_SPACE) and cur_top == TIER_SPACE:
+            cur_top = tv
+        if bv not in (CTC_BLANK, TIER_SPACE) and cur_bot == TIER_SPACE:
+            cur_bot = bv
+    flush()
+    return seq
 
 
 def calc_tuple_cer(preds, targets):
@@ -339,7 +392,8 @@ def split_targets(flat, lengths):
 ctc_loss_fn = nn.CTCLoss(blank=CTC_BLANK, zero_infinity=True)
 
 
-def run_batch(model, images, flat_t, flat_m, flat_b, lengths, optimizer, rev, train):
+def run_batch(model, images, flat_t, flat_m, flat_b, lengths, optimizer, rev, train,
+              decode="midgated"):
     images = images.to(base.device)
     flat_t = flat_t.to(base.device)
     flat_m = flat_m.to(base.device)
@@ -380,7 +434,10 @@ def run_batch(model, images, flat_t, flat_m, flat_b, lengths, optimizer, rev, tr
         base.grad_scaler.update()
     with torch.no_grad():
         pred_tuples = decode_tier_batch(
-            log_t.detach().cpu(), log_m.detach().cpu(), log_b.detach().cpu()
+            log_t.detach().cpu(),
+            log_m.detach().cpu(),
+            log_b.detach().cpu(),
+            mode=decode,
         )
         true_t = split_targets(flat_t.detach().cpu(), lengths.detach().cpu())
         true_m = split_targets(flat_m.detach().cpu(), lengths.detach().cpu())
@@ -411,13 +468,14 @@ def run_batch(model, images, flat_t, flat_m, flat_b, lengths, optimizer, rev, tr
     return loss.item(), tuple_cer, str_cer
 
 
-def train_one_epoch_v4(model, loader, optimizer, rev, desc="Training"):
+def train_one_epoch_v4(model, loader, optimizer, rev, desc="Training", decode="midgated"):
     model.train()
     tot_loss, tot_tuple, tot_str, batches = 0.0, 0.0, 0.0, 0
     pbar = tqdm(loader, desc=desc, leave=False)
     for images, flat_t, flat_m, flat_b, lengths in pbar:
         result = run_batch(
-            model, images, flat_t, flat_m, flat_b, lengths, optimizer, rev, True
+            model, images, flat_t, flat_m, flat_b, lengths, optimizer, rev, True,
+            decode=decode,
         )
         if result is None:
             continue
@@ -434,11 +492,12 @@ def train_one_epoch_v4(model, loader, optimizer, rev, desc="Training"):
 
 
 @torch.no_grad()
-def evaluate_v4(model, loader, rev):
+def evaluate_v4(model, loader, rev, decode="midgated"):
     model.eval()
     tot_loss, tot_tuple, tot_str, batches = 0.0, 0.0, 0.0, 0
     for images, flat_t, flat_m, flat_b, lengths in loader:
-        result = run_batch(model, images, flat_t, flat_m, flat_b, lengths, None, rev, False)
+        result = run_batch(model, images, flat_t, flat_m, flat_b, lengths, None, rev, False,
+                           decode=decode)
         loss, tuple_cer, str_cer = result
         tot_loss += loss
         tot_tuple += tuple_cer
@@ -476,6 +535,15 @@ def parse_args():
     parser.add_argument("--manual-repeat", type=int, default=1)
     parser.add_argument("--real-ratio", type=float, default=0.4)
     parser.add_argument("--out-version", type=str, default="4")
+    parser.add_argument(
+        "--decode-mode",
+        type=str,
+        default="midgated",
+        choices=("joint", "midgated"),
+        help="Triple decode rule for metrics/selection: mid-gated collapse "
+        "(fixes jitter-split repeats and cross-tier offsets) or the legacy "
+        "joint rule.",
+    )
     parser.add_argument("--init-checkpoint", type=str, default="")
     parser.add_argument("--plot-name", default=None)
     parser.add_argument("--rebuild-data", action="store_true")
@@ -655,6 +723,7 @@ def train_phase(
     early_stopping_patience,
     latest_checkpoint_path,
     plot_path,
+    decode_mode="midgated",
 ):
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
         optimizer, mode="min", factor=0.5, patience=3, threshold=0.001, min_lr=1e-7
@@ -691,11 +760,14 @@ def train_phase(
     while epochs == 0 or epoch < epochs:
         epoch += 1
         loss, train_tuple, train_str = train_one_epoch_v4(
-            model, loader, optimizer, rev, f"Mixed phase - Epoch {epoch}"
+            model, loader, optimizer, rev, f"Mixed phase - Epoch {epoch}",
+            decode=decode_mode,
         )
-        val_loss, val_tuple, val_str = evaluate_v4(model, real_val_loader, rev)
+        val_loss, val_tuple, val_str = evaluate_v4(
+            model, real_val_loader, rev, decode=decode_mode
+        )
         synth_loss, synth_tuple, synth_str = evaluate_v4(
-            model, synth_val_loader, rev
+            model, synth_val_loader, rev, decode=decode_mode
         )
         metric = val_str
         history["train_loss"].append(loss)
@@ -932,6 +1004,7 @@ def main():
         args.patience,
         latest_checkpoint,
         plot_path,
+        decode_mode=args.decode_mode,
     )
     plot_history(history, plot_path)
     print(f"Best mixed checkpoint (real string CER): {best_checkpoint}")

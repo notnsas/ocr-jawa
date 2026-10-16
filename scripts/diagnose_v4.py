@@ -39,6 +39,21 @@ DEFAULT_OUT_DIR = ROOT / "inferences" / "diag_v4"
 # ASCII placeholder so tier strings stay encoding-proof.
 SPACE_MARK = "~"
 
+try:
+    from inference import transliterate as _transliterate
+except Exception:
+    _transliterate = None
+
+
+def to_latin(text):
+    """Readable titles for plots (DejaVu cannot render Javanese glyphs)."""
+    if _transliterate is None:
+        return ""
+    try:
+        return _transliterate(text)
+    except Exception:
+        return ""
+
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Diagnose a v4 checkpoint.")
@@ -47,6 +62,13 @@ def parse_args():
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--num-samples", type=int, default=12)
     parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument(
+        "--decode",
+        default="joint",
+        choices=("joint", "midgated"),
+        help="Triple decode rule. 'joint' reproduces the training baseline; "
+        "'midgated' is the desync fix under test.",
+    )
     return parser.parse_args()
 
 
@@ -117,7 +139,11 @@ def piano_roll(path, triples_pred, pred_str, true_str, str_cer, index):
         axis.set_ylabel(f"{name}\nclass id")
         axis.grid(alpha=0.25)
     axes[0].set_title(f"sample {index} | strCER={str_cer:.3f}")
-    figure.suptitle(f"PRED: {pred_str}\nTRUE: {true_str}", fontsize=9)
+    figure.suptitle(
+        f"PRED: {pred_str} ({to_latin(pred_str)})\n"
+        f"TRUE: {true_str} ({to_latin(true_str)})",
+        fontsize=9,
+    )
     figure.tight_layout()
     figure.savefig(path, dpi=100)
     plt.close(figure)
@@ -178,13 +204,7 @@ def main():
                 m_ids = pred_m[b].tolist()
                 b_ids = pred_b[b].tolist()
                 # joint-decode strings (what training reports)
-                triples = []
-                prev = None
-                for triple in zip(t_ids, m_ids, b_ids):
-                    key = 0 if triple == (0, 0, 0) else triple
-                    if key != 0 and key != prev:
-                        triples.append(key)
-                    prev = key
+                triples = v4.collapse_sequence(t_ids, m_ids, b_ids, mode=args.decode)
                 pred_str = v4.recombine(
                     [
                         (rev["mid"][m], rev["top"][t], rev["bot"][x])
