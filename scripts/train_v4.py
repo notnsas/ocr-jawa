@@ -534,6 +534,32 @@ def texts_to_tier_ids(texts, vocabs):
     return out
 
 
+def merge_real(real_images, real_texts, manual_images, manual_texts):
+    """Manual samples stay last; the split math depends on that layout."""
+    return real_images + manual_images, real_texts + manual_texts
+
+
+def real_split_indices(total, manual_count, manual_repeat=1):
+    """85/15 split (seed 2026); manual repeats apply to train only."""
+    split_rng = np.random.default_rng(2026)
+    indices = split_rng.permutation(total)
+    manual_start = total - manual_count
+    train_count = int(0.85 * len(indices))
+    base_train = indices[:train_count]
+    val_indices = indices[train_count:]
+    manual_indices = np.repeat(
+        base_train[base_train >= manual_start], manual_repeat
+    )
+    non_manual = base_train[base_train < manual_start]
+    train_indices = np.concatenate([non_manual, manual_indices])
+    return train_indices, val_indices, len(manual_indices)
+
+
+def load_vocabs(path):
+    with open(path, encoding="utf-8") as file:
+        return json.load(file)
+
+
 def make_tier_loader(images, tier_ids, batch_size, apply_aug, aug_transform):
     dataset = TieredDataset(images, tier_ids, apply_aug, aug_transform)
     return DataLoader(
@@ -778,6 +804,9 @@ def main():
     real_images, real_texts, manual_images, manual_texts = load_cached_real_parts(
         rebuild=args.rebuild_data
     )
+    merged_images, merged_texts = merge_real(
+        real_images, real_texts, manual_images, manual_texts
+    )
     all_real_texts = real_texts + manual_texts
 
     # Tier vocabs from the full corpora (deterministic, smoke-independent).
@@ -822,18 +851,9 @@ def main():
         aug_transform=None,
     )
 
-    merged_images = real_images + manual_images
-    merged_texts = real_texts + manual_texts
-    split_rng = np.random.default_rng(2026)
-    indices = split_rng.permutation(len(merged_images))
-    manual_start = len(merged_images) - len(manual_images)
-    train_count = int(0.85 * len(indices))
-    train_indices = indices[:train_count]
-    val_indices = indices[train_count:]
-    manual_indices = train_indices[train_indices >= manual_start]
-    manual_indices = np.repeat(manual_indices, args.manual_repeat)
-    non_manual = train_indices[train_indices < manual_start]
-    train_indices = np.concatenate([non_manual, manual_indices])
+    train_indices, val_indices, n_manual_train = real_split_indices(
+        len(merged_images), len(manual_images), args.manual_repeat
+    )
     base_real_ids = texts_to_tier_ids(
         [merged_texts[i] for i in train_indices], vocabs
     )
@@ -847,7 +867,7 @@ def main():
         aug_transform=None,
     )
     print(
-        f"Real split: base train={len(train_indices)} including manual={len(manual_indices)}; "
+        f"Real split: base train={len(train_indices)} including manual={n_manual_train}; "
         f"validation={len(val_indices)} mixed NusaAksara/manual."
     )
 
