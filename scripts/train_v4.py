@@ -240,9 +240,23 @@ class TieredDataset(Dataset):
         return len(self.images)
 
     def __getitem__(self, idx):
-        image = base.cv2.imread(str(self.images[idx]), base.cv2.IMREAD_GRAYSCALE)
-        if image is None:
-            raise FileNotFoundError(f"Could not read image: {self.images[idx]}")
+        raw = self.images[idx]
+        if isinstance(raw, (str, Path)):
+            raw = base.Image.open(raw)
+        if isinstance(raw, base.Image.Image):
+            image = np.array(raw.convert("L"))
+        elif isinstance(raw, np.ndarray):
+            if raw.ndim == 3:
+                if raw.shape[2] == 3:
+                    image = base.cv2.cvtColor(raw, base.cv2.COLOR_RGB2GRAY)
+                elif raw.shape[2] == 4:
+                    image = base.cv2.cvtColor(raw, base.cv2.COLOR_RGBA2GRAY)
+                else:
+                    image = raw[:, :, 0].copy()
+            else:
+                image = raw.copy()
+        else:
+            raise TypeError(f"Unsupported image type: {type(raw)!r}")
         image = base.fit_to_canvas(image, base.IMAGE_HEIGHT, base.IMAGE_WIDTH)
         if self.apply_aug:
             image = self.aug_transform(image=image)["image"]
