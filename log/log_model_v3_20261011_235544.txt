@@ -1,0 +1,41 @@
+Log file: D:\Code\Kuliah\CNN\ocr-aksara\log\log_model_v3_20261011_235544.txt
+usage: train_v3.py [-h] [--synthetic-epochs SYNTHETIC_EPOCHS]
+                   [--real-epochs REAL_EPOCHS]
+                   [--synthetic-patience SYNTHETIC_PATIENCE]
+                   [--real-patience REAL_PATIENCE] [--batch-size BATCH_SIZE]
+                   [--cnn-learning-rate CNN_LEARNING_RATE]
+                   [--head-learning-rate HEAD_LEARNING_RATE]
+                   [--real-cnn-learning-rate REAL_CNN_LEARNING_RATE]
+                   [--real-head-learning-rate REAL_HEAD_LEARNING_RATE]
+                   [--synthetic-count SYNTHETIC_COUNT]
+                   [--manual-repeat MANUAL_REPEAT] [--plot-name PLOT_NAME]
+                   [--rebuild-data] [--start-from-pretrained]
+
+Fine-tune Aksara Jawa CRNN on synthetic data, then real data.
+
+options:
+  -h, --help            show this help message and exit
+  --synthetic-epochs SYNTHETIC_EPOCHS
+                        Maximum synthetic epochs; 0 means unlimited while
+                        validation improves.
+  --real-epochs REAL_EPOCHS
+                        Maximum real-data epochs; 0 means unlimited while
+                        validation improves.
+  --synthetic-patience SYNTHETIC_PATIENCE
+                        Stop synthetic training after this many validation
+                        checks without improvement.
+  --real-patience REAL_PATIENCE
+                        Stop real-data training after this many validation
+                        checks without improvement.
+  --batch-size BATCH_SIZE
+  --cnn-learning-rate CNN_LEARNING_RATE
+  --head-learning-rate HEAD_LEARNING_RATE
+  --real-cnn-learning-rate REAL_CNN_LEARNING_RATE
+  --real-head-learning-rate REAL_HEAD_LEARNING_RATE
+  --synthetic-count SYNTHETIC_COUNT
+  --manual-repeat MANUAL_REPEAT
+                        Repeat manual training samples this many times;
+                        validation is never repeated.
+  --plot-name PLOT_NAME
+  --rebuild-data
+  --start-from-pretrained

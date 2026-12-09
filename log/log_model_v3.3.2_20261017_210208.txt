@@ -1,0 +1,3 @@
+Log file: D:\Code\Kuliah\CNN\ocr-aksara\log\log_model_v3.3.2_20261017_210208.txt
+Run version: v3.3.2 | outputs: D:\Code\Kuliah\CNN\ocr-aksara\models\models_v3.3.2
+Loading cached real dataset: D:\Code\Kuliah\CNN\ocr-aksara\data\real_javanese_cache.pkl

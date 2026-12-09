@@ -1,0 +1,22 @@
+Log file: D:\Code\Kuliah\CNN\ocr-aksara\log\log_model_v4_20261016_181550.txt
+Run version: v4 | outputs: D:\Code\Kuliah\CNN\ocr-aksara\models\models_v4
+SMOKE mode: 4000 synthetic rows only.
+Loading cached real dataset: D:\Code\Kuliah\CNN\ocr-aksara\data\real_javanese_cache.pkl
+Tier classes (incl. blank): top=13 mid=105 bot=7
+Loading pre-trained Parseq CNN backbone...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'repr' attribute with value False was provided to the `Field()` function, which has no effect in the context it was used. 'repr' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'frozen' attribute with value True was provided to the `Field()` function, which has no effect in the context it was used. 'frozen' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+Parseq CNN features: C=512 H=3 W=129 (bands pool to 3 rows, T=129 steps)
+No --init-checkpoint given; CNN starts from Parseq pretraining.
+Mixed phase: full CNN, BiLSTM and 3 heads trainable.
+Normalized 1 duplicate-pepet clusters to single pepet.
+Real split: base train=877 including manual=179; validation=155 mixed NusaAksara/manual.
+Mixed epoch: synth=3600 + real=2631 (base 877 x3) = 6231 | effective real ratio=0.422
+D:\Code\Kuliah\CNN\ocr-aksara\scripts\train_v4.py:864: UserWarning: Argument(s) 'var_limit' are not valid for transform GaussNoise
+  base.A.GaussNoise(var_limit=(2.0, 6.0), p=0.03),
+
+Single phase: joint synthetic+real three-tier training
+Mixed phase - Epoch 1:   0%|          | 0/98 [00:00<?, ?it/s]                                                             

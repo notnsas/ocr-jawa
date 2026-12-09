@@ -6,19 +6,21 @@ __pycache__/
 venv/
 
 # Generated datasets, caches, and downloaded assets
-javanese_synthetic_dataset/
-javanese_synthetic_dataset_v2/
-real_javanese_cache.pkl
-javanese_fonts/
-manual_label_dataset_v1/
+data/javanese_synthetic_dataset/
+data/javanese_synthetic_dataset_v2/
+data/real_javanese_cache.pkl
+data/javanese_fonts/
+data/manual_label_dataset_v1/
+data/
+third_party/
 
 # Model checkpoints and generated vocabularies
 models/
 *.pth
 *.pt
 *.ckpt
-vocab.json
+data/vocab.json
 
 # Generated inference/training outputs
-ocr_result*.png
+inferences/ocr_result*.png
 *.log

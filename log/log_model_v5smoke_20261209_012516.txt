@@ -1,0 +1,34 @@
+Log file: D:\Code\Kuliah\CNN\ocr-aksara\log\log_model_v5smoke_20261209_012516.txt
+Run version: v5smoke | outputs: D:\Code\Kuliah\CNN\ocr-aksara\models\models_v5smoke
+Loading cached real dataset: D:\Code\Kuliah\CNN\ocr-aksara\data\real_javanese_cache.pkl
+Real cleanup: NusaAksara {'kept': 809, 'dropped_latin_labels': 7, 'dropped_empty': 0, 'cleaned_invisible_chars': 79} | manual {'kept': 216, 'dropped_latin_labels': 0, 'dropped_empty': 0, 'cleaned_invisible_chars': 110}
+Vocab: 52 classes (pruned 28 with < 10 occurrences: '(),123468Vꦇꦈꦋꦌꦍꦎꦐꦓꦬ꦳꧄꧒꧓꧔꧕꧖꧘꧙')
+Vocab filter: NusaAksara {'kept': 763, 'dropped': 46} | manual {'kept': 214, 'dropped': 2}
+Loading pre-trained CRNN from baudm/parseq...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'repr' attribute with value False was provided to the `Field()` function, which has no effect in the context it was used. 'repr' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'frozen' attribute with value True was provided to the `Field()` function, which has no effect in the context it was used. 'frozen' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+Warm-started from best_aksara_jawa_v3.3.1.pth: 44/46 tensors | reinitialised: crnn.model.rnn.1.linear.weight, crnn.model.rnn.1.linear.bias
+Mixed phase: full CNN and recognition head trainable.
+Loading synthetic data from SSD: data\javanese_synthetic_dataset_v3\images
+Vocab filter: synthetic {'kept': 585, 'dropped': 15}
+
+=== RUN CONFIG (also saved to D:\Code\Kuliah\CNN\ocr-aksara\models\models_v5smoke\run_config_v5smoke.json ) ===
+  dataset      : data/_smoke_labels.csv
+  real ratio   : 0.3 (manual repeat 1)
+  samples      : {"real_train": 763, "manual": 214, "synthetic": 585}
+  vocab        : {'classes': 52, 'pruned': ['(', ')', ',', '1', '2', '3', '4', '6', '8', 'V', 'ꦇ', 'ꦈ', 'ꦋ', 'ꦌ', 'ꦍ', 'ꦎ', 'ꦐ', 'ꦓ', 'ꦬ', '꦳', '꧄', '꧒', '꧓', '꧔', '꧕', '꧖', '꧘', '꧙'], 'min_char_count': 10}
+  backgrounds  : 180 photos, photo_prob=0.75
+  noise        : std_range (albumentations 2.x) 3-5px synth / 1.5-3px real
+  init weights : D:\Code\Kuliah\CNN\ocr-aksara\models\models_v3.3.1\best_aksara_jawa_v3.3.1.pth
+  batch/lr     : 32 | cnn 2e-05 | head 0.0003
+=== END RUN CONFIG ===
+
+Real split: base train=830 including manual=178; validation=147 mixed NusaAksara/manual.
+Mixed epoch: synth=526 + real=830 (base 830 x1) = 1356 | effective real ratio=0.612 (target 0.300)
+
+Single phase: joint synthetic+real training (stock Parseq, full network)
+~10/32 samples per batch are real on average.
+Mixed phase - Epoch 1:   0%|          | 0/43 [00:00<?, ?it/s]                                                             

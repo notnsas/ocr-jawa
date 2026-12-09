@@ -1,0 +1,9 @@
+Log file: D:\Code\Kuliah\CNN\ocr-aksara\log\log_model_v3_2_20261013_170027.txt
+Loading cached v2 synthetic dataset: D:\Code\Kuliah\CNN\ocr-aksara\data\javanese_synthetic_dataset_v2
+Loading cached real dataset: D:\Code\Kuliah\CNN\ocr-aksara\data\real_javanese_cache.pkl
+Unified Vocab built: 112 chars | Total classes: 113
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'repr' attribute with value False was provided to the `Field()` function, which has no effect in the context it was used. 'repr' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'frozen' attribute with value True was provided to the `Field()` function, which has no effect in the context it was used. 'frozen' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+Loading genuine MobileCLIP weights via timm...

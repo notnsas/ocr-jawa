@@ -1,0 +1,17 @@
+Log file: D:\Code\Kuliah\CNN\ocr-aksara\log\log_model_v3_2_20261013_165530.txt
+Loading cached v2 synthetic dataset: D:\Code\Kuliah\CNN\ocr-aksara\data\javanese_synthetic_dataset_v2
+Loading cached real dataset: D:\Code\Kuliah\CNN\ocr-aksara\data\real_javanese_cache.pkl
+Unified Vocab built: 112 chars | Total classes: 113
+Warning: Loading base CNN. Define get_mobileclip_backbone() in train.py for true MobileCLIP2.
+Loading pre-trained CRNN from baudm/parseq...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'repr' attribute with value False was provided to the `Field()` function, which has no effect in the context it was used. 'repr' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'frozen' attribute with value True was provided to the `Field()` function, which has no effect in the context it was used. 'frozen' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+Starting from pretrained MobileCLIP2 weights.
+Synthetic phase: full MobileCLIP2 CNN and recognition head trainable.
+Real split: train=877 including manual=179; validation=155
+
+PHASE 1: Full-network synthetic fine-tuning (MobileCLIP2 Backbone)
+Phase - Epoch 1:   0%|          | 0/2110 [00:00<?, ?it/s]                                                         

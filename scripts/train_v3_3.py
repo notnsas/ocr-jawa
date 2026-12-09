@@ -58,7 +58,7 @@ LIGHT_REAL_TRANSFORM = base.A.Compose(
         base.A.Lambda(image=base.replace_background, p=0.05),
         base.A.Lambda(image=base.add_crumple_lighting, p=0.05),
         base.A.GaussianBlur(blur_limit=3, p=0.03),
-        base.A.GaussNoise(var_limit=(2.0, 6.0), p=0.03),
+        base.gauss_noise(1.5, 3.0, p=0.03),
     ]
 )
 

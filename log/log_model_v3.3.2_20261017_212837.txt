@@ -1,0 +1,19 @@
+Log file: D:\Code\Kuliah\CNN\ocr-aksara\log\log_model_v3.3.2_20261017_212837.txt
+Run version: v3.3.2 | outputs: D:\Code\Kuliah\CNN\ocr-aksara\models\models_v3.3.2
+Loading cached real dataset: D:\Code\Kuliah\CNN\ocr-aksara\data\real_javanese_cache.pkl
+Unified Vocab built: 112 chars | Total classes: 113
+Loading pre-trained CRNN from baudm/parseq...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'repr' attribute with value False was provided to the `Field()` function, which has no effect in the context it was used. 'repr' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'frozen' attribute with value True was provided to the `Field()` function, which has no effect in the context it was used. 'frozen' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+No --init-checkpoint given; starting from pretrained weights.
+Mixed phase: full CNN and recognition head trainable.
+Loading synthetic data from SSD: C:\Users\ramap\fast_dataset\javanese_synthetic_dataset_v2\images
+Real split: base train=877 including manual=179; validation=155 mixed NusaAksara/manual.
+Mixed epoch: synth=135000 + real=90331 (base 877 x103) = 225331 | effective real ratio=0.401 (target 0.400)
+
+Single phase: joint synthetic+real training (stock Parseq, full network)
+~26/64 samples per batch are real on average.
+Mixed phase - Epoch 1:   0%|          | 0/3521 [00:00<?, ?it/s]                                                               
