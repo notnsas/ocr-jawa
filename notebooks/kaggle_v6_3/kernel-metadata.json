@@ -1,0 +1,16 @@
+{
+  "id": "nararendra/aksara-jawa-ocr-v6-3",
+  "title": "Aksara Jawa OCR v6.3",
+  "code_file": "notebook_v6_3.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": ["ocr", "javanese", "crnn", "ctc"],
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

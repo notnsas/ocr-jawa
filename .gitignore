@@ -24,3 +24,5 @@ data/vocab.json
 # Generated inference/training outputs
 inferences/ocr_result*.png
 *.log
+
+.env
