@@ -365,7 +365,19 @@ for index, cell in enumerate(reused, start=1):
             # warn_only=True: beberapa operasi (mis. versi ATen tertentu) belum
             # punya implementasi deterministik. Kita diberi peringatan, bukan
             # galat, supaya notebook tetap bisa Run all.
-            'torch.use_deterministic_algorithms(True, warn_only=True)')
+            'torch.use_deterministic_algorithms(True, warn_only=True)\n'
+            '\n'
+            '# Kaggle/Colab memakai torch yang lebih baru: torch.hub.load() menanyakan\n'
+            '# "apakah repo baudm/parseq dipercaya?" lewat stdin, sedangkan kernel\n'
+            '# tidak punya stdin -> StdinNotImplementedError dan kernel mati sebelum\n'
+            '# latih. torch mencatat repo terpercaya di berkas trusted_list, jadi\n'
+            '# berkas itu ditulis lebih dulu supaya prompt-nya tidak pernah muncul.\n'
+            'import pathlib as _pl\n'
+            'import torch.hub as _th\n'
+            '_trusted = _pl.Path(_th.get_dir()) / "trusted_list"\n'
+            '_trusted.parent.mkdir(parents=True, exist_ok=True)\n'
+            '_trusted.write_text("baudm/parseq\\n")\n'
+            'print("torch.hub trusted_list disiapkan:", _trusted)')
 
     if index == 4:
         # v6.4: sumber nyata jadi tiga (NusaAksara, manual v1, manual v2) dan tiap
