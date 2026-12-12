@@ -1,0 +1,922 @@
+==============================================================================
+notebook_v6_4 full run | 2026-12-12 06:32:01 | log D:\Code\Kuliah\CNN\ocr-aksara\log\notebook_v6_4.log
+==============================================================================
+
+########## cell 0: # CELL 1 - configuration ##########
+NB_ROOT  : D:\Code\Kuliah\CNN\ocr-aksara
+DATA_DIR : D:\Code\Kuliah\CNN\ocr-aksara\data
+CONFIG   : {
+  "seed": 2026,
+  "torch_seed": 2026,
+  "synth_dataset": "javanese_synthetic_dataset_v2",
+  "synth_candidates": [
+    "C:\\Users\\ramap\\fast_dataset\\javanese_synthetic_dataset_v2",
+    "/kaggle/input/javanese-synthetic-v2",
+    "/content/data/javanese_synthetic_dataset_v2"
+  ],
+  "synth_in_train": 1.0,
+  "real_ratio_target": 0.4,
+  "train_frac": 0.75,
+  "val_frac": 0.1,
+  "test_frac": 0.15,
+  "image_height": 64,
+  "image_width": 512,
+  "batch_size": 64,
+  "num_workers": 0,
+  "prefetch_factor": 2,
+  "cnn_lr": 2e-05,
+  "head_lr": 0.0003,
+  "baseline_lr": 0.0003,
+  "weight_decay": 0.0001,
+  "scheduler_factor": 0.5,
+  "scheduler_patience": 3,
+  "min_lr": 1e-07,
+  "max_epochs": 14,
+  "early_stop_patience": 10,
+  "max_steps_per_epoch": 0,
+  "QUICK_TEST": false
+}
+
+########## cell 1: # CELL 2 - dependencies ##########
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'repr' attribute with value False was provided to the `Field()` function, which has no effect in the context it was used. 'repr' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'frozen' attribute with value True was provided to the `Field()` function, which has no effect in the context it was used. 'frozen' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+all present
+torch 2.6.0+cu124 | device cuda
+datasets present
+
+########## cell 2: # CELL 3 - the v3.3.1 engine, imported verbatim ##########
+Backgrounds: 180 photos from D:\Code\Kuliah\CNN\ocr-aksara\data\backgrounds
+D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\engine\train.py:448: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  grad_scaler = torch.cuda.amp.GradScaler(enabled=device.type == "cuda")
+engine loaded from D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\engine
+device: cuda
+synthetic augmentation: Compose | real augmentation: Compose
+
+########## cell 3: # CELL 4 - data ##########
+synthetic v2: 150000 lines from C:\Users\ramap\fast_dataset\javanese_synthetic_dataset_v2
+Loading cached real dataset: D:\Code\Kuliah\CNN\ocr-aksara\data\real_javanese_cache.pkl
+cache: 1032 baris (216 manual v1, 816 NusaAksara)
+manual v2: 265 baris dipakai
+  sumber nusa     :  816 baris
+  sumber manual_v1:  216 baris
+  sumber manual_v2:  265 baris
+total baris nyata: 1297 | transkrip unik: 1260
+real lines written as PNG: C:\Users\ramap\fast_dataset\real_lines_v6_4
+
+########## cell 4: # CELL 5 - vocabulary, then the 80/5/15 split grouped by text ##########
+Unified Vocab built: 114 chars | Total classes: 115
+vocab: 114 chars | 115 classes -> D:\Code\Kuliah\CNN\ocr-aksara\models\models_v6_4\vocab_v6_4.json
+split dimuat dan cocok dengan data\splits\split_v6_4.json
+train  978 lines |  945 unique texts | manual 367, NusaAksara 611
+val    126 lines |  126 unique texts | manual 50, NusaAksara 76
+test   193 lines |  189 unique texts | manual 64, NusaAksara 129
+split -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\split_v6_4.json
+
+########## cell 5: # CELL 6 - loaders (real oversampled to CONFIG['real_ratio_target']) ##########
+mixed epoch: synth=150000 + real=100734 (base 978 x103) = 250734 | effective real ratio=0.402 (target 0.400)
+steps/epoch: 3918 | val batches: 2 | test batches: 4 | loader workers: 0
+
+########## cell 6: cell 6 ##########
+data sintetis dan manual sudah tersedia, tidak perlu mengunduh
+
+########## cell 7: # CELL 7 - EDA (Exploratory Data Analysis) ##########
+font aksara Jawa terpasang: Noto Sans Javanese
+=== Sebaran panjang transkrip (jumlah karakter) ===
+sintetis  n=150000 | rata-rata  14.5 | median   8.0 | p95   41 | maks  57
+nyata     n=  1297 | rata-rata  21.3 | median  21.0 | p95   41 | maks  61
+
+gambar EDA -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\eda_v6_4.png
+
+=== Ukuran kosakata ===
+sintetis: 29 karakter unik
+nyata   : 114 karakter unik
+kosakata gabungan: 114 karakter -> 115 kelas (termasuk blank)
+contoh citra -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\eda_contoh_v6_4.png
+train   978 baris |  945 transkrip unik
+val     126 baris |  126 transkrip unik
+test    193 baris |  189 transkrip unik
+
+########## cell 8: # CELL 8 - model utama (pra-latih) dan pembanding (dari nol) ##########
+Loading pre-trained CRNN from baudm/parseq...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+parameter model pra-latih (diukur): 8,371,187
+
+########## cell 9: # CELL 9 - metrik: CER, WER, dan akurasi urutan ##########
+
+########## cell 10: # CELL 10 - loop pelatihan (cetak CER dan WER tiap epok) ##########
+
+########## cell 11: # CELL 11 - latih pembanding (dari nol) ##########
+parameter pembanding (dari nol): 8,382,841 | BiLSTM hidden 465 | model pra-latih 8,371,187 | rasio 1.001x
+pembanding mulai dari nol
+  baseline e1 200/3918 | 4.19 langkah/detik | 0.8 menit | sisa ~15 menit
+  baseline e1 400/3918 | 4.28 langkah/detik | 1.6 menit | sisa ~14 menit
+  baseline e1 600/3918 | 4.31 langkah/detik | 2.3 menit | sisa ~13 menit
+  baseline e1 800/3918 | 4.32 langkah/detik | 3.1 menit | sisa ~12 menit
+  baseline e1 1000/3918 | 4.32 langkah/detik | 3.9 menit | sisa ~11 menit
+  baseline e1 1200/3918 | 4.34 langkah/detik | 4.6 menit | sisa ~10 menit
+  baseline e1 1400/3918 | 4.34 langkah/detik | 5.4 menit | sisa ~10 menit
+  baseline e1 1600/3918 | 4.33 langkah/detik | 6.2 menit | sisa ~9 menit
+  baseline e1 1800/3918 | 4.32 langkah/detik | 6.9 menit | sisa ~8 menit
+  baseline e1 2000/3918 | 4.33 langkah/detik | 7.7 menit | sisa ~7 menit
+  baseline e1 2200/3918 | 4.34 langkah/detik | 8.5 menit | sisa ~7 menit
+  baseline e1 2400/3918 | 4.34 langkah/detik | 9.2 menit | sisa ~6 menit
+  baseline e1 2600/3918 | 4.35 langkah/detik | 10.0 menit | sisa ~5 menit
+  baseline e1 2800/3918 | 4.35 langkah/detik | 10.7 menit | sisa ~4 menit
+  baseline e1 3000/3918 | 4.36 langkah/detik | 11.5 menit | sisa ~4 menit
+  baseline e1 3200/3918 | 4.35 langkah/detik | 12.2 menit | sisa ~3 menit
+  baseline e1 3400/3918 | 4.36 langkah/detik | 13.0 menit | sisa ~2 menit
+  baseline e1 3600/3918 | 4.36 langkah/detik | 13.8 menit | sisa ~1 menit
+  baseline e1 3800/3918 | 4.36 langkah/detik | 14.5 menit | sisa ~0 menit
+  baseline e1 3918/3918 | 4.36 langkah/detik | 15.0 menit | sisa ~0 menit
+EPOK 1/14 | train_loss 1.4958 | val_loss 0.7215 | val_CER 0.1548 | val_WER 0.7632 | seq_acc  23.8% | lr 3.00e-04 | 15.0 menit
+  -> CER validasi terbaik 0.1548 (disimpan)
+  baseline e2 200/3918 | 4.53 langkah/detik | 0.7 menit | sisa ~14 menit
+  baseline e2 400/3918 | 4.58 langkah/detik | 1.5 menit | sisa ~13 menit
+  baseline e2 600/3918 | 4.60 langkah/detik | 2.2 menit | sisa ~12 menit
+  baseline e2 800/3918 | 4.59 langkah/detik | 2.9 menit | sisa ~11 menit
+  baseline e2 1000/3918 | 4.59 langkah/detik | 3.6 menit | sisa ~11 menit
+  baseline e2 1200/3918 | 4.59 langkah/detik | 4.4 menit | sisa ~10 menit
+  baseline e2 1400/3918 | 4.60 langkah/detik | 5.1 menit | sisa ~9 menit
+  baseline e2 1600/3918 | 4.60 langkah/detik | 5.8 menit | sisa ~8 menit
+  baseline e2 1800/3918 | 4.60 langkah/detik | 6.5 menit | sisa ~8 menit
+  baseline e2 2000/3918 | 4.60 langkah/detik | 7.3 menit | sisa ~7 menit
+  baseline e2 2200/3918 | 4.59 langkah/detik | 8.0 menit | sisa ~6 menit
+  baseline e2 2400/3918 | 4.59 langkah/detik | 8.7 menit | sisa ~6 menit
+  baseline e2 2600/3918 | 4.59 langkah/detik | 9.4 menit | sisa ~5 menit
+  baseline e2 2800/3918 | 4.59 langkah/detik | 10.2 menit | sisa ~4 menit
+  baseline e2 3000/3918 | 4.59 langkah/detik | 10.9 menit | sisa ~3 menit
+  baseline e2 3200/3918 | 4.59 langkah/detik | 11.6 menit | sisa ~3 menit
+  baseline e2 3400/3918 | 4.59 langkah/detik | 12.3 menit | sisa ~2 menit
+  baseline e2 3600/3918 | 4.59 langkah/detik | 13.1 menit | sisa ~1 menit
+  baseline e2 3800/3918 | 4.59 langkah/detik | 13.8 menit | sisa ~0 menit
+  baseline e2 3918/3918 | 4.59 langkah/detik | 14.2 menit | sisa ~0 menit
+EPOK 2/14 | train_loss 0.2996 | val_loss 0.8069 | val_CER 0.1367 | val_WER 0.6812 | seq_acc  31.7% | lr 3.00e-04 | 29.3 menit
+  -> CER validasi terbaik 0.1367 (disimpan)
+  baseline e3 200/3918 | 4.62 langkah/detik | 0.7 menit | sisa ~13 menit
+  baseline e3 400/3918 | 4.61 langkah/detik | 1.4 menit | sisa ~13 menit
+  baseline e3 600/3918 | 4.61 langkah/detik | 2.2 menit | sisa ~12 menit
+  baseline e3 800/3918 | 4.61 langkah/detik | 2.9 menit | sisa ~11 menit
+  baseline e3 1000/3918 | 4.62 langkah/detik | 3.6 menit | sisa ~11 menit
+  baseline e3 1200/3918 | 4.63 langkah/detik | 4.3 menit | sisa ~10 menit
+  baseline e3 1400/3918 | 4.63 langkah/detik | 5.0 menit | sisa ~9 menit
+  baseline e3 1600/3918 | 4.63 langkah/detik | 5.8 menit | sisa ~8 menit
+  baseline e3 1800/3918 | 4.63 langkah/detik | 6.5 menit | sisa ~8 menit
+  baseline e3 2000/3918 | 4.64 langkah/detik | 7.2 menit | sisa ~7 menit
+  baseline e3 2200/3918 | 4.64 langkah/detik | 7.9 menit | sisa ~6 menit
+  baseline e3 2400/3918 | 4.64 langkah/detik | 8.6 menit | sisa ~5 menit
+  baseline e3 2600/3918 | 4.64 langkah/detik | 9.3 menit | sisa ~5 menit
+  baseline e3 2800/3918 | 4.63 langkah/detik | 10.1 menit | sisa ~4 menit
+  baseline e3 3000/3918 | 4.63 langkah/detik | 10.8 menit | sisa ~3 menit
+  baseline e3 3200/3918 | 4.63 langkah/detik | 11.5 menit | sisa ~3 menit
+  baseline e3 3400/3918 | 4.63 langkah/detik | 12.2 menit | sisa ~2 menit
+  baseline e3 3600/3918 | 4.62 langkah/detik | 13.0 menit | sisa ~1 menit
+  baseline e3 3800/3918 | 4.62 langkah/detik | 13.7 menit | sisa ~0 menit
+  baseline e3 3918/3918 | 4.62 langkah/detik | 14.1 menit | sisa ~0 menit
+EPOK 3/14 | train_loss 0.2324 | val_loss 0.7692 | val_CER 0.1304 | val_WER 0.7143 | seq_acc  29.4% | lr 3.00e-04 | 43.4 menit
+  -> CER validasi terbaik 0.1304 (disimpan)
+  baseline e4 200/3918 | 4.56 langkah/detik | 0.7 menit | sisa ~14 menit
+  baseline e4 400/3918 | 4.57 langkah/detik | 1.5 menit | sisa ~13 menit
+  baseline e4 600/3918 | 4.60 langkah/detik | 2.2 menit | sisa ~12 menit
+  baseline e4 800/3918 | 4.61 langkah/detik | 2.9 menit | sisa ~11 menit
+  baseline e4 1000/3918 | 4.61 langkah/detik | 3.6 menit | sisa ~11 menit
+  baseline e4 1200/3918 | 4.61 langkah/detik | 4.3 menit | sisa ~10 menit
+  baseline e4 1400/3918 | 4.61 langkah/detik | 5.1 menit | sisa ~9 menit
+  baseline e4 1600/3918 | 4.62 langkah/detik | 5.8 menit | sisa ~8 menit
+  baseline e4 1800/3918 | 4.62 langkah/detik | 6.5 menit | sisa ~8 menit
+  baseline e4 2000/3918 | 4.62 langkah/detik | 7.2 menit | sisa ~7 menit
+  baseline e4 2200/3918 | 4.63 langkah/detik | 7.9 menit | sisa ~6 menit
+  baseline e4 2400/3918 | 4.63 langkah/detik | 8.6 menit | sisa ~5 menit
+  baseline e4 2600/3918 | 4.63 langkah/detik | 9.4 menit | sisa ~5 menit
+  baseline e4 2800/3918 | 4.63 langkah/detik | 10.1 menit | sisa ~4 menit
+  baseline e4 3000/3918 | 4.63 langkah/detik | 10.8 menit | sisa ~3 menit
+  baseline e4 3200/3918 | 4.63 langkah/detik | 11.5 menit | sisa ~3 menit
+  baseline e4 3400/3918 | 4.63 langkah/detik | 12.2 menit | sisa ~2 menit
+  baseline e4 3600/3918 | 4.63 langkah/detik | 13.0 menit | sisa ~1 menit
+  baseline e4 3800/3918 | 4.63 langkah/detik | 13.7 menit | sisa ~0 menit
+  baseline e4 3918/3918 | 4.63 langkah/detik | 14.1 menit | sisa ~0 menit
+EPOK 4/14 | train_loss 0.2024 | val_loss 0.8409 | val_CER 0.1221 | val_WER 0.7269 | seq_acc  29.4% | lr 3.00e-04 | 57.6 menit
+  -> CER validasi terbaik 0.1221 (disimpan)
+  baseline e5 200/3918 | 4.59 langkah/detik | 0.7 menit | sisa ~13 menit
+  baseline e5 400/3918 | 4.64 langkah/detik | 1.4 menit | sisa ~13 menit
+  baseline e5 600/3918 | 4.64 langkah/detik | 2.2 menit | sisa ~12 menit
+  baseline e5 800/3918 | 4.66 langkah/detik | 2.9 menit | sisa ~11 menit
+  baseline e5 1000/3918 | 4.65 langkah/detik | 3.6 menit | sisa ~10 menit
+  baseline e5 1200/3918 | 4.64 langkah/detik | 4.3 menit | sisa ~10 menit
+  baseline e5 1400/3918 | 4.64 langkah/detik | 5.0 menit | sisa ~9 menit
+  baseline e5 1600/3918 | 4.64 langkah/detik | 5.7 menit | sisa ~8 menit
+  baseline e5 1800/3918 | 4.64 langkah/detik | 6.5 menit | sisa ~8 menit
+  baseline e5 2000/3918 | 4.64 langkah/detik | 7.2 menit | sisa ~7 menit
+  baseline e5 2200/3918 | 4.64 langkah/detik | 7.9 menit | sisa ~6 menit
+  baseline e5 2400/3918 | 4.64 langkah/detik | 8.6 menit | sisa ~5 menit
+  baseline e5 2600/3918 | 4.63 langkah/detik | 9.4 menit | sisa ~5 menit
+  baseline e5 2800/3918 | 4.63 langkah/detik | 10.1 menit | sisa ~4 menit
+  baseline e5 3000/3918 | 4.64 langkah/detik | 10.8 menit | sisa ~3 menit
+  baseline e5 3200/3918 | 4.64 langkah/detik | 11.5 menit | sisa ~3 menit
+  baseline e5 3400/3918 | 4.63 langkah/detik | 12.2 menit | sisa ~2 menit
+  baseline e5 3600/3918 | 4.63 langkah/detik | 13.0 menit | sisa ~1 menit
+  baseline e5 3800/3918 | 4.63 langkah/detik | 13.7 menit | sisa ~0 menit
+  baseline e5 3918/3918 | 4.63 langkah/detik | 14.1 menit | sisa ~0 menit
+EPOK 5/14 | train_loss 0.1837 | val_loss 0.8914 | val_CER 0.1239 | val_WER 0.7308 | seq_acc  28.6% | lr 3.00e-04 | 71.7 menit
+  baseline e6 200/3918 | 4.60 langkah/detik | 0.7 menit | sisa ~13 menit
+  baseline e6 400/3918 | 4.62 langkah/detik | 1.4 menit | sisa ~13 menit
+  baseline e6 600/3918 | 4.63 langkah/detik | 2.2 menit | sisa ~12 menit
+  baseline e6 800/3918 | 4.63 langkah/detik | 2.9 menit | sisa ~11 menit
+  baseline e6 1000/3918 | 4.62 langkah/detik | 3.6 menit | sisa ~11 menit
+  baseline e6 1200/3918 | 4.62 langkah/detik | 4.3 menit | sisa ~10 menit
+  baseline e6 1400/3918 | 4.64 langkah/detik | 5.0 menit | sisa ~9 menit
+  baseline e6 1600/3918 | 4.63 langkah/detik | 5.8 menit | sisa ~8 menit
+  baseline e6 1800/3918 | 4.63 langkah/detik | 6.5 menit | sisa ~8 menit
+  baseline e6 2000/3918 | 4.62 langkah/detik | 7.2 menit | sisa ~7 menit
+  baseline e6 2200/3918 | 4.62 langkah/detik | 7.9 menit | sisa ~6 menit
+  baseline e6 2400/3918 | 4.62 langkah/detik | 8.7 menit | sisa ~5 menit
+  baseline e6 2600/3918 | 4.62 langkah/detik | 9.4 menit | sisa ~5 menit
+  baseline e6 2800/3918 | 4.62 langkah/detik | 10.1 menit | sisa ~4 menit
+  baseline e6 3000/3918 | 4.62 langkah/detik | 10.8 menit | sisa ~3 menit
+  baseline e6 3200/3918 | 4.61 langkah/detik | 11.6 menit | sisa ~3 menit
+  baseline e6 3400/3918 | 4.61 langkah/detik | 12.3 menit | sisa ~2 menit
+  baseline e6 3600/3918 | 4.62 langkah/detik | 13.0 menit | sisa ~1 menit
+  baseline e6 3800/3918 | 4.62 langkah/detik | 13.7 menit | sisa ~0 menit
+  baseline e6 3918/3918 | 4.62 langkah/detik | 14.1 menit | sisa ~0 menit
+EPOK 6/14 | train_loss 0.1756 | val_loss 0.9162 | val_CER 0.1270 | val_WER 0.7176 | seq_acc  28.6% | lr 3.00e-04 | 85.9 menit
+  baseline e7 200/3918 | 4.67 langkah/detik | 0.7 menit | sisa ~13 menit
+  baseline e7 400/3918 | 4.66 langkah/detik | 1.4 menit | sisa ~13 menit
+  baseline e7 600/3918 | 4.65 langkah/detik | 2.2 menit | sisa ~12 menit
+  baseline e7 800/3918 | 4.62 langkah/detik | 2.9 menit | sisa ~11 menit
+  baseline e7 1000/3918 | 4.60 langkah/detik | 3.6 menit | sisa ~11 menit
+  baseline e7 1200/3918 | 4.60 langkah/detik | 4.3 menit | sisa ~10 menit
+  baseline e7 1400/3918 | 4.61 langkah/detik | 5.1 menit | sisa ~9 menit
+  baseline e7 1600/3918 | 4.60 langkah/detik | 5.8 menit | sisa ~8 menit
+  baseline e7 1800/3918 | 4.60 langkah/detik | 6.5 menit | sisa ~8 menit
+  baseline e7 2000/3918 | 4.60 langkah/detik | 7.3 menit | sisa ~7 menit
+  baseline e7 2200/3918 | 4.59 langkah/detik | 8.0 menit | sisa ~6 menit
+  baseline e7 2400/3918 | 4.59 langkah/detik | 8.7 menit | sisa ~6 menit
+  baseline e7 2600/3918 | 4.58 langkah/detik | 9.5 menit | sisa ~5 menit
+  baseline e7 2800/3918 | 4.58 langkah/detik | 10.2 menit | sisa ~4 menit
+  baseline e7 3000/3918 | 4.58 langkah/detik | 10.9 menit | sisa ~3 menit
+  baseline e7 3200/3918 | 4.58 langkah/detik | 11.6 menit | sisa ~3 menit
+  baseline e7 3400/3918 | 4.58 langkah/detik | 12.4 menit | sisa ~2 menit
+  baseline e7 3600/3918 | 4.58 langkah/detik | 13.1 menit | sisa ~1 menit
+  baseline e7 3800/3918 | 4.58 langkah/detik | 13.8 menit | sisa ~0 menit
+  baseline e7 3918/3918 | 4.57 langkah/detik | 14.3 menit | sisa ~0 menit
+EPOK 7/14 | train_loss 0.1632 | val_loss 0.8850 | val_CER 0.1205 | val_WER 0.6739 | seq_acc  32.5% | lr 3.00e-04 | 100.2 menit
+  -> CER validasi terbaik 0.1205 (disimpan)
+  baseline e8 200/3918 | 4.51 langkah/detik | 0.7 menit | sisa ~14 menit
+  baseline e8 400/3918 | 4.50 langkah/detik | 1.5 menit | sisa ~13 menit
+  baseline e8 600/3918 | 4.50 langkah/detik | 2.2 menit | sisa ~12 menit
+  baseline e8 800/3918 | 4.50 langkah/detik | 3.0 menit | sisa ~12 menit
+  baseline e8 1000/3918 | 4.51 langkah/detik | 3.7 menit | sisa ~11 menit
+  baseline e8 1200/3918 | 4.52 langkah/detik | 4.4 menit | sisa ~10 menit
+  baseline e8 1400/3918 | 4.52 langkah/detik | 5.2 menit | sisa ~9 menit
+  baseline e8 1600/3918 | 4.51 langkah/detik | 5.9 menit | sisa ~9 menit
+  baseline e8 1800/3918 | 4.51 langkah/detik | 6.6 menit | sisa ~8 menit
+  baseline e8 2000/3918 | 4.51 langkah/detik | 7.4 menit | sisa ~7 menit
+  baseline e8 2200/3918 | 4.51 langkah/detik | 8.1 menit | sisa ~6 menit
+  baseline e8 2400/3918 | 4.51 langkah/detik | 8.9 menit | sisa ~6 menit
+  baseline e8 2600/3918 | 4.51 langkah/detik | 9.6 menit | sisa ~5 menit
+  baseline e8 2800/3918 | 4.51 langkah/detik | 10.3 menit | sisa ~4 menit
+  baseline e8 3000/3918 | 4.51 langkah/detik | 11.1 menit | sisa ~3 menit
+  baseline e8 3200/3918 | 4.51 langkah/detik | 11.8 menit | sisa ~3 menit
+  baseline e8 3400/3918 | 4.51 langkah/detik | 12.6 menit | sisa ~2 menit
+  baseline e8 3600/3918 | 4.51 langkah/detik | 13.3 menit | sisa ~1 menit
+  baseline e8 3800/3918 | 4.51 langkah/detik | 14.1 menit | sisa ~0 menit
+  baseline e8 3918/3918 | 4.51 langkah/detik | 14.5 menit | sisa ~0 menit
+EPOK 8/14 | train_loss 0.1558 | val_loss 0.9366 | val_CER 0.1241 | val_WER 0.6964 | seq_acc  29.4% | lr 3.00e-04 | 114.7 menit
+  baseline e9 200/3918 | 4.63 langkah/detik | 0.7 menit | sisa ~13 menit
+  baseline e9 400/3918 | 4.60 langkah/detik | 1.4 menit | sisa ~13 menit
+  baseline e9 600/3918 | 4.58 langkah/detik | 2.2 menit | sisa ~12 menit
+  baseline e9 800/3918 | 4.60 langkah/detik | 2.9 menit | sisa ~11 menit
+  baseline e9 1000/3918 | 4.60 langkah/detik | 3.6 menit | sisa ~11 menit
+  baseline e9 1200/3918 | 4.59 langkah/detik | 4.4 menit | sisa ~10 menit
+  baseline e9 1400/3918 | 4.59 langkah/detik | 5.1 menit | sisa ~9 menit
+  baseline e9 1600/3918 | 4.59 langkah/detik | 5.8 menit | sisa ~8 menit
+  baseline e9 1800/3918 | 4.59 langkah/detik | 6.5 menit | sisa ~8 menit
+  baseline e9 2000/3918 | 4.59 langkah/detik | 7.3 menit | sisa ~7 menit
+  baseline e9 2200/3918 | 4.59 langkah/detik | 8.0 menit | sisa ~6 menit
+  baseline e9 2400/3918 | 4.59 langkah/detik | 8.7 menit | sisa ~6 menit
+  baseline e9 2600/3918 | 4.59 langkah/detik | 9.4 menit | sisa ~5 menit
+  baseline e9 2800/3918 | 4.59 langkah/detik | 10.2 menit | sisa ~4 menit
+  baseline e9 3000/3918 | 4.60 langkah/detik | 10.9 menit | sisa ~3 menit
+  baseline e9 3200/3918 | 4.60 langkah/detik | 11.6 menit | sisa ~3 menit
+  baseline e9 3400/3918 | 4.59 langkah/detik | 12.3 menit | sisa ~2 menit
+  baseline e9 3600/3918 | 4.59 langkah/detik | 13.1 menit | sisa ~1 menit
+  baseline e9 3800/3918 | 4.60 langkah/detik | 13.8 menit | sisa ~0 menit
+  baseline e9 3918/3918 | 4.60 langkah/detik | 14.2 menit | sisa ~0 menit
+EPOK 9/14 | train_loss 0.1514 | val_loss 0.8927 | val_CER 0.1321 | val_WER 0.7103 | seq_acc  29.4% | lr 3.00e-04 | 128.9 menit
+  baseline e10 200/3918 | 4.55 langkah/detik | 0.7 menit | sisa ~14 menit
+  baseline e10 400/3918 | 4.55 langkah/detik | 1.5 menit | sisa ~13 menit
+  baseline e10 600/3918 | 4.58 langkah/detik | 2.2 menit | sisa ~12 menit
+  baseline e10 800/3918 | 4.60 langkah/detik | 2.9 menit | sisa ~11 menit
+  baseline e10 1000/3918 | 4.61 langkah/detik | 3.6 menit | sisa ~11 menit
+  baseline e10 1200/3918 | 4.60 langkah/detik | 4.3 menit | sisa ~10 menit
+  baseline e10 1400/3918 | 4.60 langkah/detik | 5.1 menit | sisa ~9 menit
+  baseline e10 1600/3918 | 4.60 langkah/detik | 5.8 menit | sisa ~8 menit
+  baseline e10 1800/3918 | 4.60 langkah/detik | 6.5 menit | sisa ~8 menit
+  baseline e10 2000/3918 | 4.60 langkah/detik | 7.3 menit | sisa ~7 menit
+  baseline e10 2200/3918 | 4.60 langkah/detik | 8.0 menit | sisa ~6 menit
+  baseline e10 2400/3918 | 4.60 langkah/detik | 8.7 menit | sisa ~6 menit
+  baseline e10 2600/3918 | 4.60 langkah/detik | 9.4 menit | sisa ~5 menit
+  baseline e10 2800/3918 | 4.60 langkah/detik | 10.1 menit | sisa ~4 menit
+  baseline e10 3000/3918 | 4.60 langkah/detik | 10.9 menit | sisa ~3 menit
+  baseline e10 3200/3918 | 4.60 langkah/detik | 11.6 menit | sisa ~3 menit
+  baseline e10 3400/3918 | 4.60 langkah/detik | 12.3 menit | sisa ~2 menit
+  baseline e10 3600/3918 | 4.60 langkah/detik | 13.0 menit | sisa ~1 menit
+  baseline e10 3800/3918 | 4.60 langkah/detik | 13.8 menit | sisa ~0 menit
+  baseline e10 3918/3918 | 4.60 langkah/detik | 14.2 menit | sisa ~0 menit
+EPOK 10/14 | train_loss 0.1493 | val_loss 0.9334 | val_CER 0.1084 | val_WER 0.6574 | seq_acc  34.9% | lr 3.00e-04 | 143.1 menit
+  -> CER validasi terbaik 0.1084 (disimpan)
+  baseline e11 200/3918 | 4.56 langkah/detik | 0.7 menit | sisa ~14 menit
+  baseline e11 400/3918 | 4.59 langkah/detik | 1.5 menit | sisa ~13 menit
+  baseline e11 600/3918 | 4.61 langkah/detik | 2.2 menit | sisa ~12 menit
+  baseline e11 800/3918 | 4.60 langkah/detik | 2.9 menit | sisa ~11 menit
+  baseline e11 1000/3918 | 4.59 langkah/detik | 3.6 menit | sisa ~11 menit
+  baseline e11 1200/3918 | 4.60 langkah/detik | 4.4 menit | sisa ~10 menit
+  baseline e11 1400/3918 | 4.60 langkah/detik | 5.1 menit | sisa ~9 menit
+  baseline e11 1600/3918 | 4.60 langkah/detik | 5.8 menit | sisa ~8 menit
+  baseline e11 1800/3918 | 4.59 langkah/detik | 6.5 menit | sisa ~8 menit
+  baseline e11 2000/3918 | 4.60 langkah/detik | 7.3 menit | sisa ~7 menit
+  baseline e11 2200/3918 | 4.59 langkah/detik | 8.0 menit | sisa ~6 menit
+  baseline e11 2400/3918 | 4.59 langkah/detik | 8.7 menit | sisa ~6 menit
+  baseline e11 2600/3918 | 4.58 langkah/detik | 9.5 menit | sisa ~5 menit
+  baseline e11 2800/3918 | 4.58 langkah/detik | 10.2 menit | sisa ~4 menit
+  baseline e11 3000/3918 | 4.58 langkah/detik | 10.9 menit | sisa ~3 menit
+  baseline e11 3200/3918 | 4.58 langkah/detik | 11.6 menit | sisa ~3 menit
+  baseline e11 3400/3918 | 4.58 langkah/detik | 12.4 menit | sisa ~2 menit
+  baseline e11 3600/3918 | 4.58 langkah/detik | 13.1 menit | sisa ~1 menit
+  baseline e11 3800/3918 | 4.57 langkah/detik | 13.8 menit | sisa ~0 menit
+  baseline e11 3918/3918 | 4.58 langkah/detik | 14.3 menit | sisa ~0 menit
+EPOK 11/14 | train_loss 0.1434 | val_loss 1.0314 | val_CER 0.1183 | val_WER 0.6753 | seq_acc  33.3% | lr 3.00e-04 | 157.4 menit
+  baseline e12 200/3918 | 4.57 langkah/detik | 0.7 menit | sisa ~14 menit
+  baseline e12 400/3918 | 4.58 langkah/detik | 1.5 menit | sisa ~13 menit
+  baseline e12 600/3918 | 4.57 langkah/detik | 2.2 menit | sisa ~12 menit
+  baseline e12 800/3918 | 4.57 langkah/detik | 2.9 menit | sisa ~11 menit
+  baseline e12 1000/3918 | 4.59 langkah/detik | 3.6 menit | sisa ~11 menit
+  baseline e12 1200/3918 | 4.59 langkah/detik | 4.4 menit | sisa ~10 menit
+  baseline e12 1400/3918 | 4.58 langkah/detik | 5.1 menit | sisa ~9 menit
+  baseline e12 1600/3918 | 4.58 langkah/detik | 5.8 menit | sisa ~8 menit
+  baseline e12 1800/3918 | 4.58 langkah/detik | 6.5 menit | sisa ~8 menit
+  baseline e12 2000/3918 | 4.59 langkah/detik | 7.3 menit | sisa ~7 menit
+  baseline e12 2200/3918 | 4.58 langkah/detik | 8.0 menit | sisa ~6 menit
+  baseline e12 2400/3918 | 4.58 langkah/detik | 8.7 menit | sisa ~6 menit
+  baseline e12 2600/3918 | 4.58 langkah/detik | 9.5 menit | sisa ~5 menit
+  baseline e12 2800/3918 | 4.58 langkah/detik | 10.2 menit | sisa ~4 menit
+  baseline e12 3000/3918 | 4.58 langkah/detik | 10.9 menit | sisa ~3 menit
+  baseline e12 3200/3918 | 4.58 langkah/detik | 11.7 menit | sisa ~3 menit
+  baseline e12 3400/3918 | 4.58 langkah/detik | 12.4 menit | sisa ~2 menit
+  baseline e12 3600/3918 | 4.58 langkah/detik | 13.1 menit | sisa ~1 menit
+  baseline e12 3800/3918 | 4.58 langkah/detik | 13.8 menit | sisa ~0 menit
+  baseline e12 3918/3918 | 4.57 langkah/detik | 14.3 menit | sisa ~0 menit
+EPOK 12/14 | train_loss 0.1395 | val_loss 1.0217 | val_CER 0.1225 | val_WER 0.7063 | seq_acc  29.4% | lr 3.00e-04 | 171.7 menit
+  baseline e13 200/3918 | 4.64 langkah/detik | 0.7 menit | sisa ~13 menit
+  baseline e13 400/3918 | 4.64 langkah/detik | 1.4 menit | sisa ~13 menit
+  baseline e13 600/3918 | 4.63 langkah/detik | 2.2 menit | sisa ~12 menit
+  baseline e13 800/3918 | 4.63 langkah/detik | 2.9 menit | sisa ~11 menit
+  baseline e13 1000/3918 | 4.62 langkah/detik | 3.6 menit | sisa ~11 menit
+  baseline e13 1200/3918 | 4.62 langkah/detik | 4.3 menit | sisa ~10 menit
+  baseline e13 1400/3918 | 4.60 langkah/detik | 5.1 menit | sisa ~9 menit
+  baseline e13 1600/3918 | 4.61 langkah/detik | 5.8 menit | sisa ~8 menit
+  baseline e13 1800/3918 | 4.61 langkah/detik | 6.5 menit | sisa ~8 menit
+  baseline e13 2000/3918 | 4.61 langkah/detik | 7.2 menit | sisa ~7 menit
+  baseline e13 2200/3918 | 4.61 langkah/detik | 8.0 menit | sisa ~6 menit
+  baseline e13 2400/3918 | 4.61 langkah/detik | 8.7 menit | sisa ~5 menit
+  baseline e13 2600/3918 | 4.61 langkah/detik | 9.4 menit | sisa ~5 menit
+  baseline e13 2800/3918 | 4.61 langkah/detik | 10.1 menit | sisa ~4 menit
+  baseline e13 3000/3918 | 4.61 langkah/detik | 10.8 menit | sisa ~3 menit
+  baseline e13 3200/3918 | 4.61 langkah/detik | 11.6 menit | sisa ~3 menit
+  baseline e13 3400/3918 | 4.61 langkah/detik | 12.3 menit | sisa ~2 menit
+  baseline e13 3600/3918 | 4.61 langkah/detik | 13.0 menit | sisa ~1 menit
+  baseline e13 3800/3918 | 4.61 langkah/detik | 13.7 menit | sisa ~0 menit
+  baseline e13 3918/3918 | 4.61 langkah/detik | 14.2 menit | sisa ~0 menit
+EPOK 13/14 | train_loss 0.1373 | val_loss 1.1014 | val_CER 0.1249 | val_WER 0.7116 | seq_acc  30.2% | lr 3.00e-04 | 185.9 menit
+  baseline e14 200/3918 | 4.61 langkah/detik | 0.7 menit | sisa ~13 menit
+  baseline e14 400/3918 | 4.60 langkah/detik | 1.4 menit | sisa ~13 menit
+  baseline e14 600/3918 | 4.61 langkah/detik | 2.2 menit | sisa ~12 menit
+  baseline e14 800/3918 | 4.61 langkah/detik | 2.9 menit | sisa ~11 menit
+  baseline e14 1000/3918 | 4.60 langkah/detik | 3.6 menit | sisa ~11 menit
+  baseline e14 1200/3918 | 4.60 langkah/detik | 4.3 menit | sisa ~10 menit
+  baseline e14 1400/3918 | 4.59 langkah/detik | 5.1 menit | sisa ~9 menit
+  baseline e14 1600/3918 | 4.60 langkah/detik | 5.8 menit | sisa ~8 menit
+  baseline e14 1800/3918 | 4.60 langkah/detik | 6.5 menit | sisa ~8 menit
+  baseline e14 2000/3918 | 4.60 langkah/detik | 7.3 menit | sisa ~7 menit
+  baseline e14 2200/3918 | 4.60 langkah/detik | 8.0 menit | sisa ~6 menit
+  baseline e14 2400/3918 | 4.60 langkah/detik | 8.7 menit | sisa ~6 menit
+  baseline e14 2600/3918 | 4.60 langkah/detik | 9.4 menit | sisa ~5 menit
+  baseline e14 2800/3918 | 4.60 langkah/detik | 10.1 menit | sisa ~4 menit
+  baseline e14 3000/3918 | 4.60 langkah/detik | 10.9 menit | sisa ~3 menit
+  baseline e14 3200/3918 | 4.60 langkah/detik | 11.6 menit | sisa ~3 menit
+  baseline e14 3400/3918 | 4.60 langkah/detik | 12.3 menit | sisa ~2 menit
+  baseline e14 3600/3918 | 4.60 langkah/detik | 13.1 menit | sisa ~1 menit
+  baseline e14 3800/3918 | 4.60 langkah/detik | 13.8 menit | sisa ~0 menit
+  baseline e14 3918/3918 | 4.60 langkah/detik | 14.2 menit | sisa ~0 menit
+EPOK 14/14 | train_loss 0.1329 | val_loss 1.0148 | val_CER 0.1098 | val_WER 0.6455 | seq_acc  35.7% | lr 1.50e-04 | 200.1 menit
+kurva -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\curves_baseline_v6_4.png
+
+########## cell 12: # CELL 12 - latih model utama (PARSeq pra-latih) ##########
+Loading pre-trained CRNN from baudm/parseq...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+Mixed phase: full CNN and recognition head trainable.
+parameter model utama (pra-latih): 8,371,187
+model utama mulai dari bobot pra-latih PARSeq
+kapasitas: pembanding 8,382,841 parameter vs utama 8,371,187 parameter (rasio 1.00x)
+  main e1 200/3918 | 3.45 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e1 400/3918 | 3.47 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e1 600/3918 | 3.48 langkah/detik | 2.9 menit | sisa ~16 menit
+  main e1 800/3918 | 3.48 langkah/detik | 3.8 menit | sisa ~15 menit
+  main e1 1000/3918 | 3.48 langkah/detik | 4.8 menit | sisa ~14 menit
+  main e1 1200/3918 | 3.49 langkah/detik | 5.7 menit | sisa ~13 menit
+  main e1 1400/3918 | 3.49 langkah/detik | 6.7 menit | sisa ~12 menit
+  main e1 1600/3918 | 3.49 langkah/detik | 7.6 menit | sisa ~11 menit
+  main e1 1800/3918 | 3.49 langkah/detik | 8.6 menit | sisa ~10 menit
+  main e1 2000/3918 | 3.49 langkah/detik | 9.6 menit | sisa ~9 menit
+  main e1 2200/3918 | 3.49 langkah/detik | 10.5 menit | sisa ~8 menit
+  main e1 2400/3918 | 3.48 langkah/detik | 11.5 menit | sisa ~7 menit
+  main e1 2600/3918 | 3.49 langkah/detik | 12.4 menit | sisa ~6 menit
+  main e1 2800/3918 | 3.48 langkah/detik | 13.4 menit | sisa ~5 menit
+  main e1 3000/3918 | 3.49 langkah/detik | 14.3 menit | sisa ~4 menit
+  main e1 3200/3918 | 3.48 langkah/detik | 15.3 menit | sisa ~3 menit
+  main e1 3400/3918 | 3.48 langkah/detik | 16.3 menit | sisa ~2 menit
+  main e1 3600/3918 | 3.48 langkah/detik | 17.2 menit | sisa ~2 menit
+  main e1 3800/3918 | 3.48 langkah/detik | 18.2 menit | sisa ~1 menit
+  main e1 3918/3918 | 3.48 langkah/detik | 18.7 menit | sisa ~0 menit
+EPOK 1/14 | train_loss 1.2636 | val_loss 0.6581 | val_CER 0.1467 | val_WER 0.7209 | seq_acc  25.4% | lr 2.00e-05 | 18.7 menit
+  -> CER validasi terbaik 0.1467 (disimpan)
+  main e2 200/3918 | 3.46 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e2 400/3918 | 3.47 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e2 600/3918 | 3.47 langkah/detik | 2.9 menit | sisa ~16 menit
+  main e2 800/3918 | 3.48 langkah/detik | 3.8 menit | sisa ~15 menit
+  main e2 1000/3918 | 3.48 langkah/detik | 4.8 menit | sisa ~14 menit
+  main e2 1200/3918 | 3.48 langkah/detik | 5.7 menit | sisa ~13 menit
+  main e2 1400/3918 | 3.48 langkah/detik | 6.7 menit | sisa ~12 menit
+  main e2 1600/3918 | 3.48 langkah/detik | 7.7 menit | sisa ~11 menit
+  main e2 1800/3918 | 3.48 langkah/detik | 8.6 menit | sisa ~10 menit
+  main e2 2000/3918 | 3.48 langkah/detik | 9.6 menit | sisa ~9 menit
+  main e2 2200/3918 | 3.48 langkah/detik | 10.5 menit | sisa ~8 menit
+  main e2 2400/3918 | 3.48 langkah/detik | 11.5 menit | sisa ~7 menit
+  main e2 2600/3918 | 3.48 langkah/detik | 12.4 menit | sisa ~6 menit
+  main e2 2800/3918 | 3.48 langkah/detik | 13.4 menit | sisa ~5 menit
+  main e2 3000/3918 | 3.48 langkah/detik | 14.4 menit | sisa ~4 menit
+  main e2 3200/3918 | 3.48 langkah/detik | 15.3 menit | sisa ~3 menit
+  main e2 3400/3918 | 3.47 langkah/detik | 16.3 menit | sisa ~2 menit
+  main e2 3600/3918 | 3.47 langkah/detik | 17.3 menit | sisa ~2 menit
+  main e2 3800/3918 | 3.47 langkah/detik | 18.2 menit | sisa ~1 menit
+  main e2 3918/3918 | 3.47 langkah/detik | 18.8 menit | sisa ~0 menit
+EPOK 2/14 | train_loss 0.3249 | val_loss 0.6236 | val_CER 0.1285 | val_WER 0.7037 | seq_acc  28.6% | lr 2.00e-05 | 37.6 menit
+  -> CER validasi terbaik 0.1285 (disimpan)
+  main e3 200/3918 | 3.49 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e3 400/3918 | 3.48 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e3 600/3918 | 3.49 langkah/detik | 2.9 menit | sisa ~16 menit
+  main e3 800/3918 | 3.50 langkah/detik | 3.8 menit | sisa ~15 menit
+  main e3 1000/3918 | 3.49 langkah/detik | 4.8 menit | sisa ~14 menit
+  main e3 1200/3918 | 3.49 langkah/detik | 5.7 menit | sisa ~13 menit
+  main e3 1400/3918 | 3.49 langkah/detik | 6.7 menit | sisa ~12 menit
+  main e3 1600/3918 | 3.49 langkah/detik | 7.6 menit | sisa ~11 menit
+  main e3 1800/3918 | 3.49 langkah/detik | 8.6 menit | sisa ~10 menit
+  main e3 2000/3918 | 3.49 langkah/detik | 9.6 menit | sisa ~9 menit
+  main e3 2200/3918 | 3.49 langkah/detik | 10.5 menit | sisa ~8 menit
+  main e3 2400/3918 | 3.49 langkah/detik | 11.5 menit | sisa ~7 menit
+  main e3 2600/3918 | 3.49 langkah/detik | 12.4 menit | sisa ~6 menit
+  main e3 2800/3918 | 3.49 langkah/detik | 13.4 menit | sisa ~5 menit
+  main e3 3000/3918 | 3.49 langkah/detik | 14.3 menit | sisa ~4 menit
+  main e3 3200/3918 | 3.49 langkah/detik | 15.3 menit | sisa ~3 menit
+  main e3 3400/3918 | 3.49 langkah/detik | 16.2 menit | sisa ~2 menit
+  main e3 3600/3918 | 3.49 langkah/detik | 17.2 menit | sisa ~2 menit
+  main e3 3800/3918 | 3.49 langkah/detik | 18.2 menit | sisa ~1 menit
+  main e3 3918/3918 | 3.49 langkah/detik | 18.7 menit | sisa ~0 menit
+EPOK 3/14 | train_loss 0.2620 | val_loss 0.6518 | val_CER 0.1233 | val_WER 0.6944 | seq_acc  27.0% | lr 2.00e-05 | 56.3 menit
+  -> CER validasi terbaik 0.1233 (disimpan)
+  main e4 200/3918 | 3.48 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e4 400/3918 | 3.49 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e4 600/3918 | 3.49 langkah/detik | 2.9 menit | sisa ~16 menit
+  main e4 800/3918 | 3.50 langkah/detik | 3.8 menit | sisa ~15 menit
+  main e4 1000/3918 | 3.50 langkah/detik | 4.8 menit | sisa ~14 menit
+  main e4 1200/3918 | 3.50 langkah/detik | 5.7 menit | sisa ~13 menit
+  main e4 1400/3918 | 3.50 langkah/detik | 6.7 menit | sisa ~12 menit
+  main e4 1600/3918 | 3.50 langkah/detik | 7.6 menit | sisa ~11 menit
+  main e4 1800/3918 | 3.50 langkah/detik | 8.6 menit | sisa ~10 menit
+  main e4 2000/3918 | 3.50 langkah/detik | 9.5 menit | sisa ~9 menit
+  main e4 2200/3918 | 3.49 langkah/detik | 10.5 menit | sisa ~8 menit
+  main e4 2400/3918 | 3.49 langkah/detik | 11.5 menit | sisa ~7 menit
+  main e4 2600/3918 | 3.49 langkah/detik | 12.4 menit | sisa ~6 menit
+  main e4 2800/3918 | 3.49 langkah/detik | 13.4 menit | sisa ~5 menit
+  main e4 3000/3918 | 3.49 langkah/detik | 14.3 menit | sisa ~4 menit
+  main e4 3200/3918 | 3.49 langkah/detik | 15.3 menit | sisa ~3 menit
+  main e4 3400/3918 | 3.49 langkah/detik | 16.2 menit | sisa ~2 menit
+  main e4 3600/3918 | 3.49 langkah/detik | 17.2 menit | sisa ~2 menit
+  main e4 3800/3918 | 3.49 langkah/detik | 18.1 menit | sisa ~1 menit
+  main e4 3918/3918 | 3.49 langkah/detik | 18.7 menit | sisa ~0 menit
+EPOK 4/14 | train_loss 0.2283 | val_loss 0.6383 | val_CER 0.1111 | val_WER 0.6554 | seq_acc  34.9% | lr 2.00e-05 | 75.0 menit
+  -> CER validasi terbaik 0.1111 (disimpan)
+  main e5 200/3918 | 3.49 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e5 400/3918 | 3.50 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e5 600/3918 | 3.50 langkah/detik | 2.9 menit | sisa ~16 menit
+  main e5 800/3918 | 3.49 langkah/detik | 3.8 menit | sisa ~15 menit
+  main e5 1000/3918 | 3.49 langkah/detik | 4.8 menit | sisa ~14 menit
+  main e5 1200/3918 | 3.49 langkah/detik | 5.7 menit | sisa ~13 menit
+  main e5 1400/3918 | 3.49 langkah/detik | 6.7 menit | sisa ~12 menit
+  main e5 1600/3918 | 3.48 langkah/detik | 7.7 menit | sisa ~11 menit
+  main e5 1800/3918 | 3.48 langkah/detik | 8.6 menit | sisa ~10 menit
+  main e5 2000/3918 | 3.48 langkah/detik | 9.6 menit | sisa ~9 menit
+  main e5 2200/3918 | 3.48 langkah/detik | 10.5 menit | sisa ~8 menit
+  main e5 2400/3918 | 3.48 langkah/detik | 11.5 menit | sisa ~7 menit
+  main e5 2600/3918 | 3.48 langkah/detik | 12.5 menit | sisa ~6 menit
+  main e5 2800/3918 | 3.48 langkah/detik | 13.4 menit | sisa ~5 menit
+  main e5 3000/3918 | 3.48 langkah/detik | 14.4 menit | sisa ~4 menit
+  main e5 3200/3918 | 3.48 langkah/detik | 15.3 menit | sisa ~3 menit
+  main e5 3400/3918 | 3.48 langkah/detik | 16.3 menit | sisa ~2 menit
+  main e5 3600/3918 | 3.48 langkah/detik | 17.3 menit | sisa ~2 menit
+  main e5 3800/3918 | 3.48 langkah/detik | 18.2 menit | sisa ~1 menit
+  main e5 3918/3918 | 3.48 langkah/detik | 18.8 menit | sisa ~0 menit
+EPOK 5/14 | train_loss 0.2101 | val_loss 0.6274 | val_CER 0.1080 | val_WER 0.6475 | seq_acc  33.3% | lr 2.00e-05 | 93.8 menit
+  -> CER validasi terbaik 0.1080 (disimpan)
+  main e6 200/3918 | 3.50 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e6 400/3918 | 3.48 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e6 600/3918 | 3.47 langkah/detik | 2.9 menit | sisa ~16 menit
+  main e6 800/3918 | 3.48 langkah/detik | 3.8 menit | sisa ~15 menit
+  main e6 1000/3918 | 3.48 langkah/detik | 4.8 menit | sisa ~14 menit
+  main e6 1200/3918 | 3.47 langkah/detik | 5.8 menit | sisa ~13 menit
+  main e6 1400/3918 | 3.47 langkah/detik | 6.7 menit | sisa ~12 menit
+  main e6 1600/3918 | 3.48 langkah/detik | 7.7 menit | sisa ~11 menit
+  main e6 1800/3918 | 3.48 langkah/detik | 8.6 menit | sisa ~10 menit
+  main e6 2000/3918 | 3.48 langkah/detik | 9.6 menit | sisa ~9 menit
+  main e6 2200/3918 | 3.48 langkah/detik | 10.5 menit | sisa ~8 menit
+  main e6 2400/3918 | 3.48 langkah/detik | 11.5 menit | sisa ~7 menit
+  main e6 2600/3918 | 3.48 langkah/detik | 12.5 menit | sisa ~6 menit
+  main e6 2800/3918 | 3.48 langkah/detik | 13.4 menit | sisa ~5 menit
+  main e6 3000/3918 | 3.48 langkah/detik | 14.4 menit | sisa ~4 menit
+  main e6 3200/3918 | 3.48 langkah/detik | 15.3 menit | sisa ~3 menit
+  main e6 3400/3918 | 3.47 langkah/detik | 16.3 menit | sisa ~2 menit
+  main e6 3600/3918 | 3.47 langkah/detik | 17.3 menit | sisa ~2 menit
+  main e6 3800/3918 | 3.47 langkah/detik | 18.2 menit | sisa ~1 menit
+  main e6 3918/3918 | 3.47 langkah/detik | 18.8 menit | sisa ~0 menit
+EPOK 6/14 | train_loss 0.1988 | val_loss 0.6813 | val_CER 0.1127 | val_WER 0.6574 | seq_acc  35.7% | lr 2.00e-05 | 112.6 menit
+  main e7 200/3918 | 3.48 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e7 400/3918 | 3.47 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e7 600/3918 | 3.48 langkah/detik | 2.9 menit | sisa ~16 menit
+  main e7 800/3918 | 3.48 langkah/detik | 3.8 menit | sisa ~15 menit
+  main e7 1000/3918 | 3.47 langkah/detik | 4.8 menit | sisa ~14 menit
+  main e7 1200/3918 | 3.47 langkah/detik | 5.8 menit | sisa ~13 menit
+  main e7 1400/3918 | 3.47 langkah/detik | 6.7 menit | sisa ~12 menit
+  main e7 1600/3918 | 3.47 langkah/detik | 7.7 menit | sisa ~11 menit
+  main e7 1800/3918 | 3.47 langkah/detik | 8.6 menit | sisa ~10 menit
+  main e7 2000/3918 | 3.47 langkah/detik | 9.6 menit | sisa ~9 menit
+  main e7 2200/3918 | 3.47 langkah/detik | 10.6 menit | sisa ~8 menit
+  main e7 2400/3918 | 3.47 langkah/detik | 11.5 menit | sisa ~7 menit
+  main e7 2600/3918 | 3.47 langkah/detik | 12.5 menit | sisa ~6 menit
+  main e7 2800/3918 | 3.47 langkah/detik | 13.5 menit | sisa ~5 menit
+  main e7 3000/3918 | 3.47 langkah/detik | 14.4 menit | sisa ~4 menit
+  main e7 3200/3918 | 3.47 langkah/detik | 15.4 menit | sisa ~3 menit
+  main e7 3400/3918 | 3.47 langkah/detik | 16.3 menit | sisa ~2 menit
+  main e7 3600/3918 | 3.47 langkah/detik | 17.3 menit | sisa ~2 menit
+  main e7 3800/3918 | 3.47 langkah/detik | 18.3 menit | sisa ~1 menit
+  main e7 3918/3918 | 3.47 langkah/detik | 18.8 menit | sisa ~0 menit
+EPOK 7/14 | train_loss 0.1892 | val_loss 0.6811 | val_CER 0.0986 | val_WER 0.6217 | seq_acc  39.7% | lr 2.00e-05 | 131.4 menit
+  -> CER validasi terbaik 0.0986 (disimpan)
+  main e8 200/3918 | 3.50 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e8 400/3918 | 3.50 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e8 600/3918 | 3.49 langkah/detik | 2.9 menit | sisa ~16 menit
+  main e8 800/3918 | 3.49 langkah/detik | 3.8 menit | sisa ~15 menit
+  main e8 1000/3918 | 3.50 langkah/detik | 4.8 menit | sisa ~14 menit
+  main e8 1200/3918 | 3.50 langkah/detik | 5.7 menit | sisa ~13 menit
+  main e8 1400/3918 | 3.49 langkah/detik | 6.7 menit | sisa ~12 menit
+  main e8 1600/3918 | 3.49 langkah/detik | 7.6 menit | sisa ~11 menit
+  main e8 1800/3918 | 3.49 langkah/detik | 8.6 menit | sisa ~10 menit
+  main e8 2000/3918 | 3.49 langkah/detik | 9.6 menit | sisa ~9 menit
+  main e8 2200/3918 | 3.49 langkah/detik | 10.5 menit | sisa ~8 menit
+  main e8 2400/3918 | 3.49 langkah/detik | 11.5 menit | sisa ~7 menit
+  main e8 2600/3918 | 3.49 langkah/detik | 12.4 menit | sisa ~6 menit
+  main e8 2800/3918 | 3.49 langkah/detik | 13.4 menit | sisa ~5 menit
+  main e8 3000/3918 | 3.49 langkah/detik | 14.3 menit | sisa ~4 menit
+  main e8 3200/3918 | 3.49 langkah/detik | 15.3 menit | sisa ~3 menit
+  main e8 3400/3918 | 3.49 langkah/detik | 16.2 menit | sisa ~2 menit
+  main e8 3600/3918 | 3.49 langkah/detik | 17.2 menit | sisa ~2 menit
+  main e8 3800/3918 | 3.49 langkah/detik | 18.2 menit | sisa ~1 menit
+  main e8 3918/3918 | 3.49 langkah/detik | 18.7 menit | sisa ~0 menit
+EPOK 8/14 | train_loss 0.1812 | val_loss 0.6345 | val_CER 0.0952 | val_WER 0.6362 | seq_acc  36.5% | lr 2.00e-05 | 150.2 menit
+  -> CER validasi terbaik 0.0952 (disimpan)
+  main e9 200/3918 | 3.47 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e9 400/3918 | 3.48 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e9 600/3918 | 3.47 langkah/detik | 2.9 menit | sisa ~16 menit
+  main e9 800/3918 | 3.48 langkah/detik | 3.8 menit | sisa ~15 menit
+  main e9 1000/3918 | 3.48 langkah/detik | 4.8 menit | sisa ~14 menit
+  main e9 1200/3918 | 3.48 langkah/detik | 5.7 menit | sisa ~13 menit
+  main e9 1400/3918 | 3.48 langkah/detik | 6.7 menit | sisa ~12 menit
+  main e9 1600/3918 | 3.48 langkah/detik | 7.7 menit | sisa ~11 menit
+  main e9 1800/3918 | 3.48 langkah/detik | 8.6 menit | sisa ~10 menit
+  main e9 2000/3918 | 3.48 langkah/detik | 9.6 menit | sisa ~9 menit
+  main e9 2200/3918 | 3.47 langkah/detik | 10.6 menit | sisa ~8 menit
+  main e9 2400/3918 | 3.46 langkah/detik | 11.6 menit | sisa ~7 menit
+  main e9 2600/3918 | 3.42 langkah/detik | 12.7 menit | sisa ~6 menit
+  main e9 2800/3918 | 3.40 langkah/detik | 13.7 menit | sisa ~5 menit
+  main e9 3000/3918 | 3.39 langkah/detik | 14.8 menit | sisa ~5 menit
+  main e9 3200/3918 | 3.38 langkah/detik | 15.8 menit | sisa ~4 menit
+  main e9 3400/3918 | 3.37 langkah/detik | 16.8 menit | sisa ~3 menit
+  main e9 3600/3918 | 3.36 langkah/detik | 17.9 menit | sisa ~2 menit
+  main e9 3800/3918 | 3.35 langkah/detik | 18.9 menit | sisa ~1 menit
+  main e9 3918/3918 | 3.35 langkah/detik | 19.5 menit | sisa ~0 menit
+EPOK 9/14 | train_loss 0.1740 | val_loss 0.6711 | val_CER 0.0976 | val_WER 0.6257 | seq_acc  37.3% | lr 2.00e-05 | 169.7 menit
+  main e10 200/3918 | 3.45 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e10 400/3918 | 3.46 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e10 600/3918 | 3.46 langkah/detik | 2.9 menit | sisa ~16 menit
+  main e10 800/3918 | 3.46 langkah/detik | 3.9 menit | sisa ~15 menit
+  main e10 1000/3918 | 3.46 langkah/detik | 4.8 menit | sisa ~14 menit
+  main e10 1200/3918 | 3.46 langkah/detik | 5.8 menit | sisa ~13 menit
+  main e10 1400/3918 | 3.46 langkah/detik | 6.7 menit | sisa ~12 menit
+  main e10 1600/3918 | 3.46 langkah/detik | 7.7 menit | sisa ~11 menit
+  main e10 1800/3918 | 3.46 langkah/detik | 8.7 menit | sisa ~10 menit
+  main e10 2000/3918 | 3.46 langkah/detik | 9.6 menit | sisa ~9 menit
+  main e10 2200/3918 | 3.46 langkah/detik | 10.6 menit | sisa ~8 menit
+  main e10 2400/3918 | 3.45 langkah/detik | 11.6 menit | sisa ~7 menit
+  main e10 2600/3918 | 3.46 langkah/detik | 12.5 menit | sisa ~6 menit
+  main e10 2800/3918 | 3.45 langkah/detik | 13.5 menit | sisa ~5 menit
+  main e10 3000/3918 | 3.46 langkah/detik | 14.5 menit | sisa ~4 menit
+  main e10 3200/3918 | 3.46 langkah/detik | 15.4 menit | sisa ~3 menit
+  main e10 3400/3918 | 3.46 langkah/detik | 16.4 menit | sisa ~2 menit
+  main e10 3600/3918 | 3.46 langkah/detik | 17.4 menit | sisa ~2 menit
+  main e10 3800/3918 | 3.45 langkah/detik | 18.3 menit | sisa ~1 menit
+  main e10 3918/3918 | 3.45 langkah/detik | 18.9 menit | sisa ~0 menit
+EPOK 10/14 | train_loss 0.1688 | val_loss 0.6973 | val_CER 0.0958 | val_WER 0.6316 | seq_acc  37.3% | lr 2.00e-05 | 188.6 menit
+  main e11 200/3918 | 3.43 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e11 400/3918 | 3.45 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e11 600/3918 | 3.37 langkah/detik | 3.0 menit | sisa ~16 menit
+  main e11 800/3918 | 3.35 langkah/detik | 4.0 menit | sisa ~16 menit
+  main e11 1000/3918 | 3.34 langkah/detik | 5.0 menit | sisa ~15 menit
+  main e11 1200/3918 | 3.31 langkah/detik | 6.0 menit | sisa ~14 menit
+  main e11 1400/3918 | 3.31 langkah/detik | 7.1 menit | sisa ~13 menit
+  main e11 1600/3918 | 3.32 langkah/detik | 8.0 menit | sisa ~12 menit
+  main e11 1800/3918 | 3.30 langkah/detik | 9.1 menit | sisa ~11 menit
+  main e11 2000/3918 | 3.27 langkah/detik | 10.2 menit | sisa ~10 menit
+  main e11 2200/3918 | 3.25 langkah/detik | 11.3 menit | sisa ~9 menit
+  main e11 2400/3918 | 3.23 langkah/detik | 12.4 menit | sisa ~8 menit
+  main e11 2600/3918 | 3.22 langkah/detik | 13.5 menit | sisa ~7 menit
+  main e11 2800/3918 | 3.21 langkah/detik | 14.5 menit | sisa ~6 menit
+  main e11 3000/3918 | 3.23 langkah/detik | 15.5 menit | sisa ~5 menit
+  main e11 3200/3918 | 3.24 langkah/detik | 16.4 menit | sisa ~4 menit
+  main e11 3400/3918 | 3.26 langkah/detik | 17.4 menit | sisa ~3 menit
+  main e11 3600/3918 | 3.27 langkah/detik | 18.4 menit | sisa ~2 menit
+  main e11 3800/3918 | 3.28 langkah/detik | 19.3 menit | sisa ~1 menit
+  main e11 3918/3918 | 3.28 langkah/detik | 19.9 menit | sisa ~0 menit
+EPOK 11/14 | train_loss 0.1663 | val_loss 0.7244 | val_CER 0.1047 | val_WER 0.6455 | seq_acc  37.3% | lr 2.00e-05 | 208.5 menit
+  main e12 200/3918 | 3.48 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e12 400/3918 | 3.47 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e12 600/3918 | 3.44 langkah/detik | 2.9 menit | sisa ~16 menit
+  main e12 800/3918 | 3.42 langkah/detik | 3.9 menit | sisa ~15 menit
+  main e12 1000/3918 | 3.42 langkah/detik | 4.9 menit | sisa ~14 menit
+  main e12 1200/3918 | 3.42 langkah/detik | 5.8 menit | sisa ~13 menit
+  main e12 1400/3918 | 3.42 langkah/detik | 6.8 menit | sisa ~12 menit
+  main e12 1600/3918 | 3.42 langkah/detik | 7.8 menit | sisa ~11 menit
+  main e12 1800/3918 | 3.43 langkah/detik | 8.8 menit | sisa ~10 menit
+  main e12 2000/3918 | 3.43 langkah/detik | 9.7 menit | sisa ~9 menit
+  main e12 2200/3918 | 3.43 langkah/detik | 10.7 menit | sisa ~8 menit
+  main e12 2400/3918 | 3.43 langkah/detik | 11.7 menit | sisa ~7 menit
+  main e12 2600/3918 | 3.43 langkah/detik | 12.6 menit | sisa ~6 menit
+  main e12 2800/3918 | 3.43 langkah/detik | 13.6 menit | sisa ~5 menit
+  main e12 3000/3918 | 3.43 langkah/detik | 14.6 menit | sisa ~4 menit
+  main e12 3200/3918 | 3.43 langkah/detik | 15.6 menit | sisa ~3 menit
+  main e12 3400/3918 | 3.43 langkah/detik | 16.5 menit | sisa ~3 menit
+  main e12 3600/3918 | 3.43 langkah/detik | 17.5 menit | sisa ~2 menit
+  main e12 3800/3918 | 3.43 langkah/detik | 18.4 menit | sisa ~1 menit
+  main e12 3918/3918 | 3.43 langkah/detik | 19.0 menit | sisa ~0 menit
+EPOK 12/14 | train_loss 0.1584 | val_loss 0.6802 | val_CER 0.0948 | val_WER 0.6224 | seq_acc  40.5% | lr 2.00e-05 | 227.5 menit
+  -> CER validasi terbaik 0.0948 (disimpan)
+  main e13 200/3918 | 3.47 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e13 400/3918 | 3.46 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e13 600/3918 | 3.47 langkah/detik | 2.9 menit | sisa ~16 menit
+  main e13 800/3918 | 3.47 langkah/detik | 3.8 menit | sisa ~15 menit
+  main e13 1000/3918 | 3.47 langkah/detik | 4.8 menit | sisa ~14 menit
+  main e13 1200/3918 | 3.47 langkah/detik | 5.8 menit | sisa ~13 menit
+  main e13 1400/3918 | 3.47 langkah/detik | 6.7 menit | sisa ~12 menit
+  main e13 1600/3918 | 3.46 langkah/detik | 7.7 menit | sisa ~11 menit
+  main e13 1800/3918 | 3.46 langkah/detik | 8.7 menit | sisa ~10 menit
+  main e13 2000/3918 | 3.46 langkah/detik | 9.6 menit | sisa ~9 menit
+  main e13 2200/3918 | 3.47 langkah/detik | 10.6 menit | sisa ~8 menit
+  main e13 2400/3918 | 3.46 langkah/detik | 11.5 menit | sisa ~7 menit
+  main e13 2600/3918 | 3.46 langkah/detik | 12.5 menit | sisa ~6 menit
+  main e13 2800/3918 | 3.46 langkah/detik | 13.5 menit | sisa ~5 menit
+  main e13 3000/3918 | 3.46 langkah/detik | 14.4 menit | sisa ~4 menit
+  main e13 3200/3918 | 3.46 langkah/detik | 15.4 menit | sisa ~3 menit
+  main e13 3400/3918 | 3.46 langkah/detik | 16.4 menit | sisa ~2 menit
+  main e13 3600/3918 | 3.46 langkah/detik | 17.3 menit | sisa ~2 menit
+  main e13 3800/3918 | 3.46 langkah/detik | 18.3 menit | sisa ~1 menit
+  main e13 3918/3918 | 3.46 langkah/detik | 18.9 menit | sisa ~0 menit
+EPOK 13/14 | train_loss 0.1568 | val_loss 0.7007 | val_CER 0.1054 | val_WER 0.6620 | seq_acc  36.5% | lr 2.00e-05 | 246.4 menit
+  main e14 200/3918 | 3.47 langkah/detik | 1.0 menit | sisa ~18 menit
+  main e14 400/3918 | 3.47 langkah/detik | 1.9 menit | sisa ~17 menit
+  main e14 600/3918 | 3.41 langkah/detik | 2.9 menit | sisa ~16 menit
+  main e14 800/3918 | 3.40 langkah/detik | 3.9 menit | sisa ~15 menit
+  main e14 1000/3918 | 3.39 langkah/detik | 4.9 menit | sisa ~14 menit
+  main e14 1200/3918 | 3.39 langkah/detik | 5.9 menit | sisa ~13 menit
+  main e14 1400/3918 | 3.38 langkah/detik | 6.9 menit | sisa ~12 menit
+  main e14 1600/3918 | 3.38 langkah/detik | 7.9 menit | sisa ~11 menit
+  main e14 1800/3918 | 3.38 langkah/detik | 8.9 menit | sisa ~10 menit
+  main e14 2000/3918 | 3.38 langkah/detik | 9.9 menit | sisa ~9 menit
+  main e14 2200/3918 | 3.38 langkah/detik | 10.9 menit | sisa ~8 menit
+  main e14 2400/3918 | 3.36 langkah/detik | 11.9 menit | sisa ~8 menit
+  main e14 2600/3918 | 3.34 langkah/detik | 13.0 menit | sisa ~7 menit
+  main e14 2800/3918 | 3.29 langkah/detik | 14.2 menit | sisa ~6 menit
+  main e14 3000/3918 | 3.25 langkah/detik | 15.4 menit | sisa ~5 menit
+  main e14 3200/3918 | 3.23 langkah/detik | 16.5 menit | sisa ~4 menit
+  main e14 3400/3918 | 3.22 langkah/detik | 17.6 menit | sisa ~3 menit
+  main e14 3600/3918 | 3.21 langkah/detik | 18.7 menit | sisa ~2 menit
+  main e14 3800/3918 | 3.19 langkah/detik | 19.8 menit | sisa ~1 menit
+  main e14 3918/3918 | 3.19 langkah/detik | 20.5 menit | sisa ~0 menit
+EPOK 14/14 | train_loss 0.1549 | val_loss 0.8391 | val_CER 0.1171 | val_WER 0.7050 | seq_acc  34.9% | lr 2.00e-05 | 266.9 menit
+kurva -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\curves_main_v6_4.png
+
+########## cell 13: # CELL 13 - analisis kesalahan pada data VALIDASI ##########
+
+==============================================================================
+ANALISIS KESALAHAN VALIDASI - pembanding
+==============================================================================
+n baris          : 126
+CER              : 0.1098  (95% CI bootstrap 0.0831-0.1386)
+WER              : 0.6455
+baris benar total: 35.7% (45/126)
+
+-- 1. Uji per kelompok properti teks (permutation test, alpha=0.05) --
+   mengandung sandhangan          n=120 (CER 0.0944) vs n=  6 (CER 0.4167)
+   [mengandung sandhangan] LEBIH BAIK secara signifikan: rata-rata CER lebih rendah 0.3222 (p=0.0002, n=120 vs 6).
+   mengandung pangkon/pasangan    n= 95 (CER 0.1087) vs n= 31 (CER 0.1129)
+   [mengandung pangkon/pasangan] tidak berbeda signifikan (selisih rata-rata CER -0.0042, p=0.8964, n=95 vs 31).
+   mengandung angka/pada          n= 72 (CER 0.1049) vs n= 54 (CER 0.1163)
+   [mengandung angka/pada] tidak berbeda signifikan (selisih rata-rata CER -0.0114, p=0.6929, n=72 vs 54).
+   satu kata                      n= 86 (CER 0.1008) vs n= 40 (CER 0.1290)
+   [satu kata] tidak berbeda signifikan (selisih rata-rata CER -0.0281, p=0.3377, n=86 vs 40).
+   baris panjang (> median)       n= 62 (CER 0.1219) vs n= 64 (CER 0.0980)
+   [baris panjang (> median)] tidak berbeda signifikan (selisih rata-rata CER +0.0239, p=0.3873, n=62 vs 64).
+
+-- 2. Laju salah per kategori karakter (dari penjajaran prediksi-acuan) --
+   huruf dasar        salah  105/1295 = 8.1%
+   sandhangan         salah   38/665  = 5.7%
+   pangkon/pasangan   salah    8/247  = 3.2%
+   angka/pada         salah   20/170  = 11.8%
+   spasi              salah   27/65   = 41.5%
+   lain               salah   17/84   = 20.2%
+   -> laju salah tertinggi: spasi (41.5% dari 65 karakter)
+
+-- 3. Karakter acuan yang paling sering salah (minimal 5 kemunculan) --
+   'ꦣ'  salah 80.0% dari 5 kemunculan (huruf dasar)
+   '\u200c'  salah 57.1% dari 7 kemunculan (lain)
+   'ꦯ'  salah 45.5% dari 11 kemunculan (huruf dasar)
+   ' '  salah 41.5% dari 65 kemunculan (spasi)
+   'ꦕ'  salah 41.2% dari 17 kemunculan (huruf dasar)
+   'ꦛ'  salah 40.0% dari 5 kemunculan (huruf dasar)
+   'ꦿ'  salah 28.6% dari 14 kemunculan (sandhangan)
+   'ꦉ'  salah 25.0% dari 8 kemunculan (lain)
+
+-- 4. 10 penggantian tersering (prediksi -> seharusnya) --
+   '(kosong)' -> ' '  x17
+   'ꦁ' -> '(kosong)'  x8
+   '(kosong)' -> 'ꦸ'  x6
+   '꧋' -> '(kosong)'  x5
+   'ꦶ' -> 'ꦼ'  x5
+   'ꦝ' -> 'ꦣ'  x4
+   'ꦏ' -> 'ꦠ'  x4
+   'ꦸ' -> '(kosong)'  x4
+   '(kosong)' -> 'ꦶ'  x4
+   ' ' -> '(kosong)'  x4
+
+-- 5. Per sumber data --
+   nusa       n= 76 | CER 0.1251 (CI 0.0951-0.1644) | WER 0.8750 | benar 15.8%
+   manual_v1  n= 24 | CER 0.1556 (CI 0.0893-0.2300) | WER 0.5139 | benar 41.7%
+   manual_v2  n= 26 | CER 0.0226 (CI 0.0000-0.0513) | WER 0.0962 | benar 88.5%
+
+-- 6. 5 baris dengan CER tertinggi --
+   CER 1.000 | nusa | #632
+     pred : 'ꦋ'
+     acuan: 'ꦊ'
+   CER 0.667 | nusa | #609
+     pred : 'ꦡ꧀ꦡ'
+     acuan: 'ꦕ꧀ꦕ'
+   CER 0.655 | manual_v1 | #829
+     pred : 'ꦩꦶꦤ꧀ꦠꦤ ꦱꦼꦠ꧀ꦸ ꦏꦧꦱꦤꦤ꧀'
+     acuan: 'ꦥꦸꦗꦤ꧀ꦏꦸ ꦱꦪꦁ ꦩꦔ꧀ꦒꦶꦃ ꦏ꧀ꦭꦔ꧀ꦒꦺꦤꦤ꧀'
+   CER 0.500 | nusa | #634
+     pred : 'ꦄ꧔'
+     acuan: 'ꦄꦴ'
+   CER 0.500 | manual_v1 | #895
+     pred : 'ꦱꦸꦥꦶꦴꦤꦲꦸ'
+     acuan: 'ꦥꦶꦄꦤꦲꦸ'
+Loading pre-trained CRNN from baudm/parseq...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+Mixed phase: full CNN and recognition head trainable.
+
+==============================================================================
+ANALISIS KESALAHAN VALIDASI - model utama
+==============================================================================
+n baris          : 126
+CER              : 0.0948  (95% CI bootstrap 0.0720-0.1219)
+WER              : 0.6224
+baris benar total: 40.5% (51/126)
+
+-- 1. Uji per kelompok properti teks (permutation test, alpha=0.05) --
+   mengandung sandhangan          n=120 (CER 0.0902) vs n=  6 (CER 0.1875)
+   [mengandung sandhangan] tidak berbeda signifikan (selisih rata-rata CER -0.0973, p=0.0798, n=120 vs 6).
+   mengandung pangkon/pasangan    n= 95 (CER 0.0932) vs n= 31 (CER 0.0998)
+   [mengandung pangkon/pasangan] tidak berbeda signifikan (selisih rata-rata CER -0.0066, p=0.8384, n=95 vs 31).
+   mengandung angka/pada          n= 72 (CER 0.0974) vs n= 54 (CER 0.0914)
+   [mengandung angka/pada] tidak berbeda signifikan (selisih rata-rata CER +0.0060, p=0.8198, n=72 vs 54).
+   satu kata                      n= 86 (CER 0.0852) vs n= 40 (CER 0.1155)
+   [satu kata] tidak berbeda signifikan (selisih rata-rata CER -0.0303, p=0.2711, n=86 vs 40).
+   baris panjang (> median)       n= 62 (CER 0.1079) vs n= 64 (CER 0.0821)
+   [baris panjang (> median)] tidak berbeda signifikan (selisih rata-rata CER +0.0258, p=0.3229, n=62 vs 64).
+
+-- 2. Laju salah per kategori karakter (dari penjajaran prediksi-acuan) --
+   huruf dasar        salah   98/1295 = 7.6%
+   sandhangan         salah   37/665  = 5.6%
+   pangkon/pasangan   salah   10/247  = 4.0%
+   angka/pada         salah   20/170  = 11.8%
+   spasi              salah   29/65   = 44.6%
+   lain               salah   13/84   = 15.5%
+   -> laju salah tertinggi: spasi (44.6% dari 65 karakter)
+
+-- 3. Karakter acuan yang paling sering salah (minimal 5 kemunculan) --
+   'ꦣ'  salah 100.0% dari 5 kemunculan (huruf dasar)
+   '\u200c'  salah 57.1% dari 7 kemunculan (lain)
+   ' '  salah 44.6% dari 65 kemunculan (spasi)
+   'ꦿ'  salah 21.4% dari 14 kemunculan (sandhangan)
+   '꧋'  salah 20.0% dari 5 kemunculan (angka/pada)
+   'ꦂ'  salah 18.8% dari 32 kemunculan (angka/pada)
+   'ꦯ'  salah 18.2% dari 11 kemunculan (huruf dasar)
+   'ꦕ'  salah 17.6% dari 17 kemunculan (huruf dasar)
+
+-- 4. 10 penggantian tersering (prediksi -> seharusnya) --
+   '(kosong)' -> ' '  x16
+   ' ' -> '(kosong)'  x9
+   '(kosong)' -> 'ꦁ'  x8
+   'ꦶ' -> 'ꦼ'  x7
+   'ꦶ' -> '(kosong)'  x5
+   '(kosong)' -> 'ꦸ'  x5
+   '꧋' -> '(kosong)'  x4
+   'ꦏ' -> 'ꦠ'  x3
+   'ꦸ' -> '(kosong)'  x3
+   'ꦏ' -> 'ꦭ'  x3
+
+-- 5. Per sumber data --
+   nusa       n= 76 | CER 0.1009 (CI 0.0747-0.1370) | WER 0.7763 | benar 26.3%
+   manual_v1  n= 24 | CER 0.1399 (CI 0.0745-0.2208) | WER 0.6910 | benar 41.7%
+   manual_v2  n= 26 | CER 0.0354 (CI 0.0055-0.0790) | WER 0.1090 | benar 80.8%
+
+-- 6. 5 baris dengan CER tertinggi --
+   CER 1.000 | nusa | #632
+     pred : 'ꦋ'
+     acuan: 'ꦊ'
+   CER 0.667 | manual_v1 | #895
+     pred : 'ꦱꦪꦶꦱꦤ ꦲꦸ'
+     acuan: 'ꦥꦶꦄꦤꦲꦸ'
+   CER 0.621 | manual_v1 | #829
+     pred : 'ꦩꦶꦤ꧀ꦠꦤ ꦱꦼꦠ꧀ꦾ ꦏꦠꦱ꧀ꦤꦤ꧀'
+     acuan: 'ꦥꦸꦗꦤ꧀ꦏꦸ ꦱꦪꦁ ꦩꦔ꧀ꦒꦶꦃ ꦏ꧀ꦭꦔ꧀ꦒꦺꦤꦤ꧀'
+   CER 0.500 | manual_v2 | #1274
+     pred : 'ꦱꦺ'
+     acuan: 'ꦱ꧀ꦭꦺ'
+   CER 0.412 | manual_v1 | #819
+     pred : 'ꦱꦗꦒꦺꦃ ꦧꦒ꧀ꦥꦸꦔꦸꦤꦺ'
+     acuan: 'ꦱꦏ ꦒꦿꦺꦴꦧꦒ꧀ ꦥꦸꦠꦸꦤꦺ'
+
+detail kesalahan validasi -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\val_errors_v6_4.csv
+
+########## cell 14: # CELL 14 - contoh visual: citra asli + acuan + prediksi kedua model ##########
+analisis kesalahan -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\error_analysis_v6_4.png
+
+########## cell 15: # CELL 15 - EVALUASI DATA UJI (TERKUNCI, disentuh satu kali) ##########
+Loading pre-trained CRNN from baudm/parseq...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+Mixed phase: full CNN and recognition head trainable.
+==================================================================
+HASIL DATA UJI (n=193 baris, terkunci)
+==================================================================
+
+Pembanding (dari nol)      CER **.** (disamarkan) | WER **.** (disamarkan) | seq_acc **.** (disamarkan)
+Utama (PARSeq pra-latih)   CER **.** (disamarkan) | WER **.** (disamarkan) | seq_acc **.** (disamarkan)
+
+Angka di atas disamarkan karena sel ini dijalankan headless
+(variabel lingkungan AKSARA_HIDE_TEST=1), supaya hasil uji tidak
+memengaruhi keputusan pemodelan saat log dipantau. Buka notebook ini
+di Colab/Jupyter lalu jalankan sel ini lagi tanpa melatih ulang untuk
+melihat angkanya.
+
+Angka lengkap tersimpan di file, bukan di layar:
+   D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\metrics_v6_4.csv
+
+artefak di: D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4
+
+########## cell 16: # CELL 16 - tabel pembanding final dan kesimpulan ##########
+                   model    split   n                CER                WER            seq_acc
+   Pembanding (dari nol) validasi 126             0.1098             0.6455             0.3571
+Utama (PARSeq pra-latih) validasi 126             0.0948             0.6224             0.4048
+   Pembanding (dari nol)     test 193 **.** (disamarkan) **.** (disamarkan) **.** (disamarkan)
+Utama (PARSeq pra-latih)     test 193 **.** (disamarkan) **.** (disamarkan) **.** (disamarkan)
+
+(baris 'test' disamarkan; setel TAMPILKAN_HASIL_TEST = True untuk laporan)
+
+tabel -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\tabel_final_v6_4.csv
+
+=== KESIMPULAN ===
+1. Pembanding dari nol mencapai CER validasi 0.1098.
+2. Model pra-latih mencapai CER validasi 0.0948.
+3. Transfer learning lebih baik pada validasi (selisih CER +0.0150).
+4. Kategori karakter dengan laju salah tertinggi pada validasi: spasi (44.6% karakter salah).
+5. Karakter yang paling sering salah: 'ꦣ' (100.0% dari 5 kemunculan).
+
+finished in 468.1 min | log D:\Code\Kuliah\CNN\ocr-aksara\log\notebook_v6_4.log

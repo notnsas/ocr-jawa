@@ -1,0 +1,387 @@
+﻿model,index,sumber,pred,truth
+Pembanding (dari nol),4,nusa,ꦤ꧀ꦩꦶꦭꦤ꧀ꦝꦼꦥ꧀‌꧈ꦱꦏꦪꦩ꧀ꦧꦺꦤꦺꦲꦺꦴꦫꦶꦲꦤꦲꦸꦏꦫꦏꦁꦏꦮꦼꦠꦸ꧉ꦭꦩ꧀ꦧꦺꦱꦶꦁꦠꦶꦁ,ꦤ꧀ꦛꦶꦭꦤ꧀ꦛꦶꦥ꧀꧈ꦱꦏꦭꦩ꧀ꦧꦺꦤꦺꦲꦺꦴꦫꦲꦤꦲꦸꦏꦫꦏꦁꦏꦮꦼꦠꦸ꧉ꦭꦩ꧀ꦧꦺꦱꦶꦁꦠꦶ
+Pembanding (dari nol),15,nusa,ꦧꦝꦺꦔꦼꦤ꧀ꦠꦸꦤ꧀ꦤꦶꦠꦼꦠꦼꦝꦤ꧀‌ꦮꦼꦭꦶꦁꦔꦶꦥꦸꦤ꧀꧇,ꦧꦣꦺꦔꦶꦤ꧀ꦠꦸꦤ꧀ꦤꦶꦠꦼꦠꦼꦤ꧀ ꦮꦺꦭꦶꦁꦤꦶꦥꦸꦤ꧀꧇
+Pembanding (dari nol),19,nusa,ꦤꦭꦶꦏꦔꦿꦶꦁꦏꦸꦭꦗꦼꦁꦲꦺꦴꦭꦃꦲꦺꦫꦭꦃ꧈ꦱ,ꦤꦭꦶꦏꦔꦿꦶꦏꦸꦭꦗꦼꦁꦲꦺꦴꦭꦃꦲꦺꦴꦭꦃ꧈ꦱ
+Pembanding (dari nol),22,nusa,ꦤꦸꦁꦒꦶꦭ꧀ꦲꦶꦁꦱꦺꦴꦤ꧀ꦠꦼꦤ꧀ꦮꦲꦸ꧈ꦏꦾꦲꦶꦱꦸꦂꦠꦶꦏ,꧋ꦤꦸꦁꦒꦶꦭ꧀ꦲꦶꦁꦱꦺꦴꦤ꧀ꦠꦼꦤ꧀ꦮꦲꦸ꧈ꦏꦾꦲꦶꦱꦸꦂꦠꦶꦏ
+Pembanding (dari nol),24,nusa,ꦤ꧀ꦢꦺꦤꦶꦁꦏꦶꦤꦧ꧀ꦱꦶꦪꦃ꧈ꦲꦺꦚ꧀ꦶꦁꦔꦶꦥꦸꦤ꧀ꦭꦢꦼꦁ,ꦤ꧀ꦢꦺꦤꦶꦁꦏꦶꦤꦧ꧀ꦱꦶꦪꦃ꧈ ꦲꦺꦚ꧀ꦗꦶꦁꦔꦶꦥꦸꦤ꧀ꦭꦗꦼꦁ
+Pembanding (dari nol),30,nusa,ꦏ꧀ꦾꦲꦶꦱꦸꦂꦠꦶꦏꦼꦁꦥꦉꦁꦲꦤꦩ꧀ꦥꦺꦤ꧀ꦤꦶꦥꦶꦱꦸꦁꦱꦸꦁꦮꦲꦸ꧉,ꦏꦾꦲꦶꦱꦸꦂꦠꦶꦏꦼꦥꦉꦁꦲꦤꦩ꧀ꦥꦺꦤ꧀ꦤꦶꦥꦶꦱꦸꦁꦱꦸꦁꦮꦲꦸ꧉
+Pembanding (dari nol),31,nusa,ꦧꦺꦴꦏꦼꦤ꧀ꦩꦺꦴꦤ꧀ꦠꦼꦤ꧀ꦲꦶꦁꦏꦁꦥꦸꦫꦸꦤ꧀ꦩꦧꦤ꧀ꦤꦶ꧉ꦱ,ꦧꦺꦴꦠꦼꦤ꧀ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀ꦲꦶꦁꦏꦁꦥꦸꦫꦸꦤ꧀ꦩꦧꦺꦤꦶ꧉ꦱ
+Pembanding (dari nol),41,nusa,꧋ꦶꦱꦼꦢꦶꦤꦫꦺꦴꦁꦢꦶꦤꦏꦪꦲꦺꦴꦫꦲꦤꦲꦥꦲꦥ꧉,ꦱꦼꦢꦶꦤꦫꦺꦴꦁꦢꦶꦤꦏꦪꦲꦺꦴꦫꦲꦤꦲꦥꦲꦥ꧉
+Pembanding (dari nol),66,nusa,ꦲꦤ꧀ꦛꦫꦱꦏꦿꦶꦤꦤ꧀‌꧈ꦄꦁꦒꦸꦤ꧀ꦭꦤ꧀ꦲꦺꦒ꧀ꦮꦮꦶꦱ꧀ꦠꦔꦁꦭꦸꦮꦃꦝꦕꦁꦏ꧀꧈,ꦲꦤ꧀ꦝꦫꦝꦏꦿꦶꦤꦤ꧀‌꧈ꦄꦁꦒꦸꦤ꧀ꦭꦤ꧀ꦲꦺꦟ꧀ꦢꦿ ꦮꦶꦱ꧀ꦠꦔꦶꦭꦸꦮꦶꦃꦝꦶꦱꦶꦏ꧀꧈ 
+Pembanding (dari nol),73,nusa,ꦤ꧀ꦲꦔꦺꦤ꧀ꦲꦔꦶꦤ꧀ꦠꦼꦶꦠꦼꦥ꧀ꦲꦶꦁꦏꦁꦒꦶꦭꦶꦫꦸꦩ꧀ꦤ꧀ꦠꦺꦴꦱ꧀ꦱꦏꦶꦏꦼ,ꦤ꧀ꦲꦔꦺꦤ꧀ꦲꦔꦶꦤ꧀ꦠꦼꦠꦼꦥ꧀ꦲꦶꦁꦏꦁꦒꦶꦭꦶꦂꦒꦸꦩꦤ꧀ꦠꦺꦴꦱ꧀ꦱꦏꦶꦁꦏꦶ
+Pembanding (dari nol),76,nusa,ꦤ꧀ꦲꦔꦶꦤ꧀ꦠꦼꦠꦼꦥ꧀ꦱꦤꦶꦁꦭꦺꦁꦏꦶꦭꦺꦴꦤ꧀ꦱꦂꦠꦮꦁꦑꦸꦭ꧀ꦭꦶꦩꦸ,ꦤ꧀ꦲꦔꦶꦤ꧀ꦠꦼꦠꦼꦥ꧀ꦱꦏꦶꦁꦭꦺꦂꦏꦶꦭꦺꦤ꧀ꦱꦂꦠꦮꦁꦱꦸꦭ꧀ꦭꦶꦥꦸ
+Pembanding (dari nol),78,nusa,ꦭ꧀ꦭꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦱꦂꦠꦠꦠꦕꦫꦤꦶꦥꦸꦤ꧀ꦝꦠꦶꦁꦥꦺꦴꦏꦺꦴꦏ꧀ꦏꦶꦥꦸꦤ꧀ꦶ,ꦭꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦱꦂꦠꦠꦠꦕꦫꦤꦶꦥꦸꦤ꧀ꦝꦠꦼꦁꦥꦺꦴꦏꦺꦴꦏ꧀ꦏꦶꦥꦸꦤ꧀ꦠꦶ
+Pembanding (dari nol),82,nusa,꧋ꦱꦸꦁꦏꦸꦢꦏ꧀ꦫꦺꦴꦥꦺꦴꦠ꧀ꦧꦸꦚ꧀ꦩꦸꦂꦫꦤ꧀ꦠꦶꦕ꧀ꦠꦤꦭꦤ꧀ꦲꦺꦩ꧀ꦱꦥꦁꦫꦶꦏꦽꦺꦥ꧀꧈,꧋ꦱꦫꦸꦁꦏꦸꦢꦏ꧀ꦕꦺꦴꦥꦺꦴꦠ꧀ꦧꦚ꧀ꦗꦸꦂꦒꦤ꧀ꦠꦶꦕ꧀ꦭꦤꦭꦤ꧀ꦲꦺꦩ꧀ꦱꦥ꦳ꦫꦶꦏꦿꦺꦩ꧀꧈
+Pembanding (dari nol),86,nusa,ꦤꦺꦧꦺꦴꦕꦃꦧꦕꦃꦲꦏꦸꦧꦸꦝꦭ꧀ꦩꦼꦂꦚꦁꦲꦺꦴꦩꦃꦲꦺꦭꦶꦏ꧀ꦏꦶꦭꦼꦩ꧀꧈,ꦤꦺꦧꦺꦴꦕꦃꦧꦺꦴꦕꦃꦲꦏꦸꦧꦸꦝꦭ꧀ꦩꦼꦚꦁꦲꦺꦴꦩꦃꦲꦺꦭꦶꦏ꧀ꦓꦶꦪꦼꦩ꧀꧈
+Pembanding (dari nol),89,nusa,ꦱꦠꦸꦦꦫꦫꦡꦺꦴꦗ꧀,ꦱꦺꦫꦠ꧀ꦦꦫꦫꦡꦺꦴꦤ꧀
+Pembanding (dari nol),92,nusa,ꦱꦼꦫ꧀ꦔꦤꦺꦤ꧀ꦤꦠꦶ꧉ꦫꦶꦠ,ꦱꦼꦫꦠ꧀ꦠꦤ꧀ꦗꦮꦶ꧈ꦏꦫꦔꦤ꧀꧇
+Pembanding (dari nol),95,nusa,ꦒꦼꦫꦤ꧀ꦲꦶꦁꦏꦁꦭꦸꦩꦩ꧀ꦥꦃ...,ꦒꦼꦂꦫꦤ꧀ꦲꦶꦁꦏꦁꦭꦸꦩꦩ꧀ꦥꦃ .........
+Pembanding (dari nol),99,nusa,꧋ꦝꦺꦴꦏ꧀ꦠꦼꦂꦮꦤꦶꦠꦏꦁꦫꦸꦩꦺꦴꦁꦱꦏꦺꦴꦚ꧀ꦕꦠ꧀ꦠꦤ꧀ꦏꦸꦠꦽꦱ꧀ꦤꦤ꧀ꦲꦠꦁ,꧋ꦝꦺꦴꦏ꧀ꦠꦼꦂꦮꦤꦶꦠꦏꦁꦫꦸꦩꦺꦴꦁꦱꦏꦺꦴꦚ꧀ꦕꦠ꧀ꦠꦤ꧀ꦏꦠꦿꦶꦱ꧀ꦤꦤ꧀ꦲꦶ
+Pembanding (dari nol),100,nusa,ꦱ꧀ꦮꦱꦤꦤꦺꦧꦺꦢ꧉ꦏ꧀ꦭꦼꦱꦏ꧀‌ ꦏ꧀ꦭꦼꦱꦶꦏ꧀ ꦒꦤꦁꦒꦽꦤꦶꦁ꧈ꦲꦺꦴꦗ,ꦱ꧀ꦮꦱꦤꦤꦺꦧꦺꦢ꧉ꦏ꧀ꦭꦼꦱꦏ꧀ ꦏ꧀ꦭꦼꦼꦱꦶꦏ꧀ ꦒꦽꦤꦁꦒꦽꦤꦺꦁ꧈ꦲꦺꦴꦫ
+Pembanding (dari nol),112,nusa,ꦮꦶꦪꦠ꧀ꦠꦤ꧀ꦥꦮꦶꦪꦠ꧀ꦠꦤ꧀ꦭꦤ꧀ꦝꦶꦥꦸꦒꦸꦃꦏꦸꦏꦸꦃꦔꦸꦒꦼꦩ꧀ꦩꦶꦲꦸ,ꦮꦶꦪꦠ꧀ꦠꦤ꧀ꦥꦮꦶꦪꦠ꧀ꦠꦤ꧀ꦏꦤ꧀ꦛꦶꦥꦸꦒꦸꦃꦏꦸꦏꦸꦃꦔꦸꦒꦼꦩ꧀ꦩꦶꦲꦸ
+Pembanding (dari nol),117,nusa,ꦤ꧀ꦧꦺꦴꦠꦼꦤ꧀ꦢꦶꦥꦸꦤ꧀ꦏꦼꦤꦭ꧀ꦭꦶꦩꦭꦶꦃꦲꦶꦁꦠꦤꦃꦗꦮꦶ꧉,ꦤ꧀ꦧꦺꦴꦠꦼꦤ꧀ꦢꦶꦥꦸꦤ꧀ꦏꦼꦤꦭ꧀ꦭꦶꦩꦭꦶꦃꦲꦶꦁꦠꦤꦃꦗꦮꦶ꧉
+Pembanding (dari nol),120,nusa,ꦱꦫꦏꦤ꧀ꦗꦮꦶꦫꦸꦩꦲꦺꦴꦱ꧀ꦭꦼꦩꦁꦲꦸꦠꦮꦶꦥꦚ꧀ꦕꦺ,ꦫꦏꦤ꧀ꦗꦮꦶ꧈ꦫꦸꦩꦲꦺꦴꦱ꧀ꦒꦼꦩꦁꦲꦸꦠꦮꦶꦥꦚ꧀ꦕꦺ
+Pembanding (dari nol),124,nusa,꧋ꦮꦺꦴꦁꦗꦮꦮꦶꦱ꧀ꦥꦝꦏꦺꦭꦁꦔꦤ꧀ꦠꦸꦭꦶꦱ꧀꧉,꧋ꦮꦺꦴꦁꦗꦮꦮꦶꦱ꧀ꦥꦝꦏꦺꦭꦔꦤ꧀ꦠꦸꦭꦶꦱ꧀꧉(꧖)
+Pembanding (dari nol),130,nusa,ꦪꦒꦦꦠꦔꦤ꧀ꦤꦺꦚꦼꦏꦼꦭ꧀ꦭꦶꦠꦩ꧀ꦥꦂꦝꦝꦸꦁ꧉,ꦪꦒ꧉ꦠꦔꦤ꧀ꦤꦺꦚꦼꦏꦼꦭ꧀ꦭꦶꦠꦩ꧀ꦥꦂꦣꦝꦸꦁ꧉
+Pembanding (dari nol),132,nusa,꧋ꦭꦸꦤ꧀ꦧꦭ꧀ꦤꦺꦤꦺꦏ꧀ꦮꦶꦠ꧀ꦠꦩ꧀ꦧꦼꦱꦶ꧉ꦝꦺꦮꦺꦏ꧀ꦏꦺꦏ,ꦓꦸꦤ꧀ꦝꦸꦭ꧀ꦩꦺꦤꦺꦏ꧀ꦠꦽꦩ꧀ꦧꦼꦱꦶ꧉ꦝꦺꦮꦺꦏ꧀ꦏꦺ
+Pembanding (dari nol),138,nusa,ꦲꦶꦒꦠꦼꦏ꧀ꦲꦏꦺꦏꦲꦤ꧀ꦤꦤ꧀‌꧈ꦤꦭꦏ꧀ꦮꦶꦱ꧀ꦱꦶꦏ,ꦒꦠꦺꦏ꧀ꦲꦏꦺꦏꦲꦤꦤ꧀ꦤꦤ꧀‌꧈ꦑꦮꦏ꧀ꦮꦶꦱ꧀ꦱꦶ
+Pembanding (dari nol),144,nusa,ꦤ꧀ꦤꦺꦗꦶꦒꦼꦒꦼꦩ꧀ꦏꦼꦚ꧀ꦕꦼꦁꦏꦫꦺꦴꦢꦶꦲꦗꦏ꧀ꦲꦺꦴꦩꦺꦴꦁ꧉,ꦤ꧀ꦤꦺꦢꦶꦒꦼꦒꦼꦩ꧀ꦏꦼꦚ꧀ꦕꦼꦁꦏꦫꦺꦴꦢꦶꦲꦗꦏ꧀ꦲꦺꦴꦩꦺꦴꦁ꧉
+Pembanding (dari nol),159,nusa,ꦫꦩ꧀ꦭꦤ꧀ꦢꦂꦯꦶꦏꦸ꧉ꦢꦊꦩ꧀ꦤꦺꦱꦶꦩ꧀ꦧꦃꦲꦺꦄꦫꦸꦩ꧀ꦮꦲꦸꦗꦤ꧀ꦗ,꧋ꦫꦸꦩ꧀ꦭꦤ꧀ꦮꦂꦯꦶꦏꦶ꧉ꦢꦊꦩ꧀ꦩꦺꦱꦶꦩ꧀ꦧꦃꦲꦺꦄꦫꦸꦩ꧀ꦩꦲꦸꦗꦤ꧀ꦗ
+Pembanding (dari nol),161,nusa,ꦢꦺꦏ꧀ꦗꦺꦴꦔꦺꦴꦒ꧀ꦭꦮꦁꦔꦺꦲꦩ꧀ꦧꦭ꧀ꦲꦩ꧀ꦧꦭ꧀ꦭꦤ꧀ꦠꦤ꧀ꦛꦶꦲꦸꦭꦸꦏ꧀ꦱ,ꦢꦏ꧀ꦛꦺꦴꦛꦺꦴꦒ꧀ꦭꦮꦁꦔꦺꦲꦩ꧀ꦧꦭ꧀ꦲꦩ꧀ꦧꦭ꧀ꦭꦤ꧀ꦏꦤ꧀ꦛꦶ ꦲꦸꦭꦸꦏ꧀ꦱ
+Pembanding (dari nol),166,nusa,꧋ꦱꦂꦒꦶꦱꦶꦩ꧀ꦧꦲꦺꦄꦫꦸꦱ꧀ꦏꦸꦮꦶꦧꦶꦪꦺꦤ꧀ꦱꦸꦢꦒꦂꦱꦸꦒꦶꦃ꧉,꧋ꦱ꧀ꦮꦂꦒꦶꦱꦶꦩ꧀ꦧꦲꦺꦄꦫꦸꦩ꧀ꦏꦸꦮꦶꦧꦶꦪꦺꦤ꧀ꦱꦸꦢꦒꦂꦱꦸꦒꦶꦃ꧉
+Pembanding (dari nol),170,nusa,ꦤ꧀ꦤꦶꦤꦺꦠꦿꦤꦺ꧈ꦒꦮꦺꦏꦒꦺꦠ꧀ꦠꦺꦢꦩꦂꦗꦡꦶ꧈,ꦤ꧀ꦤꦶꦁꦤꦺꦠꦿꦤꦺ꧈ꦒꦮꦺꦏꦒꦺꦠ꧀ꦠꦺꦢꦩꦂꦗꦡꦶ꧉
+Pembanding (dari nol),176,nusa,ꦭꦤꦁꦭꦤ꧀ꦮꦢꦺꦴꦤ꧀ꦔꦁꦫꦫꦴꦔꦥꦔꦏ꧑ꦠꦉꦭꦁꦧ,ꦭꦤꦁꦭꦤ꧀ꦮꦢꦺꦴꦤ꧀ꦔꦁꦒꦺꦴꦧꦸꦱꦤꦲꦢꦠ꧀ꦗꦮꦭꦸꦁꦒꦸꦃ
+Pembanding (dari nol),186,nusa,ꦱꦼꦫꦠ꧀ꦠꦤ꧀ꦗꦮꦶ꧉ꦏꦫꦁꦔꦤ꧀,ꦱꦼꦫꦠ꧀ꦠꦤ꧀ꦗꦮꦶ꧈ꦏꦫꦔꦤ꧀꧇
+Pembanding (dari nol),190,nusa,ꦭꦺꦤ꧀ ꦠꦸꦫꦸꦠ꧀ꦥꦶꦒꦂꦫꦶꦁꦏꦥꦸꦭꦺꦴꦮꦤ꧀ꦱꦸꦟ꧀ꦝꦲ,ꦭꦺꦤ꧀ ꦠꦸꦫꦸꦠ꧀ꦥꦶꦁꦒꦶꦂꦫꦶꦁꦏꦥꦸꦭꦺꦴꦮꦤ꧀ꦱꦸꦟ꧀ꦝꦲ
+Pembanding (dari nol),192,nusa,꧋ꦮꦺꦴꦁꦭꦺꦴꦫꦺꦴꦩ꧀ꦭꦼꦧꦸꦏꦩꦂꦫꦺꦝꦺꦮꦺꦝꦺ,ꦮꦺꦴꦁꦭꦺꦴꦫꦺꦴꦩ꧀ꦭꦼꦧꦸꦏꦩꦂꦫꦺꦝꦺꦮꦺꦝꦺ
+Pembanding (dari nol),193,nusa,ꦫꦫꦢꦺꦤ꧀ꦩꦱ꧀ꦩꦁꦑꦸꦢꦶꦩꦺꦗ꧉,ꦫꦢꦺꦤ꧀ꦩꦱ꧀ꦩꦁꦑꦸꦢꦶꦩꦺꦗ꧉
+Pembanding (dari nol),202,nusa,ꦱꦸꦩꦶꦩ꧀ꦥꦼꦤ꧀ꦲꦶꦁꦫꦁꦱꦼꦭ꧀ꦏꦸ꧉ꦥꦚ꧀ꦕꦺꦤ꧀ꦚꦠ꧈ꦤꦭꦶꦏꦲꦶ,ꦱꦸꦩꦶꦩ꧀ꦥꦼꦤ꧀ꦲꦶꦁꦫꦁꦱꦼꦭ꧀ꦏꦸ꧉ꦥꦚ꧀ꦕꦺꦤ꧀ꦚꦠ꧈ꦤꦭꦶꦏꦲꦶ
+Pembanding (dari nol),203,nusa,ꦗꦤ꧀ꦠꦸꦁꦔꦺꦤꦭꦶꦏꦢꦩꦂꦗꦡꦶꦩꦼꦤꦼꦠ꧀ꦭꦩ꧀ꦧꦺꦤꦺ꧉,ꦗꦤ꧀ꦠꦸꦁꦔꦺꦤꦭꦶꦏꦢꦩꦂꦗꦠꦡꦶꦩꦼꦤꦼꦠ꧀ꦭꦩ꧀ꦧꦺꦤꦺ꧉
+Pembanding (dari nol),205,nusa,ꦲꦺꦴꦩꦃꦏꦺꦴꦤ꧀ꦠꦽꦸꦏ꧀ꦏꦤ꧀ꦏꦸ꧉ꦥꦺꦴꦠꦽꦠ꧀ꦮꦲꦸꦲꦶꦱꦶꦃ,ꦲꦺꦴꦩꦃꦏꦺꦴꦤ꧀ꦠꦿꦏ꧀ꦏꦤ꧀ꦏꦸ꧉ꦥꦺꦴꦠꦿꦺ ꦠ꧀ꦩꦲꦸꦲꦶꦱꦶꦃ
+Pembanding (dari nol),213,nusa,ꦱꦸꦒꦶꦱꦒꦼꦢ꧀ꦢꦔꦿꦺꦏꦢꦪꦩꦸꦫꦃꦲꦏ꧀ꦱꦫꦗꦮꦶ,꧋ꦩꦸꦒꦶꦱꦒꦼꦢ꧀ꦢꦔꦿꦺꦏꦢꦪꦩꦸꦫꦶꦃꦲꦏ꧀ꦱꦫꦗꦮꦶ
+Pembanding (dari nol),225,nusa,ꦧꦸꦮꦫꦶꦃꦱꦶꦱꦪꦏꦺꦴꦝꦼꦂ꧉,ꦧꦸꦮꦫꦶꦃꦱꦁꦱꦪꦏꦺꦴꦣꦼꦁ꧉
+Pembanding (dari nol),229,nusa,꧋ꦿꦠꦶꦭ꧀ꦥꦸꦤ꧀ꦢꦶꦠꦸꦠꦸꦥꦤꦤꦺꦴ꧉,꧋ꦠꦶꦭ꧀ꦥꦸꦤ꧀ꦢꦶꦠꦸꦠꦸꦥ꧀ꦩꦤꦺꦃ꧉
+Pembanding (dari nol),234,nusa,ꦧꦸꦮꦲꦺꦒꦼꦝꦁꦥꦸꦭꦸꦠ꧀꧉,ꦧꦸꦮꦲꦺꦒꦼꦝꦁꦥꦸꦭꦸꦠ꧀꧉
+Pembanding (dari nol),247,nusa,ꦠꦝꦃꦱꦼꦩꦺꦴꦤꦺꦴꦏꦸꦮꦶꦏꦁꦒꦺꦴꦤꦺꦮꦺꦴꦁꦭꦺꦴ,ꦠꦝꦃꦱꦼꦩꦺꦴꦤꦺꦴꦏꦸꦮꦶꦏꦁꦒꦺꦴꦤꦺꦮꦺꦴꦁꦭꦺꦴ
+Pembanding (dari nol),251,nusa,ꦏꦔꦺꦭ꧀ꦭꦤ꧀ ꦠꦏꦺꦴꦤ꧀ꦤꦺꦪꦩꦫꦁꦦꦸꦂꦤꦩ꧉,ꦏꦔꦺꦭ꧀ꦭꦤ꧀ ꦠꦏꦺꦴꦤ꧀ꦤꦺꦪꦩꦫꦁꦦꦸꦂꦤꦩ꧉
+Pembanding (dari nol),257,nusa,꧋ꦲ꧀ꦺꦲꦴꦭꦸꦭꦺꦲꦺꦏꦺꦴꦫꦸꦥ꧀ꦥꦶ꧉,ꦥ꧀ꦲꦺꦴꦭꦺꦃꦲꦺꦏꦺꦴꦫꦸꦥ꧀ꦱꦶ꧉
+Pembanding (dari nol),270,nusa,꧋ꦏꦛꦃꦱꦔꦼꦠ꧀ꦥꦫꦥꦩꦲꦺꦴꦱ꧀ꦲꦶꦁꦏꦁꦭꦁꦏꦸꦁꦥꦤ,꧋ꦏꦛꦃꦱꦔꦼꦠ꧀ꦥꦫꦥꦩꦲꦺꦴꦱ꧀ꦲꦶꦁꦏꦁꦭꦁꦏꦸꦁꦥꦤ
+Pembanding (dari nol),279,nusa,ꦏ꧀ꦏꦺꦩꦿꦺꦤꦺ꧈ꦱꦶꦁꦥꦭꦶꦁꦲꦪꦸꦥꦚ꧀ꦕꦼꦺꦤ꧀ꦲꦏꦸ꧉,ꦏ꧀ꦏꦺꦩꦿꦺꦤꦺ꧈ꦱꦶꦁꦥꦭꦶꦁꦲꦪꦸꦥꦚ꧀ꦕꦺꦤ꧀ꦲꦏꦸ꧉
+Pembanding (dari nol),280,nusa,ꦯ꧀ꦼꦩꦫꦶꦁ꧉ꦢꦢꦶꦔꦶꦫꦶꦠ꧀ꦲꦺꦴꦫꦔꦶꦤꦼꦧ꧀ꦏꦺꦴꦱ꧀ꦤꦺꦤ꧀꧈,ꦯꦼꦩꦫꦁ꧉ꦢꦢꦶꦔꦶꦫꦶꦠ꧀ꦲꦺꦴꦫꦔꦶꦤꦼꦧ꧀ꦭꦺꦴꦱ꧀ꦩꦺꦤ꧀꧈
+Pembanding (dari nol),294,nusa,ꦒ꧇ꦏꦺꦴꦮꦺꦲꦗꦤꦩ꧀ꦥꦶꦏ꧀ꦗꦶꦗꦼꦏꦶ,꧇꧑꧇ꦏꦺꦴꦮꦺꦲꦗꦤꦩ꧀ꦥꦶꦏ꧀ꦫꦼꦗꦼꦏꦶ꧈
+Pembanding (dari nol),297,nusa,ꦮꦩꦲꦸꦧꦚ꧀ꦗꦸꦂꦩꦸꦱ꧀ꦤ꧈ꦩꦸꦁꦒꦸꦃꦱꦼꦗꦠꦶꦁꦤꦺ,ꦮꦩꦲꦸꦧꦚ꧀ꦗꦸꦂꦩꦸꦱ꧀ꦤ꧈ꦩꦸꦁꦒꦸꦃꦱꦼꦗꦠꦶꦤꦺ
+Pembanding (dari nol),302,nusa,꧋ꦫꦢꦺꦤ꧀ꦱꦪꦼꦢ꧀ꦱꦮꦸꦱ꧀ꦱꦺꦤꦩ꧀ꦥꦺ,꧋ꦫꦢꦺꦤ꧀ꦱꦪꦶꦢ꧀ꦱꦮꦸꦱ꧀ꦱꦺꦤꦩ꧀ꦥꦺ
+Pembanding (dari nol),304,nusa,꧋ꦱꦸꦤꦤ꧀ꦏꦸꦭꦶꦗ꧑꧉,꧋ꦱꦸꦤꦤ꧀ꦏꦭꦶꦗꦒ꧉
+Pembanding (dari nol),320,nusa,ꦝꦶꦤꦺꦱꦶꦁꦮꦶꦱ꧀ꦱꦸꦮꦺꦧꦼꦧꦥꦿꦲꦶꦁꦏꦸꦔ꧉,ꦝꦶꦤꦺꦱꦶꦁꦮꦶꦱ꧀ꦱꦸꦮꦺꦧꦼꦧꦢꦿꦲꦶꦁꦏꦸꦛ꧉
+Pembanding (dari nol),338,nusa,ꦱꦼꦏꦭ꧀ꦭꦭ꧀ꦭꦤ꧀ꦱ,ꦱꦼꦁꦏꦭ꧀ꦭꦤ꧀ꦭꦤ꧀ꦱ
+Pembanding (dari nol),341,nusa,꧋ꦱꦶꦤꦲꦸꦤꦸꦭꦶꦱ꧀ꦗꦮ꧉,꧋ꦱꦶꦤꦲꦸꦤꦸꦭꦶꦱ꧀ꦗꦮ
+Pembanding (dari nol),353,nusa,ꦏꦭꦺꦴꦝꦁꦔꦤ꧀ꦩꦲꦸꦢꦶꦒꦸꦤꦏ꧀ꦲꦏꦺ꧉ꦱꦸꦏꦶꦏꦁꦒꦺꦴ,꧋ꦏꦭꦺꦴꦝꦁꦔꦤ꧀ꦩꦲꦸꦢꦶꦒꦸꦤꦏꦏꦺꦨꦱꦸꦏꦶꦏꦁꦒꦺꦴ
+Pembanding (dari nol),358,nusa,ꦏ꧀ꦮꦭꦃꦧꦶꦱꦲꦩ꧀ꦧꦶꦪꦤ꧀ꦠꦸꦉꦫꦺꦮꦁꦲꦥꦱꦶꦁꦱꦏꦶꦫꦧꦶꦱ,ꦏ꧀ꦩꦭꦶꦃꦧꦶꦱꦲꦩ꧀ꦧꦶꦪꦤ꧀ꦠꦸꦉꦫꦺꦮꦁꦲꦥꦱꦶꦁꦱꦏꦶꦫꦧꦶꦱ꧉
+Pembanding (dari nol),370,nusa,ꦪ - ꦪꦺꦤ꧀ꦲꦺꦫꦔꦽꦠꦶꦏꦁꦲꦭꦲꦠꦼꦒꦼꦱ꧀ꦸꦒꦲꦺꦮꦮꦲꦶꦏꦁꦠꦼ,ꦪ-ꦪꦺꦤ꧀ꦲꦺꦴꦫꦔꦽꦠꦶꦏꦁꦲꦭꦲꦠꦼꦒꦼꦱ꧀ꦲꦸꦒꦲꦺꦴꦫꦔꦽꦠꦶꦏꦁꦚꦼ
+Pembanding (dari nol),379,nusa,ꦪꦱꦿꦶꦠꦤꦺꦮꦺꦴꦁꦱꦶꦁꦢꦸꦮꦺꦲꦶꦔꦺꦴꦤ꧀ꦝꦸꦪꦸꦭ꧀,ꦪꦕꦿꦶꦠꦤꦺꦮꦺꦴꦁꦱꦶꦁꦢꦸꦮꦺꦲꦶꦔꦺꦴꦤ꧀ꦛꦸꦪꦸꦭ꧀
+Pembanding (dari nol),380,nusa,ꦱ - ꦱꦥꦱꦶꦪꦱꦶꦪꦩꦫꦁꦮꦼꦠ꧀ꦠꦸꦧꦏꦭ꧀ꦢꦭꦶꦪꦶꦪꦢꦺꦤꦶꦁꦮꦼꦠ꧀ꦔ,ꦱ - ꦱꦥꦱꦶꦪꦱꦶꦪꦩꦫꦁꦮꦼꦏ꧀ꦠꦸꦧꦏꦭ꧀ꦢꦶꦱꦶꦪꦱꦶꦪꦢꦺꦤꦶꦁꦮꦼꦏ꧀ꦠꦸ
+Pembanding (dari nol),382,nusa,ꦫ - ꦸꦮꦼꦤ꧀ꦠꦤ꧀ꦠꦼꦒ꧀ꦫꦺꦢꦺꦴꦚꦲꦶꦏꦶꦢꦪꦂꦫꦤ꧀ꦲꦸꦫꦶꦥ꧀ꦥꦝꦲꦺꦴꦫꦏꦶꦤ꧀ꦢꦏ꧀ꦏꦸꦏꦺ,ꦫ-ꦫꦸꦮꦼꦢ꧀ꦉꦤ꧀ꦠꦼꦒ꧀ꦒꦺꦢꦺꦴꦚꦲꦶꦏꦶꦗꦭꦂꦫꦤ꧀ꦲꦸꦫꦶꦥ꧀ꦥꦝꦲꦺꦴꦫꦤꦶꦤ꧀ꦢꦏ꧀ꦏꦏꦺ
+Pembanding (dari nol),385,nusa,ꦮ-ꦮꦺꦴꦁꦭꦫꦔꦉꦥ꧀ꦥꦉꦤ꧀ꦫꦱ꧀꧈ꦮꦺꦴꦁꦮꦫꦱ꧀ꦲꦥꦮꦁꦔꦥ꧀ꦥꦶꦱ꧀ꦛ,ꦮ - ꦮꦺꦴꦁꦭꦫꦔꦉꦥ꧀ꦲꦉꦥ꧀ꦮꦫꦱ꧀‌꧈ꦮꦺꦴꦁꦮꦫꦱ꧀ꦲꦥꦥꦁꦔꦉꦥ꧀ꦲꦉꦥ꧀ꦩꦸ
+Pembanding (dari nol),393,nusa,ꦕ - ꦕꦮꦶꦱ꧀ꦠꦫꦱꦏꦂꦱꦭꦤ꧀ꦏꦂꦪꦏꦸꦢꦸꦱꦲꦺꦏ,ꦕ - ꦕꦶꦥ꧀ꦠꦫꦱꦏꦂꦱꦭꦤ꧀ꦏꦂꦪꦏꦸꦢꦸꦱꦲꦺꦏ
+Pembanding (dari nol),398,nusa,꧋ꦲꦤꦺꦃ꧈ꦮꦂꦗꦱꦶꦁꦲꦶꦱꦶꦃꦢꦶꦒꦤ꧀ꦝꦺꦁꦲꦺꦴꦫꦢꦶꦒꦥꦺꦧꦧꦂꦮꦶꦱꦤ꧀꧈,꧋ꦲꦤꦺꦃ꧈ꦡꦂꦗꦱꦶꦁꦲꦶꦱꦶꦃꦢꦶꦒꦤ꧀ꦝꦺꦁꦲꦺꦴꦫꦢꦶꦒꦥꦺꦧꦧꦂꦥꦶꦱꦤ꧀꧈
+Pembanding (dari nol),404,nusa,ꦤꦺꦴꦢꦶꦱꦼꦭꦶꦁꦔꦶꦲꦶꦧꦸꦂꦫꦤ꧀‌ꦠ꧀ꦭꦼꦤꦺꦁꦔꦤ꧀ꦧꦫꦁ꧉ꦮꦃꦗꦤ꧀ꦏꦪꦼꦁꦠꦼꦤꦤ꧀,ꦤꦺꦴꦢꦶꦱꦼꦭꦶꦁꦔꦶꦲꦶꦧꦸꦂꦫꦤ꧀ ꦏ꧀ꦭꦼꦤꦺꦔꦤ꧀ꦧꦫꦁ꧉ꦮꦃꦗꦤ꧀ꦒꦪꦼꦁꦠꦼꦤꦤ꧀꧈
+Pembanding (dari nol),423,nusa,ꦔꦶꦁꦩꦼꦏ꧀ꦱꦕꦧꦧꦺꦴꦠꦼꦤ꧀ꦲꦁꦱꦭ꧀ꦗꦩꦼꦭ꧀,ꦔꦶꦁꦩꦼꦏ꧀ꦱꦕꦧꦂꦧꦺꦴꦠꦼꦤ꧀ꦲꦁꦱꦭ꧀ꦢꦩꦼꦭ꧀‌
+Pembanding (dari nol),428,nusa,꧋ꦩꦏ꧀ꦱꦠ꧀ꦩꦺꦴꦠꦺꦴꦂꦩꦤ꧀ꦝꦼꦒ꧀ꦔꦼꦒꦺꦠ꧀‌꧈ꦩꦼꦱ꧀ꦛꦶꦮꦲꦺ,ꦩꦏ꧀ꦱꦽ ꦠ꧀ꦩꦺꦴꦠꦺꦴꦂꦩꦤ꧀ꦝꦼꦒ꧀ꦔꦼꦒꦺꦠ꧀‌꧈ꦩꦼꦱ꧀ꦛꦶꦮꦲꦺ
+Pembanding (dari nol),432,nusa,ꦒꦼꦠꦶꦃꦭꦤꦁꦔꦺꦲꦩꦶꦤ꧀ꦏꦸꦩꦼꦱꦂ꧈ꦏꦪꦒꦶꦤꦸꦒꦃ꧉,ꦒꦼꦠꦶꦃꦭꦤꦁꦔꦺꦲꦩꦶꦢ꧀ꦏꦸꦩꦼꦱꦂ꧈ꦏꦪꦒꦶꦤꦸꦒꦃ꧉
+Pembanding (dari nol),443,nusa,ꦠꦶꦒ꧈ꦏꦢꦺꦴꦱ꧀ꦲꦶꦁꦏꦁꦏꦥꦿꦸꦠ꧀ꦩꦺꦴꦤ꧀ꦠꦼꦤ꧀ꦲꦶꦁꦱꦶꦫꦠ꧀꧈ꦆꦥꦤꦼꦶ,ꦠꦶꦒ꧈ꦏꦢꦺꦴꦱ꧀ꦲꦶꦁꦏꦁꦏꦮꦿꦠ꧀ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀ꦲꦶꦁꦱꦼꦫꦠ꧀ ꦩꦲꦨꦿ
+Pembanding (dari nol),446,nusa,ꦱꦼꦗꦫꦃꦢꦫꦫꦡꦺꦴꦤ꧇꧑꧇,ꦱꦼꦗꦫꦃꦦꦫꦫꦡꦺꦴꦤ꧀꧇꧑꧖꧇
+Pembanding (dari nol),451,nusa,ꦲꦶꦁꦥꦺꦫꦁꦔꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦲꦭꦶꦠ꧀ꦲꦠꦺꦴꦱꦶꦥꦸꦤ꧀ꦲꦒꦩꦶꦲꦶ,ꦲꦶꦁꦥꦺꦫꦁꦔꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦲꦭꦶꦠ꧀ꦲꦂꦠꦺꦴꦱ꧀ꦱꦶꦥꦸꦤ꧀ꦲꦒꦩꦶꦲꦶ
+Pembanding (dari nol),463,nusa,꧋ꦥꦿꦶꦪꦲꦶꦏꦸꦔꦸꦭꦸꦁꦔꦏꦺꦧꦸꦏꦸꦕꦔꦼꦠ꧀ꦠꦤ꧀ꦭꦤ꧀ꦥꦸ,꧋ꦥꦿꦶꦪꦲꦶꦏꦸꦔꦸꦭꦸꦁꦔꦏꦺꦧꦸꦏꦸꦕꦛꦼꦠ꧀ꦠꦤ꧀ꦭꦤ꧀ꦥꦸ
+Pembanding (dari nol),466,nusa,ꦱꦮꦶꦱ꧀ꦱꦺꦭꦸꦁꦒꦸꦃꦲꦤ꧀ ꦯꦸꦩ꧀ꦠꦼꦒꦶꦁꦠ꧀ꦠꦼꦒꦺꦴꦁꦧꦮꦁꦫꦸꦮꦶ,꧋ꦱꦮꦶꦱ꧀ꦱꦺꦭꦸꦁꦒꦸꦃꦲꦤ꧀‌ꦟꦸꦂꦥ꧀ꦭꦼꦁꦒꦁꦥ꧀ꦭꦼꦁꦒꦺꦴꦁꦚꦮꦁꦫꦸꦮꦁ
+Pembanding (dari nol),469,nusa,ꦏꦸꦭꦤ꧀ꦧꦺꦴꦗꦺꦴꦏꦸꦢꦏ꧀ꦥꦱꦿꦃꦲꦏꦺ꧉,ꦏꦸꦭꦤ꧀ꦧꦺꦴꦗꦺꦴꦏꦸꦢꦏ꧀ꦥꦱꦿꦃꦲꦏꦸ꧉
+Pembanding (dari nol),470,nusa,ꦱ꧀ꦏꦸꦮꦭ꧀ꦩꦼꦚꦁꦒꦺꦴꦤ꧀ꦤꦺꦩꦂꦡꦑꦿꦩ꧈ꦝꦸꦏꦸꦤ꧀ꦥꦺꦭꦺ,ꦱ꧀ꦯꦸꦮꦭ꧀ꦩꦼꦚꦁꦒꦺꦴꦤ꧀ꦤꦺꦩꦂꦡꦑꦿꦩ꧈ꦝꦸꦏꦸꦤ꧀ꦥꦺꦭꦺ
+Pembanding (dari nol),473,nusa,ꦭꦠ꧀ꦏꦺꦴꦤ꧀ꦝꦁꦲꦶꦁꦒꦸꦢꦸꦁꦤ꧀ꦭꦺꦴꦔꦺꦴꦏ꧀‌꧈ꦏꦔꦺꦴꦏ꧀ꦗꦼꦫꦺꦴꦃ,ꦏ꧀ꦏꦺꦴꦤ꧀ꦝꦁꦲꦶꦁꦒꦸꦟꦸꦁꦑ꧀ꦭꦺꦴꦔꦺꦴꦏ꧀‌ꦏꦛꦺꦴꦏ꧀ꦗꦼꦫꦺꦴ
+Pembanding (dari nol),493,nusa,ꦱ - ꦥꦱꦶꦤꦲꦺꦴꦤ꧀ꦲꦶꦏꦸꦲꦺꦴꦫꦲꦤꦕꦸꦔꦼꦭ꧀ꦭꦺ,ꦥ - ꦥꦱꦶꦤꦲꦺꦴꦤ꧀ꦲꦶꦏꦸꦲꦺꦴꦫꦲꦤꦕꦸꦛꦼꦭ꧀ꦭꦺ
+Pembanding (dari nol),495,nusa,ꦠ - ꦠꦸꦩꦁꦒꦥ꧀ꦠꦼꦕꦶꦏ꧀ꦤꦫꦁꦭꦶꦪꦤ꧀ꦲꦶꦏꦸꦧꦼꦕꦶꦏ꧀,ꦠ - ꦠꦸꦩꦁꦒꦥ꧀ꦧꦼꦕꦶꦏ꧀ꦩꦫꦁꦭꦶꦪꦤ꧀ꦲꦶꦠꦸꦧꦼꦕꦶꦏ꧀
+Pembanding (dari nol),501,nusa,ꦱꦏꦼꦭꦲꦶꦂꦫꦤ꧀ꦤꦺꦲꦶꦁꦭ꧀ꦭꦔꦺꦤ꧀‌꧈ꦭꦤ꧀ꦏꦪꦮꦺꦴꦁ,ꦱꦏꦼꦭꦲꦶꦂꦫꦤ꧀ꦤꦺꦲꦶꦁꦑ꧀ꦭꦛꦺꦤ꧀‌꧈ꦭꦤ꧀ꦏꦪꦮꦺꦴꦁ
+Pembanding (dari nol),511,nusa,꧋ꦲꦺꦴꦭꦺꦃꦮꦁꦱꦸꦭ꧀ꦭꦫꦸꦤ꧀ꦪꦤ꧀ꦤꦭꦶꦃꦲꦺꦦꦔꦺꦱ꧀ꦛꦶꦢꦶ,꧋ꦲꦺꦴꦭꦺꦃꦮꦁꦱꦸꦭ꧀ꦭꦤ꧀ꦪꦺꦤ꧀ꦩꦸꦭꦶꦃꦲꦺꦦꦔꦺꦱ꧀ꦛꦶꦣꦶ
+Pembanding (dari nol),517,nusa,ꦭꦤ꧀ꦢꦟꦂꦢꦤꦝꦺꦴꦏꦺꦴꦃꦩꦔꦤ꧀ꦤꦺ꧈ꦣꦱꦂꦮꦼꦠꦼꦮꦶ,ꦭꦤ꧀ꦢꦟꦂꦢꦤꦣꦺꦴꦏꦺꦴꦃꦩꦔꦤ꧀ꦤꦺ꧈ꦝꦱꦂꦮꦼꦠꦼꦁꦮꦶ
+Pembanding (dari nol),532,nusa,꧋ꦩꦼꦱꦏ꧀ꦏꦏꦺꦩꦱ꧀ꦏꦸꦂꦠꦔꦶꦲꦺꦱꦸꦏ꧀ꦲꦸꦩ꧀ꦧꦃꦲꦸꦩ꧀ꦧꦃ꧈,꧋ꦩꦼꦱꦏ꧀ꦏꦏꦺꦩꦱ꧀ꦟꦸꦂꦠꦔꦶꦲꦺꦱꦸꦏ꧀ꦲꦸꦩ꧀ꦧꦃꦲꦸꦩ꧀ꦧꦃ꧈
+Pembanding (dari nol),533,nusa,ꦏꦸꦔꦼꦠꦸꦠ꧀ꦠꦼꦏꦺꦩꦮꦥꦚꦮꦁꦔꦤ꧀ꦠꦶꦱꦮꦠꦫꦲ,ꦏꦸꦔꦼꦠꦸꦠ꧀ꦠꦏꦺꦩꦮꦥꦚꦮꦁꦔꦤ꧀ꦠꦶꦱꦮꦠꦫꦲ
+Pembanding (dari nol),540,nusa,ꦱꦲꦦꦫꦥꦸꦔꦿꦱꦤ꧀ꦏꦤꦩꦶꦮꦃꦲꦧ꧀ꦢꦶꦤꦊ,ꦱꦲꦥꦫꦥꦸꦠꦿꦱꦤ꧀ꦠꦤꦩꦶꦮꦃꦲꦧ꧀ꦢꦶꦢꦊ
+Pembanding (dari nol),545,nusa,ꦝꦠꦺꦴꦤ꧀ꦊꦩ꧀ꦱꦶꦕꦼꦩꦏꦿꦩꦤꦼꦩ꧀‌ꦏꦪꦺꦴ,ꦝꦠꦺꦴꦤ꧀ꦢꦊꦩ꧀ꦱꦶꦝꦼꦩ꧀ꦥꦿꦩꦤꦼꦩ꧀‌ꦏꦝꦺꦴ
+Pembanding (dari nol),547,nusa,ꦩ꧀ꦱꦁꦢꦪ꧉,ꦩ꧀ꦱꦢꦪ꧉
+Pembanding (dari nol),559,nusa,꧋ꦫꦩ꧀ꦥꦸꦁꦲꦢꦸꦱ꧀ꦒꦼꦝꦺꦗꦏꦏꦸꦮꦶꦚ꧀ꦗꦸꦂꦩꦚ꧀ꦗꦼꦂꦲꦮꦏ꧀ꦏꦺ,꧋ꦫꦩ꧀ꦥꦸꦁꦲꦢꦸꦱ꧀ꦒꦼꦝꦺꦗꦏꦏꦸꦮꦶꦚ꧀ꦗꦸꦂꦩꦚ꧀ꦗꦼꦂꦲꦮꦏ꧀ꦏꦺ
+Pembanding (dari nol),561,nusa,ꦭꦏꦭꦲꦤ꧀ꦝꦸꦏ꧀ꦏꦺꦢꦶꦲꦸꦱꦥ꧀ꦥꦏꦺꦲꦶꦁꦱꦶꦫꦃ꧉,ꦭꦏꦭꦲꦤ꧀ꦝꦸꦏ꧀ꦏꦺꦢꦶꦲꦸꦱꦥ꧀ꦥꦏꦺꦲꦶꦁꦱꦶꦫꦃ꧉
+Pembanding (dari nol),575,nusa,ꦢꦺꦴꦱ꧀ꦱꦶꦥꦸꦤ꧀ ꦱꦂꦠꦥꦫꦮꦮꦏꦶꦭ꧀ꦭꦶꦥꦸꦤ꧀ꦠꦶꦠꦶꦪꦁꦲꦶꦁꦏꦁꦱꦶ,ꦢꦺꦴꦱ꧀ꦱꦶꦥꦸꦤ꧀ ꦱꦂꦠꦥꦫꦮꦮꦏꦶꦭ꧀ꦭꦶꦥꦸꦤ꧀ꦠꦶꦠꦶꦪꦁꦲꦶꦁꦏꦁꦱ
+Pembanding (dari nol),590,nusa,ꦩꦤꦮꦶꦤꦶꦠꦶꦏ꧀ꦢꦔꦸꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦕꦤ꧀ꦝꦶꦱꦺꦮꦸ꧈ꦲꦺ,꧋ꦩꦤꦮꦶꦤꦶꦠꦶꦏ꧀ꦮꦔꦸꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦕꦤ꧀ꦝꦶꦱꦺꦮꦸ꧈ꦠꦺ
+Pembanding (dari nol),593,nusa,꧋ꦠꦺꦭꦢꦢꦩꦼꦭ꧀ꦭꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦠꦶꦠꦶꦁꦪꦁꦲꦒꦩꦶꦫꦸꦤ꧀ꦝ꧈ꦏꦛꦃ,ꦠꦺꦭꦢꦢꦩꦼꦭ꧀ꦭꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦠꦶꦠꦶꦪꦁꦲꦒꦩꦶꦨꦸꦢ꧀ꦝ꧈ꦏꦛꦃ
+Pembanding (dari nol),597,nusa,꧋ꦏꦠꦸꦠꦸꦫꦤ꧀ꦤꦺ꧉,꧋ꦏꦠꦸꦠꦸꦂꦫꦤ꧀ꦤꦺ꧉
+Pembanding (dari nol),605,nusa,ꦝ꧀ꦝ,ꦝ꧀ꦝ
+Pembanding (dari nol),606,nusa,ꦢ꧀ꦢ,ꦢ꧀ꦢ
+Pembanding (dari nol),616,nusa,ꦠ꧀ꦧ,ꦫ
+Pembanding (dari nol),617,nusa,ꦤ꧀ꦡ,ꦤ꧀ꦤ
+Pembanding (dari nol),618,nusa,ꦪꦺꦤ꧀ꦮꦼꦢꦶꦲꦗꦮꦤꦶꦮꦤꦶ,ꦪꦺꦤ꧀ꦮꦼꦢꦶꦲꦗꦮꦤꦶꦮꦤꦶ
+Pembanding (dari nol),625,nusa,ꦎ,ꦛ꧀ꦛ
+Pembanding (dari nol),636,nusa,ꦚꦫ,ꦇ
+Pembanding (dari nol),638,nusa,ꦋ,ꦆ
+Pembanding (dari nol),654,nusa,ꦏꦺꦴꦤꦺꦴꦠꦼꦩ꧀ꦧꦭ꧀ꦭꦤ꧀ꦤꦺꦒꦸꦱ꧀ꦠꦶ꧉ꦲ,ꦏꦺꦴꦤꦺꦴꦠꦶꦩ꧀ꦧꦭ꧀ꦭꦤ꧀ꦤꦺꦒꦸꦱ꧀ꦠꦶ꧉ꦲ
+Pembanding (dari nol),659,nusa,ꦭ꧀ꦭ꧇ꦏꦥꦿꦶꦪꦺ꧈ꦏꦺꦴꦮꦺꦧꦶꦪꦺꦴ,ꦭ꧀ꦭ꧇ꦏꦼꦥꦿꦶꦪꦺ꧈ꦏꦺꦴꦮꦺꦧꦶꦪꦺ
+Pembanding (dari nol),660,nusa,ꦱꦸꦢꦸꦏ꧀ꦏꦤ꧀‌ꦥꦼꦗꦃꦏꦭꦶꦃꦥꦶꦱꦤ꧀꧈,ꦱꦸꦢꦸꦏ꧀ꦏꦤ꧀‌ꦥꦼꦗꦃꦏꦭꦶꦃꦥꦶꦱꦤ꧀꧈
+Pembanding (dari nol),665,nusa,ꦩꦺꦴꦭꦤ꧀‌꧈ ꦲꦏꦸꦢꦶꦲꦸꦠꦸꦱ꧀ꦤꦶꦩ꧀ꦧ,ꦩꦺꦴꦭꦤ꧀‌꧈ꦲꦏꦸꦢꦶꦲꦸꦠꦸꦱ꧀ꦤꦶꦩ꧀ꦧ
+Pembanding (dari nol),676,nusa,ꦫꦺ꧉ꦢꦺꦴꦫꦱꦸꦩꦲꦸꦂ꧇ꦲꦏꦸꦤꦸꦱꦸ,ꦫ꧉ꦢꦺꦴꦫꦱꦸꦩꦲꦸꦂ꧇ꦲꦏꦸꦤꦸꦱꦸ
+Pembanding (dari nol),680,nusa,ꦯꦼꦩ꧀ꦧꦢꦱꦸꦩꦲꦸꦁ꧇ꦧꦱꦩꦸꦲꦺꦴꦫ,꧋ꦯꦼꦩ꧀ꦧꦢꦱꦸꦩꦲꦸꦂ꧇ꦧꦱꦩꦸꦲꦺꦴ
+Pembanding (dari nol),681,nusa,ꦤ꧀꧇ꦱꦏꦔꦼꦤ꧀ꦢꦶꦏꦺꦴꦮꦺꦢꦺꦴ,ꦤ꧀꧇ꦱꦏꦔꦼꦤ꧀ꦢꦶꦏꦺꦴꦮꦺꦢꦺꦴ
+Pembanding (dari nol),685,nusa,ꦧꦚ꧀ꦧꦧꦶꦁꦱꦱꦸꦁꦠꦸꦭꦝꦩꦫꦁꦧꦠꦭ꧀ꦪꦺꦴ,ꦚ꧀ꦗꦸꦂꦧꦶꦱꦱꦸꦁꦠꦸꦭꦝꦩꦫꦁꦧꦠꦭꦾꦺꦴ
+Pembanding (dari nol),702,nusa,.ꦲꦶꦁꦏꦭꦤꦺꦧꦺꦴꦁꦱꦆꦤ꧀ꦝꦺꦴꦒꦺꦴ,4. ꧋ꦠꦼꦁꦏꦭꦤꦺꦧꦺꦴꦁꦱꦆꦤ꧀ꦝꦺꦴꦟꦺ
+Pembanding (dari nol),705,nusa,ꦭ꧀ꦭꦺꦝꦺꦮꦺꦝꦺꦮꦺ꧉,ꦭ꧀ꦭꦺꦝꦺꦮꦺꦝꦺꦮꦺ꧉
+Pembanding (dari nol),709,nusa,ꦠꦼꦫꦸꦱ꧀ꦱꦺ꧈ꦢꦸꦫꦸꦁꦏꦼꦤꦢꦶꦥꦼꦱ꧀ꦧꦺꦏ꧀ꦏ,ꦠꦼꦫꦸꦱ꧀ꦱꦺ꧈ꦢꦸꦫꦸꦁꦏꦼꦤꦢꦶꦥꦼꦱ꧀ꦛꦺꦏ꧀ꦲ
+Pembanding (dari nol),715,nusa,2. ꧋ꦲꦸꦥꦕꦫꦲꦶꦁꦥꦭꦠꦂꦫꦤ꧀ꦤꦪꦺꦴꦝ,3. ꧋ꦲꦸꦥꦕꦫꦲꦶꦁꦥꦭꦠꦂꦫꦤ꧀ꦩꦑꦺꦴꦝ
+Pembanding (dari nol),716,nusa,ꦢ꧀‌ꦩꦸꦁꦮꦠꦂꦫꦱꦥꦿꦠꦼꦭꦺꦴꦤ꧀ꦤꦺꦥ,ꦢ꧀‌ꦩꦸꦁꦮꦠꦫꦱꦥꦿꦠꦼꦭꦺꦴꦤ꧀ꦤꦺꦥꦿ
+Pembanding (dari nol),723,nusa,ꦲ.ꦲꦶꦁꦗꦮꦶꦩ꧀ ꦢꦶꦤꦤꦺꦲꦶꦏꦶꦏꦿꦺꦤꦲ,ꦲꦶꦁꦗꦠꦶꦩ꧀‌ꦢꦶꦤꦤꦺꦲꦶꦏꦶꦏꦿꦺꦤꦃ
+Pembanding (dari nol),729,nusa,ꦭꦩ꧀ꦭꦩ꧀ꦩꦶꦁꦢꦿꦶꦪꦥꦿꦠꦺꦭ,ꦭꦩ꧀ꦭꦩ꧀ꦩꦶꦁꦢꦿꦶꦪꦥꦿꦠꦺꦭ꧈
+Pembanding (dari nol),738,nusa,ꦮꦥꦶꦃꦲꦤ꧀ꦤꦺ꧈ꦩꦸꦭꦥꦿꦱꦱꦠ꧀ꦠꦸꦗꦧꦡꦃ,ꦮꦃꦲꦤ꧀ꦤꦺ꧈ꦩꦸꦭꦥꦿꦱꦱꦠ꧀ꦔꦸꦗꦧꦮꦃ
+Pembanding (dari nol),751,nusa,ꦗꦗꦤꦺꦗꦶꦤꦸꦗꦸ꧈,ꦗꦗꦤꦺꦗꦶꦤꦸꦗꦸ꧈
+Pembanding (dari nol),754,nusa,ꦗꦸꦩꦼꦤꦼꦔꦏꦭꦶꦃꦚꦮꦶꦗꦶ꧈,ꦗꦸꦩꦼꦤꦼꦁꦔꦏꦭꦶꦃꦚꦮꦶꦗꦶ꧈
+Pembanding (dari nol),757,nusa,ꦮꦼꦤꦁꦪꦺꦤ꧀ꦢꦺꦤ꧀ꦲꦶꦁꦱꦸꦮ꧈,ꦮꦼꦤꦁꦪꦺꦤ꧀ꦢꦺꦤ꧀ꦲꦁꦱꦸꦮ꧈
+Pembanding (dari nol),770,nusa,ꦮꦺꦃꦮꦂꦱꦶꦠꦪꦺꦴꦒ꧀ꦾꦒꦶꦤꦸꦒꦸꦮ꧈,ꦮꦺꦃꦮꦂꦱꦶꦠꦪꦺꦴꦒꦾꦒꦶꦤꦸꦒꦸꦮ꧈
+Pembanding (dari nol),775,nusa,ꦝꦶꦫꦶꦩꦶꦤꦺꦴꦁꦏꦮꦝꦃ꧈,ꦝꦶꦫꦶꦩꦶꦤꦺꦴꦁꦏꦮꦝꦃ꧈
+Pembanding (dari nol),777,nusa,ꦱꦫꦤꦩꦩꦱꦸꦃ꧈,ꦱꦫꦤꦩꦩꦱꦸꦃ꧈
+Pembanding (dari nol),779,nusa,ꦝꦝꦏ꧀ꦺꦤ꧀ꦩꦱꦲꦶꦁꦒꦝꦸꦃ꧈,ꦝꦝꦒ꧀ꦪꦺꦤ꧀ꦮꦸꦱ꧀ꦲꦁꦒꦝꦸꦃ꧈
+Pembanding (dari nol),795,nusa,ꦠꦾꦱ꧀ꦱꦶꦫꦒꦸꦁꦩꦸꦤ꧀ꦠ꧈,ꦠꦾꦱ꧀ꦱꦶꦫꦒꦸꦁꦩꦸꦤ꧀ꦠꦸ
+Pembanding (dari nol),798,nusa,ꦥꦔꦶꦤꦶꦁꦏꦁꦫꦸꦫꦸꦥꦤ꧀,ꦥꦛꦶꦤꦶꦁꦏꦁꦫꦸꦫꦸꦥꦤ꧀
+Pembanding (dari nol),804,nusa,ꦥꦩꦺꦴꦱꦗꦿꦺꦴꦤꦶꦁꦥꦶꦚꦼꦥꦺꦤ꧀,ꦥꦩꦺꦴꦂꦱꦗꦿꦺꦴꦤꦶꦁꦥꦚꦼꦥꦺꦤ꧀
+Pembanding (dari nol),806,nusa,ꦪꦶꦠꦩꦢ꧀ꦾꦺꦲꦂꦱꦪ꧈,ꦪꦶꦠ꧀ꦤꦩꦢꦾꦺꦁꦲꦂꦱꦪ꧈
+Pembanding (dari nol),812,nusa,ꦪ꧇꧅ꦥꦔꦫꦃꦲꦺꦩꦺꦠ꧀ꦠꦼꦥꦥꦭꦸꦥꦶ꧈,"ꦥ꧇ ꧅ꦥꦔꦫꦃꦏꦺꦩꦺꦠ꧀ꦠꦼꦥꦥꦭꦸꦥꦶ,"
+Pembanding (dari nol),816,manual_v1,ꦲꦮꦶꦩ꧀ꦩꦺꦴꦫꦺꦴ ꦩꦶꦒꦸ ꦲꦶꦏꦶ,ꦮꦶꦱ꧀ ꦩꦺꦃ ꦫꦺꦴꦁ ꦩꦶꦔ꧀ꦒꦸ ꦆꦏꦶ
+Pembanding (dari nol),820,manual_v1,ꦥꦏ꧀ꦮꦂꦪꦺꦴꦫ,ꦥꦏ꧀ ꦮꦶꦫꦾꦺꦴ
+Pembanding (dari nol),828,manual_v1,ꦏꦁꦏꦤ꧀ ꦩꦥꦶ,ꦏꦁ ꦏꦢꦾ ꦩꦶꦩꦶ
+Pembanding (dari nol),840,manual_v1,ꦠꦸꦱ꧀ꦫꦸ,ꦠꦼꦫꦸꦱ꧀ꦠꦸ ꦫꦸ
+Pembanding (dari nol),841,manual_v1,ꦠꦸꦏꦸ ꦧꦸꦏꦸ ꦧꦱꦗꦮ,ꦠꦸꦏꦸ ꦧꦸꦏꦸ ꦧꦱ ꦗꦮ
+Pembanding (dari nol),854,manual_v1,ꦝꦝ꧀ꦺꦠꦶꦤ꧀ꦩꦏ꧀ꦒ,ꦥ ꦏ꧀ꦢꦺ ꦠꦶ ꦤ꧀ꦝꦏ
+Pembanding (dari nol),869,manual_v1,ꦠꦫꦤ꧀,ꦩꦸ ꦫꦶꦢ꧀
+Pembanding (dari nol),879,manual_v1,ꦢꦥ꦳ ꦱꦸꦁ ꦲꦶꦏꦸ ꦢꦶꦏꦤ꧀,ꦤꦥ꦳꧀ꦱꦸꦲꦶꦏꦸꦤꦶꦁꦏꦭ꧀ꦧꦸ
+Pembanding (dari nol),882,manual_v1,ꦠꦸꦒꦸꦫꦸ ꦠꦼꦁꦫꦺꦴꦢꦱ꧀ꦠꦼ,ꦧꦸꦲꦸꦫꦸꦔꦁꦒꦺꦴꦢꦱ꧀ꦠꦼꦂ
+Pembanding (dari nol),886,manual_v1,ꦱꦥꦏ꧀ꦫꦶ ꦏ꧀ꦥꦢꦺꦴ ꦱꦲꦮꦏ꧀,ꦥꦏ꧀ꦭꦶꦏ꧀ꦥꦢꦺꦴꦱ꧀ꦲꦶꦮꦏ꧀
+Pembanding (dari nol),889,manual_v1,ꦧꦥꦏ꧀ꦏꦭꦥꦺꦏ꧀ꦒꦺ,ꦧꦥꦏ꧀ꦏꦭꦶꦃꦥꦏ꧀ꦝ
+Pembanding (dari nol),893,manual_v1,ꦢꦺꦱ ꦱꦱꦼꦤꦧꦢꦧꦔꦸꦤ꧀ꦏꦂꦪ,ꦢꦺꦱꦱ꧀ꦮꦱꦼꦩꦧꦢꦧꦔꦸꦤ꧀ꦏꦂꦪ
+Pembanding (dari nol),896,manual_v1,ꦧꦸꦢꦪꦏꦸ ꦮ,ꦧꦸꦢꦪꦏꦸꦮꦶ
+Pembanding (dari nol),907,manual_v1,ꦢꦸꦁꦒꦁꦝꦺꦴꦏ,ꦩꦸꦁꦒꦁ ꦝꦺꦴꦏꦂ
+Pembanding (dari nol),924,manual_v1,ꦠꦸꦏꦸ ꦧꦸꦏꦸ ꦥꦠꦸ, ꦠꦸꦏꦸ ꦧꦸꦏꦸ ꦥꦶꦠꦸ
+Pembanding (dari nol),934,manual_v1,ꦲꦶꦏꦶ,ꦢꦶꦏꦶ
+Pembanding (dari nol),938,manual_v1,ꦱꦭꦸꦔꦺꦴ,ꦭꦸꦔꦺꦴ
+Pembanding (dari nol),944,manual_v1,ꦧꦸꦏꦸ ꦢꦺꦮꦺ,ꦧꦸꦏꦸ ꦢꦺꦮꦺ
+Pembanding (dari nol),979,manual_v1,ꦲꦠꦸ ꦭꦒꦶ ꦩꦥ,ꦲꦏꦸ ꦭꦒꦶ ꦩꦥ
+Pembanding (dari nol),981,manual_v1,ꦭꦒ ꦩꦥ,ꦭꦒꦶ ꦩꦥ
+Pembanding (dari nol),982,manual_v1,ꦭꦒꦶ ꦩꦥꦤ꧀ꦠꦸꦫꦸ,ꦭꦒꦶ ꦩꦥ ꦤ꧀ꦠꦸꦫꦸ
+Pembanding (dari nol),983,manual_v1,ꦩꦥ,ꦩꦥ
+Pembanding (dari nol),986,manual_v1,ꦲꦶꦧꦸ,ꦲꦶꦧꦸ
+Pembanding (dari nol),988,manual_v1,ꦲꦶꦧꦸ ꦕꦸꦕꦶ ꦥꦶꦫꦶꦁ,ꦲꦶꦧꦸ ꦕꦸꦕꦶ ꦥꦶꦫꦶꦁ
+Pembanding (dari nol),1000,manual_v1,ꦏꦸ ꦊꦩꦸ,ꦏꦸ ꦊꦩꦸ
+Pembanding (dari nol),1001,manual_v1,ꦏꦸ ꦊꦩꦸꦊꦩꦸ,ꦏꦸ ꦊꦩꦸꦊꦩꦸ
+Pembanding (dari nol),1004,manual_v1,ꦱꦸꦱꦶ ꦩꦭꦃ,ꦱꦸꦱꦶ ꦩꦭꦃ 
+Pembanding (dari nol),1006,manual_v1,ꦩꦭ,ꦩꦭꦃ
+Pembanding (dari nol),1007,manual_v1,ꦩꦭꦃ ꦲꦮꦏꦺ,ꦩꦭꦃ ꦲꦮꦏꦺ
+Pembanding (dari nol),1018,manual_v1,ꦠꦭꦶꦪꦤ꧀,ꦭꦶꦪꦤ꧀
+Pembanding (dari nol),1025,manual_v1,ꦧꦤ꧀ꦝ ꦏꦁ ꦲꦺꦴꦫ,ꦧꦤ꧀ꦝ ꦏꦁ ꦲꦺꦴꦫ
+Pembanding (dari nol),1036,manual_v2,ꦏꦸꦂꦱꦶ ꦏꦪꦸ,ꦏꦸꦂꦱꦶ ꦏꦪꦸ
+Pembanding (dari nol),1037,manual_v2,ꦥꦶꦤ꧀ꦠꦸ ꦧꦕ,ꦥꦶꦤ꧀ꦠꦸ ꦧꦕ
+Pembanding (dari nol),1061,manual_v2,ꦏ꧀ꦭꦩ꧀ꦧꦶ ꦧꦶꦫꦸ꧉,ꦏ꧀ꦭꦩ꧀ꦧꦶ ꦧꦶꦫꦸ꧉
+Pembanding (dari nol),1074,manual_v2,ꦪꦺꦴꦒ꧀ꦪ ꦏꦂꦠ,ꦪꦺꦴꦒ꧀ꦪꦏꦂꦠ
+Pembanding (dari nol),1078,manual_v2,ꦤꦫ,ꦤꦫ
+Pembanding (dari nol),1079,manual_v2,ꦩꦢꦤ꧀ꦒꦺꦴ,ꦩꦢꦤ꧀ꦒꦺꦴ
+Pembanding (dari nol),1083,manual_v2,ꦩꦏ,ꦩꦏ
+Pembanding (dari nol),1102,manual_v2,ꦏꦸꦂꦱꦶ,ꦏꦸꦂꦱꦶ
+Pembanding (dari nol),1109,manual_v2,ꦢꦺꦠꦺꦏ꧀ꦱꦶ,ꦢꦺꦠꦺꦏ꧀ꦱꦶ
+Pembanding (dari nol),1130,manual_v2,ꦢꦶ,ꦢꦶ
+Pembanding (dari nol),1149,manual_v2,ꦤ꧀ꦪꦠ,ꦤ꧀ꦪꦠ
+Pembanding (dari nol),1150,manual_v2,ꦤ꧀ꦪꦠꦤ꧀ꦪ,ꦤ꧀ꦪꦠꦤ꧀ꦪ
+Pembanding (dari nol),1157,manual_v2,ꦲ,ꦲ
+Pembanding (dari nol),1168,manual_v2,ꦧꦺꦕꦶ,ꦧꦺꦕꦶ
+Pembanding (dari nol),1170,manual_v2,ꦧꦺꦕꦶꦏ꧀ ꦏꦺ,ꦧꦺꦕꦶꦏ꧀ ꦏꦺ
+Pembanding (dari nol),1174,manual_v2,ꦠꦤ꧀ꦒ,ꦠꦤ꧀ꦒ꧀ꦒ
+Pembanding (dari nol),1178,manual_v2,ꦠꦤ꧀ꦒ꧀ꦒꦭ꧀ ꧇꧑ꦭ,ꦠꦤ꧀ꦒ꧀ꦒꦭ꧀ ꧇꧑꧗
+Pembanding (dari nol),1182,manual_v2,ꦠꦤ꧀ꦒ꧀ꦒꦭ꧀ ꧇꧑꧗꧇ ꦄꦒꦸꦱ꧀ꦠꦸ,ꦠꦤ꧀ꦒ꧀ꦒꦭ꧀ ꧇꧑꧗꧇ ꦄꦒꦸꦱ꧀ꦠꦸ
+Pembanding (dari nol),1194,manual_v2,ꦥ꧀ꦫꦗꦸꦫꦶꦠ꧀ ꦏ꧀ꦫꦺꦱ꧀ꦤ ꦤ꧀ꦒꦺꦂ,ꦥ꧀ꦫꦗꦸꦫꦶꦠ꧀ ꦏ꧀ꦫꦺꦱ꧀ꦤ ꦤ꧀ꦒꦺꦂ
+Pembanding (dari nol),1202,manual_v2,ꦲꦶꦧꦸ,ꦲꦶꦧꦸ
+Pembanding (dari nol),1213,manual_v2,ꦭꦺꦩꦃ,ꦭꦺꦩꦃ
+Pembanding (dari nol),1216,manual_v2,ꦭꦺꦩꦃ ꦠꦺꦭꦺꦱ,ꦭꦺꦩꦃ ꦠꦺꦭꦺꦱ
+Pembanding (dari nol),1217,manual_v2,ꦭꦺꦩꦃ ꦠꦺꦭꦺꦱ꧀,ꦭꦺꦩꦃ ꦠꦺꦭꦺꦱ꧀
+Pembanding (dari nol),1221,manual_v2,ꦩꦤ꧀ꦒꦤ꧀ ꦱꦺꦴ,ꦩꦤ꧀ꦒꦤ꧀ ꦱꦺꦴ
+Pembanding (dari nol),1228,manual_v2,ꦏ꧀ꦭꦩ꧀ꦧꦶ,ꦏ꧀ꦭꦩ꧀ꦧꦶ
+Pembanding (dari nol),1239,manual_v2,ꦏꦸꦠ꧀ꦲ ꦱꦭ,ꦏꦸꦠ꧀ꦲ ꦱꦭ
+Pembanding (dari nol),1254,manual_v2,ꦢꦶ,ꦢꦶ
+Pembanding (dari nol),1260,manual_v2,ꦱꦺꦭꦺꦴ,ꦱꦺꦭꦺꦴ
+Pembanding (dari nol),1267,manual_v2,ꦲ,ꦲ
+Pembanding (dari nol),1273,manual_v2,ꦪꦺꦴꦒ꧀ꦪ ꦏꦂ,ꦪꦺꦴꦒ꧀ꦪꦏꦂ
+Pembanding (dari nol),1276,manual_v2,ꦱ꧀ꦭꦺꦩꦤ,ꦱ꧀ꦭꦺꦩꦤ
+Pembanding (dari nol),1286,manual_v2,ꦩꦢ,ꦩꦢ
+Pembanding (dari nol),1296,manual_v2,ꦒꦒꦺꦭꦱ꧀ ꦏꦭꦺꦤ꧀ꦒ,ꦒꦺꦭꦱ꧀ ꦏꦭꦺꦤ꧀ꦒ
+Utama (PARSeq pra-latih),4,nusa,꧋ꦤꦶꦭꦤ꧀ꦢꦶꦥ꧀‌꧈ꦱꦏꦪꦩ꧀ꦩ꧀ꦧꦤꦺꦲꦺꦴꦒꦫꦶꦲꦤꦲꦸꦏꦫꦏꦁꦏꦮꦼꦠꦸ꧉ꦭꦩ꧀ꦧꦺꦱꦶꦁꦠꦶ,ꦤ꧀ꦛꦶꦭꦤ꧀ꦛꦶꦥ꧀꧈ꦱꦏꦭꦩ꧀ꦧꦺꦤꦺꦲꦺꦴꦫꦲꦤꦲꦸꦏꦫꦏꦁꦏꦮꦼꦠꦸ꧉ꦭꦩ꧀ꦧꦺꦱꦶꦁꦠꦶ
+Utama (PARSeq pra-latih),15,nusa,ꦧꦝꦺꦔꦶꦤ꧀ꦠꦸꦤ꧀ꦤꦶꦠꦼꦠꦼꦝꦤ꧀ꦮꦼꦭꦶꦁꦔꦶꦥꦸꦤ꧀꧇,ꦧꦣꦺꦔꦶꦤ꧀ꦠꦸꦤ꧀ꦤꦶꦠꦼꦠꦼꦤ꧀ ꦮꦺꦭꦶꦁꦤꦶꦥꦸꦤ꧀꧇
+Utama (PARSeq pra-latih),19,nusa,ꦤꦭꦶꦏꦗꦿꦶꦏꦸꦭꦗꦁꦲꦺꦴꦭꦃꦲꦺꦴꦭꦃ꧈ꦱ,ꦤꦭꦶꦏꦔꦿꦶꦏꦸꦭꦗꦼꦁꦲꦺꦴꦭꦃꦲꦺꦴꦭꦃ꧈ꦱ
+Utama (PARSeq pra-latih),22,nusa,꧋ꦤꦸꦁꦒꦶꦭ꧀ꦲꦶꦁꦱꦺꦴꦤ꧀ꦠꦼꦤ꧀ꦮꦲꦸ꧈ꦏꦾꦚꦲꦶꦱꦸꦂꦠꦶꦏ,꧋ꦤꦸꦁꦒꦶꦭ꧀ꦲꦶꦁꦱꦺꦴꦤ꧀ꦠꦼꦤ꧀ꦮꦲꦸ꧈ꦏꦾꦲꦶꦱꦸꦂꦠꦶꦏ
+Utama (PARSeq pra-latih),24,nusa,ꦤ꧀ꦢꦺꦤꦶꦁꦏꦶꦤꦧ꧀ꦱꦶꦪꦃ꧈ꦲꦺꦚ꧀ꦗꦶꦁꦔꦶꦥꦸꦤ꧀ꦭꦗꦼ,ꦤ꧀ꦢꦺꦤꦶꦁꦏꦶꦤꦧ꧀ꦱꦶꦪꦃ꧈ ꦲꦺꦚ꧀ꦗꦶꦁꦔꦶꦥꦸꦤ꧀ꦭꦗꦼꦁ
+Utama (PARSeq pra-latih),30,nusa,ꦏꦾꦲꦶꦱꦸꦂꦠꦶꦏꦼꦥꦉꦁꦲꦤꦩ꧀ꦥꦺꦤ꧀ꦤꦶꦥꦶꦱꦸꦁꦱꦸꦁꦮꦲꦸ꧉,ꦏꦾꦲꦶꦱꦸꦂꦠꦶꦏꦼꦥꦉꦁꦲꦤꦩ꧀ꦥꦺꦤ꧀ꦤꦶꦥꦶꦱꦸꦁꦱꦸꦁꦮꦲꦸ꧉
+Utama (PARSeq pra-latih),31,nusa,ꦲꦧꦺꦴꦠꦼꦤ꧀ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀ꦲꦶꦁꦏꦁꦥꦸꦫꦸꦤ꧀ꦩꦧꦼꦤ꧀ꦤꦶ꧉ꦱ,ꦧꦺꦴꦠꦼꦤ꧀ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀ꦲꦶꦁꦏꦁꦥꦸꦫꦸꦤ꧀ꦩꦧꦺꦤꦶ꧉ꦱ
+Utama (PARSeq pra-latih),41,nusa,꧋ꦱꦼꦢꦶꦤꦫꦺꦴꦁꦢꦶꦤꦏꦪꦲꦺꦴꦫꦲꦤꦲꦥꦲꦥ꧉,ꦱꦼꦢꦶꦤꦫꦺꦴꦁꦢꦶꦤꦏꦪꦲꦺꦴꦫꦲꦤꦲꦥꦲꦥ꧉
+Utama (PARSeq pra-latih),66,nusa,ꦲꦤ꧀ꦛꦫꦢꦏꦿꦶꦤꦤ꧀꧈ꦄꦁꦒꦸꦤ꧀ꦭꦤ꧀ꦲꦺꦒ꧀ꦢꦮꦶꦱ꧀ꦠꦔꦁꦭꦸꦮꦶꦃꦝꦁꦱꦶꦏ꧀꧈,ꦲꦤ꧀ꦝꦫꦝꦏꦿꦶꦤꦤ꧀‌꧈ꦄꦁꦒꦸꦤ꧀ꦭꦤ꧀ꦲꦺꦟ꧀ꦢꦿ ꦮꦶꦱ꧀ꦠꦔꦶꦭꦸꦮꦶꦃꦝꦶꦱꦶꦏ꧀꧈ 
+Utama (PARSeq pra-latih),73,nusa,ꦤ꧀ꦲꦔꦺꦤ꧀ꦲꦔꦶꦤ꧀ꦧꦼꦠꦼꦥ꧀ꦲꦶꦁꦏꦁꦒꦶꦭꦶꦁꦫꦸꦩꦤ꧀ꦠꦺꦴꦱ꧀ꦱꦏꦶꦁꦏꦶ,ꦤ꧀ꦲꦔꦺꦤ꧀ꦲꦔꦶꦤ꧀ꦠꦼꦠꦼꦥ꧀ꦲꦶꦁꦏꦁꦒꦶꦭꦶꦂꦒꦸꦩꦤ꧀ꦠꦺꦴꦱ꧀ꦱꦏꦶꦁꦏꦶ
+Utama (PARSeq pra-latih),76,nusa,ꦤ꧀ꦲꦏꦶꦤ꧀ꦠꦸꦶꦠꦼꦁꦥ꧀ꦱꦏꦶꦁꦺꦂꦏꦶꦭꦺꦤ꧀ꦲꦁꦠꦮꦁꦱꦸꦭ꧀ꦭꦶꦭꦸ,ꦤ꧀ꦲꦔꦶꦤ꧀ꦠꦼꦠꦼꦥ꧀ꦱꦏꦶꦁꦭꦺꦂꦏꦶꦭꦺꦤ꧀ꦱꦂꦠꦮꦁꦱꦸꦭ꧀ꦭꦶꦥꦸ
+Utama (PARSeq pra-latih),78,nusa,ꦭ꧀ꦭꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦱꦠꦠꦠꦕꦫꦤꦶꦥꦸꦤ꧀ꦩꦠꦶꦁꦪꦺꦴꦏꦺꦴꦏ꧀ꦏꦶꦥꦸꦤ꧀ꦠꦶ,ꦭꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦱꦂꦠꦠꦠꦕꦫꦤꦶꦥꦸꦤ꧀ꦝꦠꦼꦁꦥꦺꦴꦏꦺꦴꦏ꧀ꦏꦶꦥꦸꦤ꧀ꦠꦶ
+Utama (PARSeq pra-latih),82,nusa,꧋ꦱꦫꦸꦁꦏꦸꦢꦏ꧀ꦏꦺꦴꦥꦺꦴꦠ꧀ꦧꦸꦚ꧀ꦗꦂꦒꦤ꧀ꦠꦶꦕ꧀ꦭꦤꦭꦤ꧀ꦲꦺꦩ꧀ꦱꦥꦶꦫꦶꦏ꧀ꦏꦺꦩ꧀꧈,꧋ꦱꦫꦸꦁꦏꦸꦢꦏ꧀ꦕꦺꦴꦥꦺꦴꦠ꧀ꦧꦚ꧀ꦗꦸꦂꦒꦤ꧀ꦠꦶꦕ꧀ꦭꦤꦭꦤ꧀ꦲꦺꦩ꧀ꦱꦥ꦳ꦫꦶꦏꦿꦺꦩ꧀꧈
+Utama (PARSeq pra-latih),86,nusa,ꦤꦺꦧꦺꦴꦕꦃꦧꦴꦃꦕꦃꦲꦏꦸꦧꦸꦝꦭ꧀ꦩꦼꦚꦁꦲꦺꦴꦩꦃꦲꦺꦭꦶꦏ꧀ꦒꦸꦁꦭꦼꦩ꧀꧈,ꦤꦺꦧꦺꦴꦕꦃꦧꦺꦴꦕꦃꦲꦏꦸꦧꦸꦝꦭ꧀ꦩꦼꦚꦁꦲꦺꦴꦩꦃꦲꦺꦭꦶꦏ꧀ꦓꦶꦪꦼꦩ꧀꧈
+Utama (PARSeq pra-latih),89,nusa,ꦱꦼꦫꦦꦦꦫꦫꦡꦺꦴꦤ,ꦱꦺꦫꦠ꧀ꦦꦫꦫꦡꦺꦴꦤ꧀
+Utama (PARSeq pra-latih),92,nusa,ꦱꦼꦫꦧꦤ꧀ꦝꦡꦶ꧈ꦏꦫꦁꦧꦤ꧀,ꦱꦼꦫꦠ꧀ꦠꦤ꧀ꦗꦮꦶ꧈ꦏꦫꦔꦤ꧀꧇
+Utama (PARSeq pra-latih),95,nusa,ꦒꦼꦫꦤ꧀ꦲꦶꦁꦏꦁꦭꦸꦩꦩ꧀ꦥꦃ......,ꦒꦼꦂꦫꦤ꧀ꦲꦶꦁꦏꦁꦭꦸꦩꦩ꧀ꦥꦃ .........
+Utama (PARSeq pra-latih),99,nusa,꧋ꦝꦺꦴꦏ꧀ꦠꦼꦂꦮꦤꦶꦠꦏꦁꦫꦸꦩꦺꦴꦁꦱꦏꦺꦴꦚ꧀ꦕꦠ꧀ꦠꦤ꧀ꦏꦠꦽꦱ꧀ꦤꦤ꧀ꦲꦶ,꧋ꦝꦺꦴꦏ꧀ꦠꦼꦂꦮꦤꦶꦠꦏꦁꦫꦸꦩꦺꦴꦁꦱꦏꦺꦴꦚ꧀ꦕꦠ꧀ꦠꦤ꧀ꦏꦠꦿꦶꦱ꧀ꦤꦤ꧀ꦲꦶ
+Utama (PARSeq pra-latih),100,nusa,ꦱ꧀ꦮꦱꦤꦤꦺꦧꦺꦢ꧉ꦏ꧀ꦭꦼꦱꦏ꧀‌ꦏ꧀ꦭꦼꦱꦶꦏ꧀ ꦒꦽꦤꦁꦒꦽꦤꦼꦁ꧈ꦲꦺꦴꦫ,ꦱ꧀ꦮꦱꦤꦤꦺꦧꦺꦢ꧉ꦏ꧀ꦭꦼꦱꦏ꧀ ꦏ꧀ꦭꦼꦼꦱꦶꦏ꧀ ꦒꦽꦤꦁꦒꦽꦤꦺꦁ꧈ꦲꦺꦴꦫ
+Utama (PARSeq pra-latih),112,nusa,ꦮꦶꦪꦠ꧀ꦠꦤ꧀ꦥꦮꦶꦪꦠ꧀ꦠꦤ꧀ꦭꦤ꧀ꦶꦥꦸꦒꦸꦃꦏꦸꦏꦸꦃꦔꦸꦒꦼꦩ꧀ꦩꦶꦲꦸ,ꦮꦶꦪꦠ꧀ꦠꦤ꧀ꦥꦮꦶꦪꦠ꧀ꦠꦤ꧀ꦏꦤ꧀ꦛꦶꦥꦸꦒꦸꦃꦏꦸꦏꦸꦃꦔꦸꦒꦼꦩ꧀ꦩꦶꦲꦸ
+Utama (PARSeq pra-latih),117,nusa,ꦤ꧀ꦧ꧀ꦺꦴꦠꦼꦤ꧀ꦢꦶꦥꦸꦤ꧀ꦏꦼꦤꦭ꧀ꦭꦶꦩꦭꦶꦃꦲꦶꦁꦠꦤꦃꦗꦮꦶ꧉,ꦤ꧀ꦧꦺꦴꦠꦼꦤ꧀ꦢꦶꦥꦸꦤ꧀ꦏꦼꦤꦭ꧀ꦭꦶꦩꦭꦶꦃꦲꦶꦁꦠꦤꦃꦗꦮꦶ꧉
+Utama (PARSeq pra-latih),120,nusa,ꦫꦏꦤ꧀ꦗꦮꦶ꧈ꦸꦩꦲꦺꦴꦱ꧀ꦫꦼꦂꦩꦁꦲꦸꦠꦮꦶꦥꦫ꧀ꦕꦺ,ꦫꦏꦤ꧀ꦗꦮꦶ꧈ꦫꦸꦩꦲꦺꦴꦱ꧀ꦒꦼꦩꦁꦲꦸꦠꦮꦶꦥꦚ꧀ꦕꦺ
+Utama (PARSeq pra-latih),124,nusa,꧋ꦮꦺꦴꦁꦗꦮꦮꦶꦱ꧀ꦥꦝꦏꦺꦭꦔꦤ꧀ꦠꦸꦭꦶꦱ꧀꧉꧇꧘,꧋ꦮꦺꦴꦁꦗꦮꦮꦶꦱ꧀ꦥꦝꦏꦺꦭꦔꦤ꧀ꦠꦸꦭꦶꦱ꧀꧉(꧖)
+Utama (PARSeq pra-latih),130,nusa,ꦪꦒ.ꦠꦔꦤ꧀ꦤꦺꦚꦼꦏꦼꦭ꧀ꦭꦶꦠꦩ꧀ꦥꦂꦝꦝꦸꦁ꧉,ꦪꦒ꧉ꦠꦔꦤ꧀ꦤꦺꦚꦼꦏꦼꦭ꧀ꦭꦶꦠꦩ꧀ꦥꦂꦣꦝꦸꦁ꧉
+Utama (PARSeq pra-latih),132,nusa,꧋ꦓꦸꦤ꧀ꦠꦭ꧀ꦩꦺꦤꦺꦏ꧀ꦮꦶꦠ꧀ꦠꦩ꧀ꦧꦼꦱꦶ꧉ꦝꦺꦮꦺꦏ꧀ꦏ,ꦓꦸꦤ꧀ꦝꦸꦭ꧀ꦩꦺꦤꦺꦏ꧀ꦠꦽꦩ꧀ꦧꦼꦱꦶ꧉ꦝꦺꦮꦺꦏ꧀ꦏꦺ
+Utama (PARSeq pra-latih),138,nusa,ꦒꦠꦺꦏ꧀ꦲꦏꦺꦏꦲꦤ꧀ꦤꦤ꧀‌꧈ꦤꦮꦏ꧀ꦮiꦶꦱ꧀ꦱꦶ,ꦒꦠꦺꦏ꧀ꦲꦏꦺꦏꦲꦤꦤ꧀ꦤꦤ꧀‌꧈ꦑꦮꦏ꧀ꦮꦶꦱ꧀ꦱꦶ
+Utama (PARSeq pra-latih),144,nusa,ꦤ꧀ꦤꦺꦢꦶꦒꦼꦒꦼꦩ꧀ꦠꦼꦚ꧀ꦕꦼꦏꦫꦺꦴꦢꦶꦲꦗꦏ꧀ꦲꦺꦴꦩꦺꦴꦁ꧉,ꦤ꧀ꦤꦺꦢꦶꦒꦼꦒꦼꦩ꧀ꦏꦼꦚ꧀ꦕꦼꦁꦏꦫꦺꦴꦢꦶꦲꦗꦏ꧀ꦲꦺꦴꦩꦺꦴꦁ꧉
+Utama (PARSeq pra-latih),159,nusa,꧋ꦫꦧꦸꦩ꧀ꦭꦤ꧀ꦪꦂꦯꦶꦏꦸꦶ꧉ꦢꦔꦩ꧀ꦩꦺꦱꦶꦩ꧀ꦧꦃꦲꦺꦄꦫꦸꦩ꧀ꦗꦲꦸꦗꦤ꧀ꦗ,꧋ꦫꦸꦩ꧀ꦭꦤ꧀ꦮꦂꦯꦶꦏꦶ꧉ꦢꦊꦩ꧀ꦩꦺꦱꦶꦩ꧀ꦧꦃꦲꦺꦄꦫꦸꦩ꧀ꦩꦲꦸꦗꦤ꧀ꦗ
+Utama (PARSeq pra-latih),161,nusa,ꦢꦏ꧀ꦩꦺꦴꦔꦺꦴꦒ꧀ꦭꦮꦁꦔꦺꦲꦩ꧀ꦧꦭ꧀ꦲꦩ꧀ꦧꦭ꧀ꦭꦤ꧀ꦏꦭꦤ꧀ꦛꦶꦲꦸꦭꦸꦏ꧀ꦱ,ꦢꦏ꧀ꦛꦺꦴꦛꦺꦴꦒ꧀ꦭꦮꦁꦔꦺꦲꦩ꧀ꦧꦭ꧀ꦲꦩ꧀ꦧꦭ꧀ꦭꦤ꧀ꦏꦤ꧀ꦛꦶ ꦲꦸꦭꦸꦏ꧀ꦱ
+Utama (PARSeq pra-latih),166,nusa,꧋ꦱꦂꦒꦁꦱꦶꦩ꧀ꦠꦃꦲꦺꦄꦫꦸꦩ꧀ꦏꦮꦶꦧꦶꦪꦺꦤ꧀ꦱꦸꦢꦒꦂꦱꦸꦒꦶꦃ꧉,꧋ꦱ꧀ꦮꦂꦒꦶꦱꦶꦩ꧀ꦧꦲꦺꦄꦫꦸꦩ꧀ꦏꦸꦮꦶꦧꦶꦪꦺꦤ꧀ꦱꦸꦢꦒꦂꦱꦸꦒꦶꦃ꧉
+Utama (PARSeq pra-latih),170,nusa,ꦤ꧀ꦤꦶꦁꦤꦺꦠꦿꦤꦺ꧈ꦒꦮꦺꦏꦒꦺꦠ꧀ꦠꦺꦤꦩꦂꦗꦛꦶ꧉,ꦤ꧀ꦤꦶꦁꦤꦺꦠꦿꦤꦺ꧈ꦒꦮꦺꦏꦒꦺꦠ꧀ꦠꦺꦢꦩꦂꦗꦡꦶ꧉
+Utama (PARSeq pra-latih),176,nusa,ꦭꦤꦁꦭꦤ꧀ꦮꦤꦺꦴꦤ꧀ꦔꦁꦔꦺꦴꦧꦱꦤꦲꦤꦠꦮꦭꦁꦒꦏ,ꦭꦤꦁꦭꦤ꧀ꦮꦢꦺꦴꦤ꧀ꦔꦁꦒꦺꦴꦧꦸꦱꦤꦲꦢꦠ꧀ꦗꦮꦭꦸꦁꦒꦸꦃ
+Utama (PARSeq pra-latih),186,nusa,ꦱꦼꦫꦤ꧀ꦠꦤ꧀ꦗꦮꦶ꧈ꦏꦫꦔꦤ꧀,ꦱꦼꦫꦠ꧀ꦠꦤ꧀ꦗꦮꦶ꧈ꦏꦫꦔꦤ꧀꧇
+Utama (PARSeq pra-latih),190,nusa,ꦭꦺꦤ꧀ ꦠꦸꦫꦸꦠ꧀ꦥꦶꦁꦟꦁꦫꦶꦁꦏꦥꦸꦭꦺꦴꦮꦤ꧀ꦥꦸꦏ꧀ꦠꦲ,ꦭꦺꦤ꧀ ꦠꦸꦫꦸꦠ꧀ꦥꦶꦁꦒꦶꦂꦫꦶꦁꦏꦥꦸꦭꦺꦴꦮꦤ꧀ꦱꦸꦟ꧀ꦝꦲ
+Utama (PARSeq pra-latih),192,nusa,꧋ꦮꦺꦴꦁꦭꦺꦴꦫꦺꦴꦩ꧀ꦭꦼꦧꦸꦏꦩꦂꦫꦺꦝꦺꦮꦺꦝꦺ,ꦮꦺꦴꦁꦭꦺꦴꦫꦺꦴꦩ꧀ꦭꦼꦧꦸꦏꦩꦂꦫꦺꦝꦺꦮꦺꦝꦺ
+Utama (PARSeq pra-latih),193,nusa,ꦫꦤꦺꦤ꧀ꦩꦱꦁꦏꦸꦱꦶꦩꦼꦗ꧉,ꦫꦢꦺꦤ꧀ꦩꦱ꧀ꦩꦁꦑꦸꦢꦶꦩꦺꦗ꧉
+Utama (PARSeq pra-latih),202,nusa,ꦱꦸꦩꦶꦩ꧀ꦥꦼꦤ꧀ꦲꦶꦁꦫꦁꦱꦼꦭ꧀ꦏꦸ꧉ꦥꦚ꧀ꦕꦺꦤ꧀ꦚꦠ꧈ꦤꦭꦶꦏꦲꦶ,ꦱꦸꦩꦶꦩ꧀ꦥꦼꦤ꧀ꦲꦶꦁꦫꦁꦱꦼꦭ꧀ꦏꦸ꧉ꦥꦚ꧀ꦕꦺꦤ꧀ꦚꦠ꧈ꦤꦭꦶꦏꦲꦶ
+Utama (PARSeq pra-latih),203,nusa,ꦗꦤ꧀ꦠꦸꦁꦔꦺꦤꦭꦶꦏꦢꦩꦂꦗꦡꦶꦩꦼꦤꦼꦠ꧀ꦭꦩ꧀ꦧꦺꦤꦺ꧉,ꦗꦤ꧀ꦠꦸꦁꦔꦺꦤꦭꦶꦏꦢꦩꦂꦗꦠꦡꦶꦩꦼꦤꦼꦠ꧀ꦭꦩ꧀ꦧꦺꦤꦺ꧉
+Utama (PARSeq pra-latih),205,nusa,ꦲꦺꦴꦩꦃꦏꦺꦴꦤ꧀ꦠꦏ꧀ꦭꦤ꧀ꦏꦸ꧉ꦥꦺꦴꦠꦽꦺꦠ꧀ꦩꦲꦸꦲꦶꦱꦶ,ꦲꦺꦴꦩꦃꦏꦺꦴꦤ꧀ꦠꦿꦏ꧀ꦏꦤ꧀ꦏꦸ꧉ꦥꦺꦴꦠꦿꦺ ꦠ꧀ꦩꦲꦸꦲꦶꦱꦶꦃ
+Utama (PARSeq pra-latih),213,nusa,ꦩꦱꦸꦒꦶꦱꦒꦢꦢꦔ꧀ꦽꦺꦏꦢꦪꦩꦸꦫꦶꦃꦲꦏ꧀ꦉꦶꦫꦗꦮꦶ,꧋ꦩꦸꦒꦶꦱꦒꦼꦢ꧀ꦢꦔꦿꦺꦏꦢꦪꦩꦸꦫꦶꦃꦲꦏ꧀ꦱꦫꦗꦮꦶ
+Utama (PARSeq pra-latih),225,nusa,ꦧꦸꦮꦫꦶꦃꦱꦁꦱꦪꦏꦺꦴꦝꦶ꧉,ꦧꦸꦮꦫꦶꦃꦱꦁꦱꦪꦏꦺꦴꦣꦼꦁ꧉
+Utama (PARSeq pra-latih),229,nusa,꧋ꦠꦶꦭ꧀ꦥꦸꦤ꧀ꦢꦶꦚꦸꦠꦸꦭ꧀ꦩꦤꦺꦴ꧉,꧋ꦠꦶꦭ꧀ꦥꦸꦤ꧀ꦢꦶꦠꦸꦠꦸꦥ꧀ꦩꦤꦺꦃ꧉
+Utama (PARSeq pra-latih),234,nusa,ꦧꦸꦮꦲꦺꦒꦼꦝꦁꦥꦸꦭꦸꦠ꧀꧉,ꦧꦸꦮꦲꦺꦒꦼꦝꦁꦥꦸꦭꦸꦠ꧀꧉
+Utama (PARSeq pra-latih),247,nusa,꧋ꦠꦺꦝꦃꦱꦼꦩꦺꦴꦤꦺꦴꦏꦸꦮꦶꦏꦁꦒꦺꦴꦤꦺꦮꦺꦴꦁꦭꦺꦴ,ꦠꦝꦃꦱꦼꦩꦺꦴꦤꦺꦴꦏꦸꦮꦶꦏꦁꦒꦺꦴꦤꦺꦮꦺꦴꦁꦭꦺꦴ
+Utama (PARSeq pra-latih),251,nusa,ꦏꦔꦺꦭ꧀ꦭꦤ꧀ ꦠꦏꦺꦴꦤ꧀ꦤꦺꦪꦩꦫꦁꦦꦸꦂꦤꦩ꧉,ꦏꦔꦺꦭ꧀ꦭꦤ꧀ ꦠꦏꦺꦴꦤ꧀ꦤꦺꦪꦩꦫꦁꦦꦸꦂꦤꦩ꧉
+Utama (PARSeq pra-latih),257,nusa,ꦥ꧀ꦲꦺꦴꦭꦺꦴꦲꦺꦏꦺꦴꦫꦸꦥ꧀ꦥꦶ꧉,ꦥ꧀ꦲꦺꦴꦭꦺꦃꦲꦺꦏꦺꦴꦫꦸꦥ꧀ꦱꦶ꧉
+Utama (PARSeq pra-latih),270,nusa,꧋ꦏꦛꦃꦱꦔꦼꦠ꧀ꦥꦫꦥꦩꦲꦺꦴꦱ꧀ꦲꦶꦁꦏꦁꦭꦁꦏꦸꦁꦥꦤ,꧋ꦏꦛꦃꦱꦔꦼꦠ꧀ꦥꦫꦥꦩꦲꦺꦴꦱ꧀ꦲꦶꦁꦏꦁꦭꦁꦏꦸꦁꦥꦤ
+Utama (PARSeq pra-latih),279,nusa,ꦏ꧀ꦏꦺꦩꦺꦤꦺ꧈ꦱꦶꦁꦥꦭꦶꦁꦲꦪꦸꦥꦚ꧀ꦧꦺꦤ꧀ꦲꦏꦸ꧉,ꦏ꧀ꦏꦺꦩꦿꦺꦤꦺ꧈ꦱꦶꦁꦥꦭꦶꦁꦲꦪꦸꦥꦚ꧀ꦕꦺꦤ꧀ꦲꦏꦸ꧉
+Utama (PARSeq pra-latih),280,nusa,꧋ꦒꦼꦩꦫꦁ꧉ꦢꦢꦶꦔꦶꦫꦶꦠ꧀ꦲꦺꦴꦫꦔꦶꦤꦼꦧ꧀ꦭꦺꦴꦱ꧀ꦩꦺꦤ꧀꧈,ꦯꦼꦩꦫꦁ꧉ꦢꦢꦶꦔꦶꦫꦶꦠ꧀ꦲꦺꦴꦫꦔꦶꦤꦼꦧ꧀ꦭꦺꦴꦱ꧀ꦩꦺꦤ꧀꧈
+Utama (PARSeq pra-latih),294,nusa,ꦒ꧇ꦏꦺꦴꦮꦺꦲꦗꦤꦩ꧀ꦥꦶꦏ꧀ꦫꦼꦗꦼꦁꦏꦶ,꧇꧑꧇ꦏꦺꦴꦮꦺꦲꦗꦤꦩ꧀ꦥꦶꦏ꧀ꦫꦼꦗꦼꦏꦶ꧈
+Utama (PARSeq pra-latih),297,nusa,ꦮꦩꦲꦸꦧꦚ꧀ꦗꦂꦩꦸꦱ꧀ꦤ꧈ꦩꦸꦁꦒꦸꦃꦱꦼꦗꦠꦶꦤꦺ,ꦮꦩꦲꦸꦧꦚ꧀ꦗꦸꦂꦩꦸꦱ꧀ꦤ꧈ꦩꦸꦁꦒꦸꦃꦱꦼꦗꦠꦶꦤꦺ
+Utama (PARSeq pra-latih),302,nusa,꧋ꦫꦢꦺꦤ꧀ꦱꦪꦶꦢ꧀ꦱꦮꦸꦱ꧀ꦱꦺꦤꦩ꧀ꦥꦺ,꧋ꦫꦢꦺꦤ꧀ꦱꦪꦶꦢ꧀ꦱꦮꦸꦱ꧀ꦱꦺꦤꦩ꧀ꦥꦺ
+Utama (PARSeq pra-latih),304,nusa,꧋ꦱꦸꦤꦤ꧀ꦏꦭꦶꦗꦒ꧉,꧋ꦱꦸꦤꦤ꧀ꦏꦭꦶꦗꦒ꧉
+Utama (PARSeq pra-latih),320,nusa,ꦝꦶꦤꦺꦱꦶꦁꦮꦶꦱ꧀ꦱꦸꦮꦺꦧꦼꦧꦤꦿꦲꦶꦁꦏꦸꦔ꧉,ꦝꦶꦤꦺꦱꦶꦁꦮꦶꦱ꧀ꦱꦸꦮꦺꦧꦼꦧꦢꦿꦲꦶꦁꦏꦸꦛ꧉
+Utama (PARSeq pra-latih),338,nusa,-ꦱꦼꦏꦭ꧀ꦭꦤ꧀ꦭꦤ꧀ꦱ,ꦱꦼꦁꦏꦭ꧀ꦭꦤ꧀ꦭꦤ꧀ꦱ
+Utama (PARSeq pra-latih),341,nusa,꧋ꦱꦶꦤꦲꦸꦤꦸꦭꦶꦱ꧀ꦗꦮ꧉,꧋ꦱꦶꦤꦲꦸꦤꦸꦭꦶꦱ꧀ꦗꦮ
+Utama (PARSeq pra-latih),353,nusa,꧋ꦏꦭꦺꦴꦝꦁꦔꦤ꧀ꦩꦲꦸꦢꦶꦒꦸꦤꦏ꧀ꦲꦏꦺꦴꦱꦸꦏꦶꦏꦁꦒꦺꦴ,꧋ꦏꦭꦺꦴꦝꦁꦔꦤ꧀ꦩꦲꦸꦢꦶꦒꦸꦤꦏꦏꦺꦨꦱꦸꦏꦶꦏꦁꦒꦺꦴ
+Utama (PARSeq pra-latih),358,nusa,ꦏ꧀ꦩꦭꦃꦧꦶꦱꦲꦩ꧀ꦧꦶꦪꦤ꧀ꦠꦸꦉꦫꦺꦮꦁꦲꦥꦱꦶꦁꦱꦏꦶꦫꦧꦶꦱ꧉,ꦏ꧀ꦩꦭꦶꦃꦧꦶꦱꦲꦩ꧀ꦧꦶꦪꦤ꧀ꦠꦸꦉꦫꦺꦮꦁꦲꦥꦱꦶꦁꦱꦏꦶꦫꦧꦶꦱ꧉
+Utama (PARSeq pra-latih),370,nusa,ꦪ - ꦪꦺꦤ꧀ꦲꦺꦴꦫꦔꦿꦠꦶꦏꦁꦲꦥꦲꦠꦼꦒꦼꦱ꧀ꦲꦸꦫꦲꦺꦴꦫꦊꦽꦠꦶꦏꦁꦚꦼ,ꦪ-ꦪꦺꦤ꧀ꦲꦺꦴꦫꦔꦽꦠꦶꦏꦁꦲꦭꦲꦠꦼꦒꦼꦱ꧀ꦲꦸꦒꦲꦺꦴꦫꦔꦽꦠꦶꦏꦁꦚꦼ
+Utama (PARSeq pra-latih),379,nusa,ꦪꦱꦿꦶꦠꦤꦺꦮꦺꦴꦁꦱꦶꦁꦢꦸꦮꦺꦲꦶꦔꦺꦴꦤ꧀ꦛꦸꦪꦸꦭ꧀,ꦪꦕꦿꦶꦠꦤꦺꦮꦺꦴꦁꦱꦶꦁꦢꦸꦮꦺꦲꦶꦔꦺꦴꦤ꧀ꦛꦸꦪꦸꦭ꧀
+Utama (PARSeq pra-latih),380,nusa,ꦱ - ꦱꦥꦱꦶꦪꦱꦶꦪꦩꦫꦮꦼꦏ꧀ꦧꦸꦧꦏꦭ꧀ꦢꦶꦤꦶꦪꦤꦶꦪꦢꦺꦤꦶꦁꦮꦼꦠ꧀ꦠ,ꦱ - ꦱꦥꦱꦶꦪꦱꦶꦪꦩꦫꦁꦮꦼꦏ꧀ꦠꦸꦧꦏꦭ꧀ꦢꦶꦱꦶꦪꦱꦶꦪꦢꦺꦤꦶꦁꦮꦼꦏ꧀ꦠꦸ
+Utama (PARSeq pra-latih),382,nusa,ꦲ -ꦮꦸꦺꦼꦢꦤ꧀ꦤꦸꦤ꧀ꦠꦒ꧀ꦏꦢꦺꦴꦚꦲꦶꦏꦶꦗꦭꦂꦫꦤ꧀ꦲꦸꦫꦶꦪ꧀ꦥꦝꦲꦺꦴꦫꦤꦶꦤ꧀ꦢꦏ꧀ꦏꦏꦺ,ꦫ-ꦫꦸꦮꦼꦢ꧀ꦉꦤ꧀ꦠꦼꦒ꧀ꦒꦺꦢꦺꦴꦚꦲꦶꦏꦶꦗꦭꦂꦫꦤ꧀ꦲꦸꦫꦶꦥ꧀ꦥꦝꦲꦺꦴꦫꦤꦶꦤ꧀ꦢꦏ꧀ꦏꦏꦺ
+Utama (PARSeq pra-latih),385,nusa,ꦮ - ꦮꦺꦴꦁꦭꦫꦔꦱꦥ꧀ꦥꦉꦤ꧀ꦮꦫꦱ꧀꧈ꦮꦺꦴꦁꦮꦫꦱ꧀ꦲꦥꦩꦔꦱꦥ꧀ꦥꦶꦱꦤ꧀ꦸ,ꦮ - ꦮꦺꦴꦁꦭꦫꦔꦉꦥ꧀ꦲꦉꦥ꧀ꦮꦫꦱ꧀‌꧈ꦮꦺꦴꦁꦮꦫꦱ꧀ꦲꦥꦥꦁꦔꦉꦥ꧀ꦲꦉꦥ꧀ꦩꦸ
+Utama (PARSeq pra-latih),393,nusa,ꦕ - ꦕꦶꦥ꧀ꦠꦫꦱꦏꦂꦱꦭꦤ꧀ꦏꦂꦪꦏꦸꦢꦸꦱꦲꦺꦏ,ꦕ - ꦕꦶꦥ꧀ꦠꦫꦱꦏꦂꦱꦭꦤ꧀ꦏꦂꦪꦏꦸꦢꦸꦱꦲꦺꦏ
+Utama (PARSeq pra-latih),398,nusa,꧋ꦲꦤꦺꦃ꧈ꦡꦂꦗꦱꦶꦁꦲꦶꦱꦶꦃꦢꦶꦒꦤ꧀ꦝꦺꦁꦲꦺꦴꦫꦢꦶꦒꦥꦺꦧꦧꦂꦥꦶꦱꦤ꧀꧈,꧋ꦲꦤꦺꦃ꧈ꦡꦂꦗꦱꦶꦁꦲꦶꦱꦶꦃꦢꦶꦒꦤ꧀ꦝꦺꦁꦲꦺꦴꦫꦢꦶꦒꦥꦺꦧꦧꦂꦥꦶꦱꦤ꧀꧈
+Utama (PARSeq pra-latih),404,nusa,ꦤꦺꦴꦢꦶꦱꦼꦪꦶꦁꦔꦶꦲꦶꦧꦸꦫꦤ꧀ꦏ꧀ꦭꦼꦤꦺꦔꦤ꧀ꦧꦫꦁ꧉ꦮꦃꦗꦤ꧀ꦒꦭꦼꦂꦠꦼꦤꦤ꧀꧈,ꦤꦺꦴꦢꦶꦱꦼꦭꦶꦁꦔꦶꦲꦶꦧꦸꦂꦫꦤ꧀ ꦏ꧀ꦭꦼꦤꦺꦔꦤ꧀ꦧꦫꦁ꧉ꦮꦃꦗꦤ꧀ꦒꦪꦼꦁꦠꦼꦤꦤ꧀꧈
+Utama (PARSeq pra-latih),423,nusa,ꦔꦶꦁꦩꦼꦏ꧀ꦱꦕꦧꦧꦺꦴꦠꦼꦤ꧀ꦲꦁꦱꦭ꧀ꦢꦩꦼꦭ꧀,ꦔꦶꦁꦩꦼꦏ꧀ꦱꦕꦧꦂꦧꦺꦴꦠꦼꦤ꧀ꦲꦁꦱꦭ꧀ꦢꦩꦼꦭ꧀‌
+Utama (PARSeq pra-latih),428,nusa,꧋ꦩꦏ꧀ꦱꦠ꧀ꦮꦺꦴꦠꦺꦴꦂꦩꦤ꧀ꦝꦼ꧀ꦔꦼꦒꦺꦠ꧀꧈ꦩꦼꦱ꧀ꦛꦶꦮꦲꦺ,ꦩꦏ꧀ꦱꦽ ꦠ꧀ꦩꦺꦴꦠꦺꦴꦂꦩꦤ꧀ꦝꦼꦒ꧀ꦔꦼꦒꦺꦠ꧀‌꧈ꦩꦼꦱ꧀ꦛꦶꦮꦲꦺ
+Utama (PARSeq pra-latih),432,nusa,ꦒꦼꦠꦶꦃꦭꦤꦁꦔꦺꦲꦩꦶꦤ꧀ꦏꦸꦩꦼꦱꦂ꧈ꦏꦪꦒꦶꦤꦸꦒꦃ꧉,ꦒꦼꦠꦶꦃꦭꦤꦁꦔꦺꦲꦩꦶꦢ꧀ꦏꦸꦩꦼꦱꦂ꧈ꦏꦪꦒꦶꦤꦸꦒꦃ꧉
+Utama (PARSeq pra-latih),443,nusa,ꦠꦶꦒ꧈ꦏꦢꦺꦴꦱꦲꦶꦁꦏꦁꦏꦡꦿꦩ꧀ꦩꦺꦴꦤ꧀ꦠꦶꦤ꧀ꦲꦶꦁꦱꦫꦠ꧀꧇ꦕꦲꦗꦼ,ꦠꦶꦒ꧈ꦏꦢꦺꦴꦱ꧀ꦲꦶꦁꦏꦁꦏꦮꦿꦠ꧀ꦮꦺꦴꦤ꧀ꦠꦼꦤ꧀ꦲꦶꦁꦱꦼꦫꦠ꧀ ꦩꦲꦨꦿ
+Utama (PARSeq pra-latih),446,nusa,ꦱꦼꦗꦫꦃꦦꦫꦫꦡꦺꦴꦤ꧀꧇ꦫ꧇,ꦱꦼꦗꦫꦃꦦꦫꦫꦡꦺꦴꦤ꧀꧇꧑꧖꧇
+Utama (PARSeq pra-latih),451,nusa,ꦲꦶꦁꦥꦺꦫꦁꦔꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦲꦭꦶꦠ꧀ꦲꦠꦺꦴꦱꦤꦶꦥꦸꦤ꧀ꦲꦒꦩꦶꦲꦶ,ꦲꦶꦁꦥꦺꦫꦁꦔꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦲꦭꦶꦠ꧀ꦲꦂꦠꦺꦴꦱ꧀ꦱꦶꦥꦸꦤ꧀ꦲꦒꦩꦶꦲꦶ
+Utama (PARSeq pra-latih),463,nusa,꧋ꦥꦿꦶꦪꦲꦶꦏꦸꦔꦸꦭꦸꦁꦔꦏꦺꦧꦸꦏꦸꦕꦔꦼꦠ꧀ꦠꦤ꧀ꦭꦤ꧀ꦥꦸ,꧋ꦥꦿꦶꦪꦲꦶꦏꦸꦔꦸꦭꦸꦁꦔꦏꦺꦧꦸꦏꦸꦕꦛꦼꦠ꧀ꦠꦤ꧀ꦭꦤ꧀ꦥꦸ
+Utama (PARSeq pra-latih),466,nusa,꧋ꦱꦮꦶꦱ꧀ꦱꦺꦭꦸꦁꦒꦸꦲꦤ꧀ ꦒꦸꦥ꧀ꦭꦶꦒꦁꦥ꧀ꦭꦶꦒꦺꦴꦁꦚꦮꦶꦫꦸꦮꦶ,꧋ꦱꦮꦶꦱ꧀ꦱꦺꦭꦸꦁꦒꦸꦃꦲꦤ꧀‌ꦟꦸꦂꦥ꧀ꦭꦼꦁꦒꦁꦥ꧀ꦭꦼꦁꦒꦺꦴꦁꦚꦮꦁꦫꦸꦮꦁ
+Utama (PARSeq pra-latih),469,nusa,꧋ꦏꦸꦭꦤ꧀ꦧꦺꦴꦗꦺꦴꦏꦸꦢꦏ꧀ꦥꦱꦿꦃꦲꦏꦺ꧉,ꦏꦸꦭꦤ꧀ꦧꦺꦴꦗꦺꦴꦏꦸꦢꦏ꧀ꦥꦱꦿꦃꦲꦏꦸ꧉
+Utama (PARSeq pra-latih),470,nusa,ꦱ꧀ꦏꦸꦮꦭ꧀ꦩꦼꦚꦁꦒꦺꦴꦤ꧀ꦤꦺꦩꦂꦡꦏꦿꦩ꧈ꦝꦸꦏꦸꦤ꧀ꦥꦺꦭꦺꦴ,ꦱ꧀ꦯꦸꦮꦭ꧀ꦩꦼꦚꦁꦒꦺꦴꦤ꧀ꦤꦺꦩꦂꦡꦑꦿꦩ꧈ꦝꦸꦏꦸꦤ꧀ꦥꦺꦭꦺ
+Utama (PARSeq pra-latih),473,nusa,ꦠ꧀ꦏꦭꦺꦴꦤ꧀ꦝꦁꦲꦶꦁꦒꦸꦤꦸꦁꦤ꧀ꦭꦺꦴꦔꦺꦴꦏ꧀‌꧈ꦏꦔꦺꦴꦏ꧀ꦗꦼꦫꦺꦴ,ꦏ꧀ꦏꦺꦴꦤ꧀ꦝꦁꦲꦶꦁꦒꦸꦟꦸꦁꦑ꧀ꦭꦺꦴꦔꦺꦴꦏ꧀‌ꦏꦛꦺꦴꦏ꧀ꦗꦼꦫꦺꦴ
+Utama (PARSeq pra-latih),493,nusa,ꦱ - ꦥꦱꦶꦤꦲꦺꦴꦤ꧀ꦲꦶꦏꦸ ꦲꦺꦴꦫꦲꦤꦕꦸꦛꦼꦭ꧀ꦭꦺ,ꦥ - ꦥꦱꦶꦤꦲꦺꦴꦤ꧀ꦲꦶꦏꦸꦲꦺꦴꦫꦲꦤꦕꦸꦛꦼꦭ꧀ꦭꦺ
+Utama (PARSeq pra-latih),495,nusa,ꦠ - ꦠꦸꦩꦁꦒꦥ꧀ꦧꦼꦕꦶꦏ꧀ꦩꦫꦁꦭꦶꦪꦤ꧀ꦲꦶꦏꦸꦧꦼꦕꦶꦏ꧀,ꦠ - ꦠꦸꦩꦁꦒꦥ꧀ꦧꦼꦕꦶꦏ꧀ꦩꦫꦁꦭꦶꦪꦤ꧀ꦲꦶꦠꦸꦧꦼꦕꦶꦏ꧀
+Utama (PARSeq pra-latih),501,nusa,ꦱꦏꦼꦭꦲꦶꦂꦫꦤ꧀ꦤꦺꦲꦶꦁꦏ꧀ꦭꦔꦺꦤ꧀‌꧈ꦭꦤ꧀ꦏꦪꦮꦺꦴꦁ,ꦱꦏꦼꦭꦲꦶꦂꦫꦤ꧀ꦤꦺꦲꦶꦁꦑ꧀ꦭꦛꦺꦤ꧀‌꧈ꦭꦤ꧀ꦏꦪꦮꦺꦴꦁ
+Utama (PARSeq pra-latih),511,nusa,꧋ꦲꦺꦴꦭꦺꦃꦮꦁꦱꦸꦭ꧀ꦭꦤ꧀ꦪꦺꦤ꧀ꦩꦸꦭꦶꦃꦲꦺꦝꦔꦺꦱ꧀ꦛꦶꦢꦶ,꧋ꦲꦺꦴꦭꦺꦃꦮꦁꦱꦸꦭ꧀ꦭꦤ꧀ꦪꦺꦤ꧀ꦩꦸꦭꦶꦃꦲꦺꦦꦔꦺꦱ꧀ꦛꦶꦣꦶ
+Utama (PARSeq pra-latih),517,nusa,ꦭꦤ꧀ꦢꦒꦂꦢꦤꦝꦺꦴꦏꦺꦴꦃꦩꦔꦤ꧀ꦤꦺ꧈ꦣꦕꦂꦮꦼꦠꦶꦁꦮꦶ,ꦭꦤ꧀ꦢꦟꦂꦢꦤꦣꦺꦴꦏꦺꦴꦃꦩꦔꦤ꧀ꦤꦺ꧈ꦝꦱꦂꦮꦼꦠꦼꦁꦮꦶ
+Utama (PARSeq pra-latih),532,nusa,꧋ꦩꦼꦱꦏ꧀ꦏꦏꦺꦩꦱ꧀ꦏꦸꦂꦠꦔꦶꦲꦺꦱꦸꦏ꧀ꦲꦸꦩ꧀ꦧꦃꦲꦸꦩ꧀ꦧꦃ꧈,꧋ꦩꦼꦱꦏ꧀ꦏꦏꦺꦩꦱ꧀ꦟꦸꦂꦠꦔꦶꦲꦺꦱꦸꦏ꧀ꦲꦸꦩ꧀ꦧꦃꦲꦸꦩ꧀ꦧꦃ꧈
+Utama (PARSeq pra-latih),533,nusa,ꦏꦸꦔꦼꦠꦸꦠ꧀ꦠꦏꦺꦩꦮꦥꦚꦮꦁꦔꦤ꧀ꦠꦶꦱꦮꦠꦫꦲ,ꦏꦸꦔꦼꦠꦸꦠ꧀ꦠꦏꦺꦩꦮꦥꦚꦮꦁꦔꦤ꧀ꦠꦶꦱꦮꦠꦫꦲ
+Utama (PARSeq pra-latih),540,nusa,ꦱꦠꦥꦫꦱꦸꦏꦿꦱꦤ꧀ꦏꦤꦩꦶꦮꦃꦲꦧ꧀ꦢꦶꦢꦊ,ꦱꦲꦥꦫꦥꦸꦠꦿꦱꦤ꧀ꦠꦤꦩꦶꦮꦃꦲꦧ꧀ꦢꦶꦢꦊ
+Utama (PARSeq pra-latih),545,nusa,ꦝꦠꦺꦴꦤ꧀ꦢꦊꦩ꧀ꦱꦶꦱꦼꦩꦥꦿꦩꦤꦼꦩ꧀‌ꦏꦗꦺꦴ,ꦝꦠꦺꦴꦤ꧀ꦢꦊꦩ꧀ꦱꦶꦝꦼꦩ꧀ꦥꦿꦩꦤꦼꦩ꧀‌ꦏꦝꦺꦴ
+Utama (PARSeq pra-latih),547,nusa,ꦩ꧀ꦱꦢꦪ꧉,ꦩ꧀ꦱꦢꦪ꧉
+Utama (PARSeq pra-latih),559,nusa,꧋ꦫꦩ꧀ꦥꦸꦁꦲꦢꦸꦱ꧀ꦒꦼꦝꦺꦗꦏꦏꦸꦮꦶꦚ꧀ꦗꦸꦂꦩꦚ꧀ꦗꦼꦂꦲꦮꦏ꧀ꦏꦺ,꧋ꦫꦩ꧀ꦥꦸꦁꦲꦢꦸꦱ꧀ꦒꦼꦝꦺꦗꦏꦏꦸꦮꦶꦚ꧀ꦗꦸꦂꦩꦚ꧀ꦗꦼꦂꦲꦮꦏ꧀ꦏꦺ
+Utama (PARSeq pra-latih),561,nusa,ꦭꦏꦭꦲꦤ꧀ꦝꦸꦏ꧀ꦏꦺꦢꦶꦲꦸꦱꦥ꧀ꦥꦏꦺꦲꦶꦁꦱꦶꦫꦃ꧉,ꦭꦏꦭꦲꦤ꧀ꦝꦸꦏ꧀ꦏꦺꦢꦶꦲꦸꦱꦥ꧀ꦥꦏꦺꦲꦶꦁꦱꦶꦫꦃ꧉
+Utama (PARSeq pra-latih),575,nusa,ꦤꦺꦴꦱ꧀ꦱꦶꦥꦸꦤ꧀ꦱꦠꦥꦫꦮꦮꦏꦶꦭ꧀ꦭꦶꦥꦸꦤ꧀ꦠꦶꦠꦶꦪꦁꦲꦶꦁꦏꦁꦱ,ꦢꦺꦴꦱ꧀ꦱꦶꦥꦸꦤ꧀ ꦱꦂꦠꦥꦫꦮꦮꦏꦶꦭ꧀ꦭꦶꦥꦸꦤ꧀ꦠꦶꦠꦶꦪꦁꦲꦶꦁꦏꦁꦱ
+Utama (PARSeq pra-latih),590,nusa,... ꦩꦩꦤꦮꦶꦤꦶꦠꦶꦏ꧀ꦩꦔꦸꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦕꦤ꧀ꦝꦶꦱꦺꦮꦸ꧈ꦠꦺ,꧋ꦩꦤꦮꦶꦤꦶꦠꦶꦏ꧀ꦮꦔꦸꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦕꦤ꧀ꦝꦶꦱꦺꦮꦸ꧈ꦠꦺ
+Utama (PARSeq pra-latih),593,nusa,ꦠꦺꦭꦢꦤꦩꦼꦭ꧀ꦭꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦠꦶꦠꦶꦪꦁꦲꦒꦩꦶꦤꦸꦢ꧀ꦩ꧈ꦏꦛꦃ,ꦠꦺꦭꦢꦢꦩꦼꦭ꧀ꦭꦤ꧀ꦤꦶꦥꦸꦤ꧀ꦠꦶꦠꦶꦪꦁꦲꦒꦩꦶꦨꦸꦢ꧀ꦝ꧈ꦏꦛꦃ
+Utama (PARSeq pra-latih),597,nusa,꧋ꦏꦠꦸꦠꦸꦂꦫꦤ꧀ꦤꦺ꧉,꧋ꦏꦠꦸꦠꦸꦂꦫꦤ꧀ꦤꦺ꧉
+Utama (PARSeq pra-latih),605,nusa,ꦡ꧀,ꦝ꧀ꦝ
+Utama (PARSeq pra-latih),606,nusa,ꦢ꧀ꦢ,ꦢ꧀ꦢ
+Utama (PARSeq pra-latih),616,nusa,ꦒ꧀ꦒ,ꦫ
+Utama (PARSeq pra-latih),617,nusa,ꦤ꧀,ꦤ꧀ꦤ
+Utama (PARSeq pra-latih),618,nusa,ꦪꦺꦮ꧀ꦮꦼꦢꦶꦲꦗꦮꦏꦼꦮꦱ,ꦪꦺꦤ꧀ꦮꦼꦢꦶꦲꦗꦮꦤꦶꦮꦤꦶ
+Utama (PARSeq pra-latih),625,nusa,ꦋ꧀,ꦛ꧀ꦛ
+Utama (PARSeq pra-latih),636,nusa,ꦧ,ꦇ
+Utama (PARSeq pra-latih),638,nusa,ꦈ,ꦆ
+Utama (PARSeq pra-latih),654,nusa,ꦏꦺꦴꦤꦺꦴꦠꦶꦩ꧀ꦧꦭ꧀ꦭꦤ꧀ꦤꦺꦒꦸꦱ꧀ꦠꦶ꧉ꦲ,ꦏꦺꦴꦤꦺꦴꦠꦶꦩ꧀ꦧꦭ꧀ꦭꦤ꧀ꦤꦺꦒꦸꦱ꧀ꦠꦶ꧉ꦲ
+Utama (PARSeq pra-latih),659,nusa,ꦭ꧀ꦭ꧇ꦏꦼꦥꦿꦶꦪꦺ꧈ꦏꦺꦴꦮꦺꦧꦶꦪꦺ,ꦭ꧀ꦭ꧇ꦏꦼꦥꦿꦶꦪꦺ꧈ꦏꦺꦴꦮꦺꦧꦶꦪꦺ
+Utama (PARSeq pra-latih),660,nusa,ꦱꦸꦢꦸꦏ꧀ꦏꦤ꧀ꦥꦼꦗꦃꦏꦭꦶꦃꦥꦶꦱꦤ꧀꧈,ꦱꦸꦢꦸꦏ꧀ꦏꦤ꧀‌ꦥꦼꦗꦃꦏꦭꦶꦃꦥꦶꦱꦤ꧀꧈
+Utama (PARSeq pra-latih),665,nusa,ꦩꦺꦴꦭꦤ꧀꧈ꦲꦏꦸꦢꦶꦲꦸꦠꦸꦱ꧀ꦤꦶꦩ꧀ꦧ,ꦩꦺꦴꦭꦤ꧀‌꧈ꦲꦏꦸꦢꦶꦲꦸꦠꦸꦱ꧀ꦤꦶꦩ꧀ꦧ
+Utama (PARSeq pra-latih),676,nusa,ꦫꦫ꧉ꦢꦺꦴꦫꦱꦸꦂꦩꦲꦸ꧇ꦲꦏꦸꦤꦸꦱꦸ,ꦫ꧉ꦢꦺꦴꦫꦱꦸꦩꦲꦸꦂ꧇ꦲꦏꦸꦤꦸꦱꦸ
+Utama (PARSeq pra-latih),680,nusa,꧋ꦯꦼꦩ꧀ꦧꦢꦱꦸꦩꦲꦸꦂ꧇ꦧꦱꦩꦸꦲꦺꦴ,꧋ꦯꦼꦩ꧀ꦧꦢꦱꦸꦩꦲꦸꦂ꧇ꦧꦱꦩꦸꦲꦺꦴ
+Utama (PARSeq pra-latih),681,nusa,ꦤ꧀꧇ꦱꦏꦔꦼꦤ꧀ꦢꦶꦏꦺꦴꦮꦺꦢꦺꦴ,ꦤ꧀꧇ꦱꦏꦔꦼꦤ꧀ꦢꦶꦏꦺꦴꦮꦺꦢꦺꦴ
+Utama (PARSeq pra-latih),685,nusa,ꦚ꧀ꦗꦧꦶꦱꦱꦸꦁꦠꦸꦭꦝꦩꦫꦁꦧꦠꦭ꧀ꦺꦴ,ꦚ꧀ꦗꦸꦂꦧꦶꦱꦱꦸꦁꦠꦸꦭꦝꦩꦫꦁꦧꦠꦭꦾꦺꦴ
+Utama (PARSeq pra-latih),702,nusa,ꦲꦶꦏꦭꦤꦺꦧꦺꦴꦱꦧꦤ꧀ꦝꦺꦴꦒꦺ,4. ꧋ꦠꦼꦁꦏꦭꦤꦺꦧꦺꦴꦁꦱꦆꦤ꧀ꦝꦺꦴꦟꦺ
+Utama (PARSeq pra-latih),705,nusa,ꦭ꧀ꦭꦺꦝꦺꦮꦺꦝꦺꦮꦺ꧉,ꦭ꧀ꦭꦺꦝꦺꦮꦺꦝꦺꦮꦺ꧉
+Utama (PARSeq pra-latih),709,nusa,ꦠꦸꦠꦼꦫꦸꦱ꧀ꦱꦺ꧈ꦢꦸꦫꦸꦁꦏꦼꦤꦢꦶꦥꦼꦱ꧀ꦧꦺꦏ꧀,ꦠꦼꦫꦸꦱ꧀ꦱꦺ꧈ꦢꦸꦫꦸꦁꦏꦼꦤꦢꦶꦥꦼꦱ꧀ꦛꦺꦏ꧀ꦲ
+Utama (PARSeq pra-latih),715,nusa,. ꧋ꦲꦸꦥꦕꦫꦲꦶꦁꦥꦭꦠꦂꦫꦤ꧀ꦩꦤꦺꦴꦝ,3. ꧋ꦲꦸꦥꦕꦫꦲꦶꦁꦥꦭꦠꦂꦫꦤ꧀ꦩꦑꦺꦴꦝ
+Utama (PARSeq pra-latih),716,nusa,ꦢ꧀ ꦩꦸꦁꦮꦠꦫꦱꦥꦿꦠꦼꦭꦺꦴꦤ꧀ꦤꦺꦮꦿ,ꦢ꧀‌ꦩꦸꦁꦮꦠꦫꦱꦥꦿꦠꦼꦭꦺꦴꦤ꧀ꦤꦺꦥꦿ
+Utama (PARSeq pra-latih),723,nusa,2. ꧋ꦲꦶꦗꦮ꧀ꦶꦩ꧀ ꦢꦶꦤꦤꦺꦲꦶꦏꦶꦏꦿꦺꦤꦃ,ꦲꦶꦁꦗꦠꦶꦩ꧀‌ꦢꦶꦤꦤꦺꦲꦶꦏꦶꦏꦿꦺꦤꦃ
+Utama (PARSeq pra-latih),729,nusa,ꦭꦩ꧀ꦭꦩ꧀ꦩꦶꦁꦥꦿꦶꦪꦥꦿꦠꦺꦭ,ꦭꦩ꧀ꦭꦩ꧀ꦩꦶꦁꦢꦿꦶꦪꦥꦿꦠꦺꦭ꧈
+Utama (PARSeq pra-latih),738,nusa,ꦮꦼꦃꦲꦶꦤ꧀ꦤꦺ꧈ꦩꦸꦭꦥꦿꦱꦱꦠ꧀ꦠꦸꦗꦧꦮꦃ,ꦮꦃꦲꦤ꧀ꦤꦺ꧈ꦩꦸꦭꦥꦿꦱꦱꦠ꧀ꦔꦸꦗꦧꦮꦃ
+Utama (PARSeq pra-latih),751,nusa,ꦗꦗꦤꦺꦗꦶꦤꦸꦗꦸ꧈,ꦗꦗꦤꦺꦗꦶꦤꦸꦗꦸ꧈
+Utama (PARSeq pra-latih),754,nusa,ꦗꦸꦩꦼꦤꦼꦁꦔꦏꦭꦶꦃꦚꦮꦶꦗꦶ꧈,ꦗꦸꦩꦼꦤꦼꦁꦔꦏꦭꦶꦃꦚꦮꦶꦗꦶ꧈
+Utama (PARSeq pra-latih),757,nusa,ꦮꦼꦤꦁꦪꦺꦤ꧀ꦢꦺꦤ꧀ꦲꦁꦱꦸꦮ꧉,ꦮꦼꦤꦁꦪꦺꦤ꧀ꦢꦺꦤ꧀ꦲꦁꦱꦸꦮ꧈
+Utama (PARSeq pra-latih),770,nusa,ꦮꦺꦃꦮꦂꦱꦶꦠꦪꦺꦴꦫꦾꦒꦶꦤꦸꦒꦸꦮ꧈,ꦮꦺꦃꦮꦂꦱꦶꦠꦪꦺꦴꦒꦾꦒꦶꦤꦸꦒꦸꦮ꧈
+Utama (PARSeq pra-latih),775,nusa,ꦝꦶꦫꦶꦩꦶꦤꦺꦴꦁꦏꦮꦝꦃ꧈,ꦝꦶꦫꦶꦩꦶꦤꦺꦴꦁꦏꦮꦝꦃ꧈
+Utama (PARSeq pra-latih),777,nusa,ꦱꦫꦤꦩꦩꦱꦸꦃ꧈,ꦱꦫꦤꦩꦩꦱꦸꦃ꧈
+Utama (PARSeq pra-latih),779,nusa,ꦝꦝꦤ꧀ꦪꦺꦤ꧀ꦮꦱ꧀ꦲꦁꦒꦝꦸꦃ꧈,ꦝꦝꦒ꧀ꦪꦺꦤ꧀ꦮꦸꦱ꧀ꦲꦁꦒꦝꦸꦃ꧈
+Utama (PARSeq pra-latih),795,nusa,ꦠꦾꦱ꧀ꦱꦶꦫꦒꦸꦁꦩꦸꦤ꧀ꦠꦸ꧈,ꦠꦾꦱ꧀ꦱꦶꦫꦒꦸꦁꦩꦸꦤ꧀ꦠꦸ
+Utama (PARSeq pra-latih),798,nusa,ꦥꦛꦶꦤꦶꦁꦏꦁꦫꦸꦫꦸꦥꦤ꧀,ꦥꦛꦶꦤꦶꦁꦏꦁꦫꦸꦫꦸꦥꦤ꧀
+Utama (PARSeq pra-latih),804,nusa,ꦥꦩꦺꦴꦱꦗꦿꦺꦴꦤꦶꦁꦥꦚꦼꦥꦺꦤ꧀,ꦥꦩꦺꦴꦂꦱꦗꦿꦺꦴꦤꦶꦁꦥꦚꦼꦥꦺꦤ꧀
+Utama (PARSeq pra-latih),806,nusa,ꦪꦶꦠ꧀ꦩꦢ꧀ꦾꦺꦲꦂꦱꦪ꧈,ꦪꦶꦠ꧀ꦤꦩꦢꦾꦺꦁꦲꦂꦱꦪ꧈
+Utama (PARSeq pra-latih),812,nusa,ꦪꦥ꧇ ꧅ꦥꦔꦫꦃꦲꦺꦩꦺꦠ꧀ꦠꦼꦥꦥꦭꦸꦥꦶ꧈,"ꦥ꧇ ꧅ꦥꦔꦫꦃꦏꦺꦩꦺꦠ꧀ꦠꦼꦥꦥꦭꦸꦥꦶ,"
+Utama (PARSeq pra-latih),816,manual_v1,ꦲꦶꦮꦶꦱꦺꦫꦺꦃ ꦩꦶꦁꦒꦸ ꦲꦶꦏꦶ,ꦮꦶꦱ꧀ ꦩꦺꦃ ꦫꦺꦴꦁ ꦩꦶꦔ꧀ꦒꦸ ꦆꦏꦶ
+Utama (PARSeq pra-latih),820,manual_v1,ꦥꦏ꧀ꦶ ꦭꦺꦫ,ꦥꦏ꧀ ꦮꦶꦫꦾꦺꦴ
+Utama (PARSeq pra-latih),828,manual_v1,ꦲꦏꦢ꧀ ꦩꦶꦥꦶ,ꦏꦁ ꦏꦢꦾ ꦩꦶꦩꦶ
+Utama (PARSeq pra-latih),840,manual_v1,ꦠꦼꦫꦱ꧀ꦏꦸ,ꦠꦼꦫꦸꦱ꧀ꦠꦸ ꦫꦸ
+Utama (PARSeq pra-latih),841,manual_v1,ꦠꦸꦏꦸꦧꦸꦏꦸ ꦧꦱꦗꦮ,ꦠꦸꦏꦸ ꦧꦸꦏꦸ ꦧꦱ ꦗꦮ
+Utama (PARSeq pra-latih),854,manual_v1,ꦄꦦꦏꦏ꧀ꦠꦶꦤ꧀ꦏ꧀ꦭ,ꦥ ꦏ꧀ꦢꦺ ꦠꦶ ꦤ꧀ꦝꦏ
+Utama (PARSeq pra-latih),869,manual_v1,ꦩꦮꦸꦫꦤ꧀,ꦩꦸ ꦫꦶꦢ꧀
+Utama (PARSeq pra-latih),879,manual_v1,ꦤꦥ꦳꧀ ꦱꦸꦲꦶꦏꦸꦤꦶꦏꦭ꧀ꦝ,ꦤꦥ꦳꧀ꦱꦸꦲꦶꦏꦸꦤꦶꦁꦏꦭ꧀ꦧꦸ
+Utama (PARSeq pra-latih),882,manual_v1,ꦠꦸꦒꦸꦫꦸꦮꦶꦁꦒꦺꦴꦢꦱ꧀ꦠꦶ,ꦧꦸꦲꦸꦫꦸꦔꦁꦒꦺꦴꦢꦱ꧀ꦠꦼꦂ
+Utama (PARSeq pra-latih),886,manual_v1,ꦥꦏ꧀ꦶꦏ꧀ꦥꦢꦴꦱ꧀ꦲꦮꦏ꧀,ꦥꦏ꧀ꦭꦶꦏ꧀ꦥꦢꦺꦴꦱ꧀ꦲꦶꦮꦏ꧀
+Utama (PARSeq pra-latih),889,manual_v1,ꦧꦥꦏ꧀ꦏꦭꦶꦫꦥꦤ꧀ꦒꦺ,ꦧꦥꦏ꧀ꦏꦭꦶꦃꦥꦏ꧀ꦝ
+Utama (PARSeq pra-latih),893,manual_v1,ꦱꦺꦱꦱ꧀ꦮꦱꦶꦱꦧꦢꦧꦔꦸꦤ꧀ꦏꦂꦪ,ꦢꦺꦱꦱ꧀ꦮꦱꦼꦩꦧꦢꦧꦔꦸꦤ꧀ꦏꦂꦪ
+Utama (PARSeq pra-latih),896,manual_v1,ꦲꦧꦸꦢꦪꦏꦸꦮꦶ,ꦧꦸꦢꦪꦏꦸꦮꦶ
+Utama (PARSeq pra-latih),907,manual_v1,ꦏꦸꦤꦸꦁꦒꦁꦝꦺꦴꦏ,ꦩꦸꦁꦒꦁ ꦝꦺꦴꦏꦂ
+Utama (PARSeq pra-latih),924,manual_v1,ꦠꦸꦏꦸ ꦧꦸꦏꦸ ꦥꦶꦏꦸ, ꦠꦸꦏꦸ ꦧꦸꦏꦸ ꦥꦶꦠꦸ
+Utama (PARSeq pra-latih),934,manual_v1,ꦢꦶꦏꦶ,ꦢꦶꦏꦶ
+Utama (PARSeq pra-latih),938,manual_v1,ꦭꦸꦔꦺꦴ,ꦭꦸꦔꦺꦴ
+Utama (PARSeq pra-latih),944,manual_v1,ꦧꦸꦏꦸ ꦢꦺꦮꦺ,ꦧꦸꦏꦸ ꦢꦺꦮꦺ
+Utama (PARSeq pra-latih),979,manual_v1,ꦲꦏꦸ ꦭꦒꦶꦩꦥ,ꦲꦏꦸ ꦭꦒꦶ ꦩꦥ
+Utama (PARSeq pra-latih),981,manual_v1,ꦭꦒꦶꦩꦥ,ꦭꦒꦶ ꦩꦥ
+Utama (PARSeq pra-latih),982,manual_v1,ꦱꦒꦁ ꦩꦥꦤ꧀ꦠꦸꦫꦸ,ꦭꦒꦶ ꦩꦥ ꦤ꧀ꦠꦸꦫꦸ
+Utama (PARSeq pra-latih),983,manual_v1,ꦩꦥ,ꦩꦥ
+Utama (PARSeq pra-latih),986,manual_v1,ꦲꦶꦧꦸ,ꦲꦶꦧꦸ
+Utama (PARSeq pra-latih),988,manual_v1,ꦲꦶꦧꦸ ꦕꦸꦕꦶꦥꦶꦫꦶꦁ,ꦲꦶꦧꦸ ꦕꦸꦕꦶ ꦥꦶꦫꦶꦁ
+Utama (PARSeq pra-latih),1000,manual_v1,ꦏꦸ ꦊꦩꦸ,ꦏꦸ ꦊꦩꦸ
+Utama (PARSeq pra-latih),1001,manual_v1,ꦏꦸ ꦊꦩꦸꦊꦩꦸ,ꦏꦸ ꦊꦩꦸꦊꦩꦸ
+Utama (PARSeq pra-latih),1004,manual_v1,ꦱꦸꦱꦶ ꦩꦭꦃ,ꦱꦸꦱꦶ ꦩꦭꦃ 
+Utama (PARSeq pra-latih),1006,manual_v1,ꦩꦭꦃ,ꦩꦭꦃ
+Utama (PARSeq pra-latih),1007,manual_v1,ꦩꦭꦃ ꦲꦮꦏꦺ,ꦩꦭꦃ ꦲꦮꦏꦺ
+Utama (PARSeq pra-latih),1018,manual_v1,ꦭꦶꦪꦤ꧀,ꦭꦶꦪꦤ꧀
+Utama (PARSeq pra-latih),1025,manual_v1,ꦧꦤ꧀ꦝ ꦏꦁ ꦲꦺꦴꦫ,ꦧꦤ꧀ꦝ ꦏꦁ ꦲꦺꦴꦫ
+Utama (PARSeq pra-latih),1036,manual_v2,ꦏꦂꦱꦶ ꦏꦱꦸ,ꦏꦸꦂꦱꦶ ꦏꦪꦸ
+Utama (PARSeq pra-latih),1037,manual_v2,ꦥꦸꦶꦤ꧀ꦠꦸ ꦧꦕ,ꦥꦶꦤ꧀ꦠꦸ ꦧꦕ
+Utama (PARSeq pra-latih),1061,manual_v2,ꦏ꧀ꦭꦩ꧀ꦧꦶ ꦧꦶꦫꦸ꧉,ꦏ꧀ꦭꦩ꧀ꦧꦶ ꦧꦶꦫꦸ꧉
+Utama (PARSeq pra-latih),1074,manual_v2,ꦪꦺꦴꦒ꧀ꦪꦏꦂꦠ,ꦪꦺꦴꦒ꧀ꦪꦏꦂꦠ
+Utama (PARSeq pra-latih),1078,manual_v2,ꦤꦫ,ꦤꦫ
+Utama (PARSeq pra-latih),1079,manual_v2,ꦩꦢꦤ꧀ꦒꦺꦴ,ꦩꦢꦤ꧀ꦒꦺꦴ
+Utama (PARSeq pra-latih),1083,manual_v2,ꦩꦏ,ꦩꦏ
+Utama (PARSeq pra-latih),1102,manual_v2,ꦏꦸꦂꦱꦶ,ꦏꦸꦂꦱꦶ
+Utama (PARSeq pra-latih),1109,manual_v2,ꦢꦺꦠꦺꦏ꧀ꦱꦶ,ꦢꦺꦠꦺꦏ꧀ꦱꦶ
+Utama (PARSeq pra-latih),1130,manual_v2,ꦢꦶ,ꦢꦶ
+Utama (PARSeq pra-latih),1149,manual_v2,ꦤ꧀ꦪꦠ,ꦤ꧀ꦪꦠ
+Utama (PARSeq pra-latih),1150,manual_v2,ꦤ꧀ꦪꦠꦤ꧀ꦪ,ꦤ꧀ꦪꦠꦤ꧀ꦪ
+Utama (PARSeq pra-latih),1157,manual_v2,ꦲ,ꦲ
+Utama (PARSeq pra-latih),1168,manual_v2,ꦧꦺꦕꦶ,ꦧꦺꦕꦶ
+Utama (PARSeq pra-latih),1170,manual_v2,ꦧꦺꦕꦶꦏ꧀ ꦏꦺ,ꦧꦺꦕꦶꦏ꧀ ꦏꦺ
+Utama (PARSeq pra-latih),1174,manual_v2,ꦠꦤ꧀ꦒ꧀ꦒ,ꦠꦤ꧀ꦒ꧀ꦒ
+Utama (PARSeq pra-latih),1178,manual_v2,ꦠꦤ꧀ꦒ꧀ꦒꦭ꧀ ꧇꧑꧗,ꦠꦤ꧀ꦒ꧀ꦒꦭ꧀ ꧇꧑꧗
+Utama (PARSeq pra-latih),1182,manual_v2,ꦠꦤ꧀ꦒ꧀ꦒꦭ꧀ ꧇꧑꧗꧇ ꦄꦒꦸꦱ꧀ꦠꦸ,ꦠꦤ꧀ꦒ꧀ꦒꦭ꧀ ꧇꧑꧗꧇ ꦄꦒꦸꦱ꧀ꦠꦸ
+Utama (PARSeq pra-latih),1194,manual_v2,ꦥ꧀ꦫꦗꦸꦫꦶꦠ꧀ ꦏ꧀ꦫꦺꦱ꧀ꦤ ꦤ꧀ꦒꦺꦂ,ꦥ꧀ꦫꦗꦸꦫꦶꦠ꧀ ꦏ꧀ꦫꦺꦱ꧀ꦤ ꦤ꧀ꦒꦺꦂ
+Utama (PARSeq pra-latih),1202,manual_v2,ꦲꦶꦧꦸ,ꦲꦶꦧꦸ
+Utama (PARSeq pra-latih),1213,manual_v2,ꦭꦺꦩꦃ,ꦭꦺꦩꦃ
+Utama (PARSeq pra-latih),1216,manual_v2,ꦭꦺꦩꦃ ꦠꦺꦭꦺꦱ,ꦭꦺꦩꦃ ꦠꦺꦭꦺꦱ
+Utama (PARSeq pra-latih),1217,manual_v2,ꦭꦺꦩꦃ ꦠꦺꦭꦺꦱ꧀,ꦭꦺꦩꦃ ꦠꦺꦭꦺꦱ꧀
+Utama (PARSeq pra-latih),1221,manual_v2,ꦩꦤ꧀ꦒꦤ꧀ ꦱꦺꦴ,ꦩꦤ꧀ꦒꦤ꧀ ꦱꦺꦴ
+Utama (PARSeq pra-latih),1228,manual_v2,ꦏ꧀ꦭꦩ꧀ꦧꦶ,ꦏ꧀ꦭꦩ꧀ꦧꦶ
+Utama (PARSeq pra-latih),1239,manual_v2,ꦏꦸꦠ꧀ꦲ ꦱꦭ,ꦏꦸꦠ꧀ꦲ ꦱꦭ
+Utama (PARSeq pra-latih),1254,manual_v2,ꦢꦶ,ꦢꦶ
+Utama (PARSeq pra-latih),1260,manual_v2,ꦱꦺꦭꦺꦴ,ꦱꦺꦭꦺꦴ
+Utama (PARSeq pra-latih),1267,manual_v2,ꦲ,ꦲ
+Utama (PARSeq pra-latih),1273,manual_v2,ꦪꦺꦴꦒ꧀ꦪꦏꦂ,ꦪꦺꦴꦒ꧀ꦪꦏꦂ
+Utama (PARSeq pra-latih),1276,manual_v2,ꦱ꧀ꦱꦺꦩꦤ,ꦱ꧀ꦭꦺꦩꦤ
+Utama (PARSeq pra-latih),1286,manual_v2,ꦩꦢ,ꦩꦢ
+Utama (PARSeq pra-latih),1296,manual_v2,ꦒꦺꦭꦱ ꦏꦭꦺꦤ꧀ꦭ,ꦒꦺꦭꦱ꧀ ꦏꦭꦺꦤ꧀ꦒ

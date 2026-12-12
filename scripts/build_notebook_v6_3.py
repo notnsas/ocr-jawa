@@ -1,6 +1,6 @@
 """Build notebooks/notebook_v6_3.ipynb -- laporan CPMK 3 (Bahasa Indonesia).
 
-v6.3 = v6.2 with a fairer data split (70/15/15 instead of 80/5/15).
+v6.3 = 75/10/15 text-level split, frozen in data/splits/split_v6_3.json.
 
   * EDA (sebaran panjang teks, contoh citra, sebaran karakter)
   * CER **dan** WER, di validasi maupun di test
@@ -100,18 +100,17 @@ terukur, sesuai ketentuan tugas.
 | NusaAksara (`NusaAksara/NusaAksara`, split `jav`) | 816 baris | dataset publik, CC-BY |
 | Anotasi manual kelompok | 216 baris | citra dokumen, dianonimkan |
 
-Total data nyata: **1.032 baris**. Pembagian **80/5/15** dilakukan pada tingkat
-**transkrip unik**, bukan per citra: satu transkrip hanya boleh muncul di satu
-split. Ini penting — kalau dibagi per citra, teks yang sama bisa muncul di latih
-dan uji, dan skor menjadi terlalu bagus.
+Total data nyata: **1.032 baris**. Pembagiannya **75/10/15** (latih/validasi/uji)
+dan dilakukan pada tingkat **transkrip unik**, bukan per citra: satu transkrip
+hanya boleh muncul di satu split. Ini penting — kalau dibagi per citra, teks yang
+sama bisa muncul di latih dan uji, dan skor menjadi terlalu bagus.
 
-**v6.3 memakai 70/15/15**, bukan 80/5/15 seperti v6/v6.2. Alasannya: val 52 baris
-terlalu kecil, galat bakunya sekitar ±0.04 CER sehingga pemilihan model berisik.
-Pembagian baru ini **tidak mengubah data uji sama sekali** — karena pengacakan
-memakai seed dan urutan key yang sama serta test selalu potongan ekor permutasi,
-menjaga porsi test 15% membuat data uji identik dengan v6/v6.2. Val baru juga
-memuat seluruh teks val lama, jadi tidak ada data yang naik status dari uji ke
-latih. Notebook memeriksa kedua hal ini dengan `assert` di CELL 5.
+Porsi validasi 10% dipilih supaya pemilihan model (early stopping pada CER
+validasi) tidak berisik, sedangkan uji 15% supaya angkanya cukup stabil. Kedua
+porsi itu **dibekukan** di `data/splits/split_v6_3.json` (seed 2026), jadi
+pembagian data selalu sama setiap kali notebook dijalankan ulang, baik di mesin
+ini maupun di Colab. Notebook memuat berkas itu dan memeriksa ulang hasil hitung
+seed dengan `assert` di CELL 5.
 
 ## 5. Metrik
 
@@ -127,7 +126,9 @@ yang dapat diidentifikasi. Kode backbone PARSeq adalah karya pihak lain
 (`baudm/parseq`) dan dinyatakan sebagai penggunaan pustaka, bukan karya kelompok.
 Keterbatasan utama: data uji hanya 156 baris, sehingga selang kepercayaan CER
 sekitar ±0,02; dan pembagian data tunggal (satu seed) sehingga variasi antar-run
-belum diukur.
+belum diukur. Angka uji **tidak ditampilkan** selama pengembangan
+(`TAMPILKAN_HASIL_TEST = False`), supaya keputusan pemodelan tidak dipengaruhi
+data uji.
 
 ## 7. Cara menjalankan
 
@@ -160,40 +161,47 @@ for index, cell in enumerate(reused, start=1):
         text = text.replace(old, new)
 
     if index == 1:
-        # v6.3: 70/15/15 sebagai ganti 80/5/15. Val 5% terlalu kecil (52 baris,
-        # SE CER ~0.04). Karena pengacakan memakai seed dan urutan key yang sama,
-        # dan test selalu potongan EKOR permutasi, menjaga test_frac = 0.15 membuat
-        # data uji persis sama dengan v6/v6.2.
+        # v6.3: worker 0 supaya tidak macet di Windows (spawn + persistent_workers).
+        text = text.replace('    "num_workers": 2,', '    "num_workers": 0,')
+        # v6.3: 75/10/15 pada tingkat transkrip unik. Val 10% supaya early
+        # stopping tidak berisik, uji 15%. Angka ini harus sama dengan isi
+        # data/splits/split_v6_3.json (dibuat sekali, lalu dibekukan).
         text = text.replace('"train_frac": 0.80,        # text-level split of the real lines',
-                            '"train_frac": 0.70,        # v6.3: 70/15/15 (val 5% terlalu kecil)')
-        text = text.replace('"val_frac": 0.05,', '"val_frac": 0.15,')
-        text = text.replace('"test_frac": 0.15,', '"test_frac": 0.15,   # tetap, agar test identik dengan v6.2')
+                            '"train_frac": 0.75,        # 75/10/15, dibekukan di data/splits/')
+        text = text.replace('"val_frac": 0.05,', '"val_frac": 0.10,')
+        text = text.replace('"test_frac": 0.15,', '"test_frac": 0.15,')
 
     if index == 5:
         # Kunci pembagian data: test harus identik dengan pembagian v6/v6.2, dan
         # val lama harus tetap berada di dalam val baru. Dihitung ulang dari seed
         # yang sama, jadi pemeriksaan ini jalan juga di Colab/Kaggle tanpa file lama.
         text = text.replace('''# --- the split must be leak-free and reproducible ----------------------------''',
-'''# --- KUNCI: test identik dengan v6.2, dan val lama tetap di dalam val baru ----
-# Pembagian v6/v6.2 memakai seed dan urutan key yang sama dengan 0.80/0.05/0.15.
-# Karena test adalah potongan ekor permutasi, dengan test_frac yang sama test
-# menjadi identik; val baru (potongan 0.70-0.85) memuat val lama (0.80-0.85).
-# Dihitung ulang di sini, jadi pemeriksaan ini juga berjalan di Colab/Kaggle.
-REFERENSI = text_level_split(real_texts, manual_flags, 0.80, 0.05, CONFIG["seed"])
+'''# --- pembagian data dibekukan di satu berkas, bukan dihitung ulang tiap run ---
+# split_v6_3.json disimpan di repo: seed, rasio, dan daftar indeks tiap split.
+# Notebook menghitung ulang dari seed yang sama lalu memeriksa hasilnya identik,
+# jadi hasilnya sama di mesin mana pun (termasuk Colab/Kaggle tanpa berkas itu).
+SPLIT_FILE = DATA_DIR / "splits" / "split_v6_3.json"
+SPLIT_RECORD = {
+    "seed": CONFIG["seed"],
+    "unit": "unique_transcription",
+    "ratios": [CONFIG["train_frac"], CONFIG["val_frac"], CONFIG["test_frac"]],
+    "counts": {name: len(SPLIT[name]) for name in ("train", "val", "test")},
+    "indices": {name: SPLIT[name] for name in ("train", "val", "test")},
+    "texts": {name: SPLIT["keys"][name] for name in ("train", "val", "test")},
+}
 
-test_lama, test_baru = set(REFERENSI["keys"]["test"]), set(SPLIT["keys"]["test"])
-val_lama, val_baru = set(REFERENSI["keys"]["val"]), set(SPLIT["keys"]["val"])
-
-assert test_lama == test_baru, (
-    f"data uji berubah dari pembagian sebelumnya "
-    f"({len(test_lama - test_baru)} teks hilang, {len(test_baru - test_lama)} baru)")
-assert val_lama <= val_baru, (
-    f"ada {len(val_lama - val_baru)} teks validasi lama yang keluar dari val baru")
-assert not (test_baru & set(SPLIT["keys"]["train"])), "ada data uji yang bocor ke latih"
-assert not (val_baru & set(SPLIT["keys"]["train"])), "ada data validasi yang bocor ke latih"
-
-print(f"KUNCI data: test identik dengan v6.2 ({len(test_baru)} teks), "
-      f"val baru memuat seluruh {len(val_lama)} teks val lama")
+if SPLIT_FILE.exists():
+    SPLIT_BEKU = json.loads(SPLIT_FILE.read_text(encoding="utf-8"))
+    assert SPLIT_BEKU["seed"] == CONFIG["seed"], "seed split tidak sama dengan CONFIG"
+    for name in ("train", "val", "test"):
+        assert SPLIT_BEKU["indices"][name] == SPLIT[name], (
+            f"split {name} berbeda dari {SPLIT_FILE.name}")
+    print(f"split dimuat dan cocok dengan {SPLIT_FILE.relative_to(NB_ROOT)}")
+else:
+    SPLIT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    SPLIT_FILE.write_text(json.dumps(SPLIT_RECORD, ensure_ascii=False, indent=2),
+                          encoding="utf-8")
+    print(f"split dibuat dan disimpan ke {SPLIT_FILE.relative_to(NB_ROOT)}")
 
 # --- the split must be leak-free and reproducible ----------------------------''')
     code(text)

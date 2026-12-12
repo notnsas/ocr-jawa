@@ -1,0 +1,14 @@
+==============================================================================
+EVALUASI DATA UJI v6.4 (TIDAK DISAMARKAN)
+n = 193 baris uji dari split_v6_4.json (test 193 baris, 189 transkrip unik)
+==============================================================================
+Pembanding (dari nol)      CER 0.1523 | WER 0.7720 | baris benar 27.5% | epok 10
+Utama (PARSeq pra-latih)   CER 0.1323 | WER 0.6822 | baris benar 33.7% | epok 12
+
+Per sumber data:
+  nusa       Pembanding (dari nol)      n=129 CER 0.1658 WER 0.8966 benar 13.2%
+  nusa       Utama (PARSeq pra-latih)   n=129 CER 0.1464 WER 0.8488 benar 19.4%
+  manual_v1  Pembanding (dari nol)      n= 31 CER 0.2346 WER 0.8817 benar 25.8%
+  manual_v1  Utama (PARSeq pra-latih)   n= 31 CER 0.1933 WER 0.6022 benar 35.5%
+  manual_v2  Pembanding (dari nol)      n= 33 CER 0.0223 WER 0.1818 benar 84.8%
+  manual_v2  Utama (PARSeq pra-latih)   n= 33 CER 0.0202 WER 0.1061 benar 87.9%
