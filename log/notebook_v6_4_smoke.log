@@ -1,0 +1,644 @@
+==============================================================================
+notebook_v6_4 SMOKE | 2026-12-12 05:38:27 | log D:\Code\Kuliah\CNN\ocr-aksara\log\notebook_v6_4_smoke.log
+==============================================================================
+
+########## cell 0: # CELL 1 - configuration ##########
+NB_ROOT  : D:\Code\Kuliah\CNN\ocr-aksara
+DATA_DIR : D:\Code\Kuliah\CNN\ocr-aksara\data
+CONFIG   : {
+  "seed": 2026,
+  "torch_seed": 2026,
+  "synth_dataset": "javanese_synthetic_dataset_v2",
+  "synth_candidates": [
+    "C:\\Users\\ramap\\fast_dataset\\javanese_synthetic_dataset_v2",
+    "/kaggle/input/javanese-synthetic-v2",
+    "/content/data/javanese_synthetic_dataset_v2"
+  ],
+  "synth_in_train": 1.0,
+  "real_ratio_target": 0.4,
+  "train_frac": 0.75,
+  "val_frac": 0.1,
+  "test_frac": 0.15,
+  "image_height": 64,
+  "image_width": 512,
+  "batch_size": 64,
+  "num_workers": 0,
+  "prefetch_factor": 2,
+  "cnn_lr": 2e-05,
+  "head_lr": 0.0003,
+  "baseline_lr": 0.0003,
+  "weight_decay": 0.0001,
+  "scheduler_factor": 0.5,
+  "scheduler_patience": 3,
+  "min_lr": 1e-07,
+  "max_epochs": 14,
+  "early_stop_patience": 10,
+  "max_steps_per_epoch": 0,
+  "QUICK_TEST": true
+}
+
+########## cell 1: # CELL 2 - dependencies ##########
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'repr' attribute with value False was provided to the `Field()` function, which has no effect in the context it was used. 'repr' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'frozen' attribute with value True was provided to the `Field()` function, which has no effect in the context it was used. 'frozen' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+all present
+torch 2.6.0+cu124 | device cuda
+datasets present
+
+########## cell 2: # CELL 3 - the v3.3.1 engine, imported verbatim ##########
+Backgrounds: 180 photos from D:\Code\Kuliah\CNN\ocr-aksara\data\backgrounds
+D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\engine\train.py:448: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  grad_scaler = torch.cuda.amp.GradScaler(enabled=device.type == "cuda")
+engine loaded from D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\engine
+device: cuda
+synthetic augmentation: Compose | real augmentation: Compose
+
+########## cell 3: # CELL 4 - data ##########
+synthetic v2: 150000 lines from C:\Users\ramap\fast_dataset\javanese_synthetic_dataset_v2
+Loading cached real dataset: D:\Code\Kuliah\CNN\ocr-aksara\data\real_javanese_cache.pkl
+cache: 1032 baris (216 manual v1, 816 NusaAksara)
+manual v2: 265 baris dipakai
+  sumber nusa     :  816 baris
+  sumber manual_v1:  216 baris
+  sumber manual_v2:  265 baris
+total baris nyata: 1297 | transkrip unik: 1260
+real lines written as PNG: C:\Users\ramap\fast_dataset\real_lines_v6_4
+
+########## cell 4: # CELL 5 - vocabulary, then the 80/5/15 split grouped by text ##########
+Unified Vocab built: 114 chars | Total classes: 115
+vocab: 114 chars | 115 classes -> D:\Code\Kuliah\CNN\ocr-aksara\models\models_v6_4\vocab_v6_4.json
+split dimuat dan cocok dengan data\splits\split_v6_4.json
+train  978 lines |  945 unique texts | manual 367, NusaAksara 611
+val    126 lines |  126 unique texts | manual 50, NusaAksara 76
+test   193 lines |  189 unique texts | manual 64, NusaAksara 129
+split -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\split_v6_4.json
+
+########## cell 5: # CELL 6 - loaders (real oversampled to CONFIG['real_ratio_target']) ##########
+mixed epoch: synth=512 + real=384 (base 64 x6) = 896 | effective real ratio=0.429 (target 0.400)
+steps/epoch: 14 | val batches: 2 | test batches: 4 | loader workers: 0
+
+########## cell 6: cell 6 ##########
+data sintetis dan manual sudah tersedia, tidak perlu mengunduh
+
+########## cell 7: # CELL 7 - EDA (Exploratory Data Analysis) ##########
+font aksara Jawa terpasang: Noto Sans Javanese
+=== Sebaran panjang transkrip (jumlah karakter) ===
+sintetis  n=   512 | rata-rata  14.7 | median   8.0 | p95   40 | maks  47
+nyata     n=  1297 | rata-rata  21.3 | median  21.0 | p95   41 | maks  61
+
+gambar EDA -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\eda_v6_4.png
+
+=== Ukuran kosakata ===
+sintetis: 29 karakter unik
+nyata   : 114 karakter unik
+kosakata gabungan: 114 karakter -> 115 kelas (termasuk blank)
+contoh citra -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\eda_contoh_v6_4.png
+train   978 baris |  945 transkrip unik
+val     126 baris |  126 transkrip unik
+test    193 baris |  189 transkrip unik
+
+########## cell 8: # CELL 8 - model utama (pra-latih) dan pembanding (dari nol) ##########
+
+########## cell 9: # CELL 9 - metrik: CER, WER, dan akurasi urutan ##########
+
+########## cell 10: # CELL 10 - loop pelatihan (cetak CER dan WER tiap epok) ##########
+
+########## cell 11: # CELL 11 - latih pembanding (dari nol) ##########
+parameter pembanding (dari nol): 3,078,003
+pembanding mulai dari nol
+  baseline e1 14/14 | 1.06 langkah/detik | 0.2 menit | sisa ~0 menit
+EPOK 1/1 | train_loss 43.6281 | val_loss 11.1040 | val_CER 1.0000 | val_WER 1.0000 | seq_acc   0.0% | lr 3.00e-04 | 0.2 menit
+  -> CER validasi terbaik 1.0000 (disimpan)
+kurva -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\curves_baseline_v6_4.png
+
+########## cell 12: # CELL 12 - latih model utama (PARSeq pra-latih) ##########
+Loading pre-trained CRNN from baudm/parseq...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+Mixed phase: full CNN and recognition head trainable.
+parameter model utama (pra-latih): 8,371,187
+model utama mulai dari bobot pra-latih PARSeq
+kapasitas: pembanding 3,078,003 parameter vs utama 8,371,187 parameter (rasio 2.72x)
+  main e1 14/14 | 3.45 langkah/detik | 0.1 menit | sisa ~0 menit
+EPOK 1/1 | train_loss 47.5822 | val_loss 36.5053 | val_CER 1.0000 | val_WER 1.0000 | seq_acc   0.0% | lr 2.00e-05 | 0.1 menit
+  -> CER validasi terbaik 1.0000 (disimpan)
+kurva -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\curves_main_v6_4.png
+
+########## cell 13: # CELL 13 - analisis kesalahan pada data VALIDASI ##########
+
+==============================================================================
+ANALISIS KESALAHAN VALIDASI - pembanding
+==============================================================================
+n baris          : 126
+CER              : 1.0000  (95% CI bootstrap 1.0000-1.0000)
+WER              : 1.0000
+baris benar total: 0.0% (0/126)
+
+-- 1. Uji per kelompok properti teks (permutation test, alpha=0.05) --
+   mengandung sandhangan          n=120 (CER 1.0000) vs n=  6 (CER 1.0000)
+   [mengandung sandhangan] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=120 vs 6).
+   mengandung pangkon/pasangan    n= 95 (CER 1.0000) vs n= 31 (CER 1.0000)
+   [mengandung pangkon/pasangan] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=95 vs 31).
+   mengandung angka/pada          n= 72 (CER 1.0000) vs n= 54 (CER 1.0000)
+   [mengandung angka/pada] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=72 vs 54).
+   satu kata                      n= 86 (CER 1.0000) vs n= 40 (CER 1.0000)
+   [satu kata] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=86 vs 40).
+   baris panjang (> median)       n= 62 (CER 1.0000) vs n= 64 (CER 1.0000)
+   [baris panjang (> median)] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=62 vs 64).
+
+-- 2. Laju salah per kategori karakter (dari penjajaran prediksi-acuan) --
+   huruf dasar        salah 1295/1295 = 100.0%
+   sandhangan         salah  665/665  = 100.0%
+   pangkon/pasangan   salah  247/247  = 100.0%
+   angka/pada         salah  170/170  = 100.0%
+   spasi              salah   65/65   = 100.0%
+   lain               salah   84/84   = 100.0%
+   -> laju salah tertinggi: huruf dasar (100.0% dari 1295 karakter)
+
+-- 3. Karakter acuan yang paling sering salah (minimal 5 kemunculan) --
+   'ꦩ'  salah 100.0% dari 96 kemunculan (huruf dasar)
+   'ꦼ'  salah 100.0% dari 79 kemunculan (sandhangan)
+   'ꦉ'  salah 100.0% dari 8 kemunculan (lain)
+   'ꦥ'  salah 100.0% dari 76 kemunculan (huruf dasar)
+   '꧀'  salah 100.0% dari 247 kemunculan (pangkon/pasangan)
+   'ꦧ'  salah 100.0% dari 43 kemunculan (huruf dasar)
+   'ꦶ'  salah 100.0% dari 210 kemunculan (sandhangan)
+   'ꦭ'  salah 100.0% dari 78 kemunculan (huruf dasar)
+
+-- 4. 10 penggantian tersering (prediksi -> seharusnya) --
+   '(kosong)' -> 'ꦩꦼꦉꦥ꧀ꦧꦶꦭꦶꦃꦧꦺꦚ꧀'  x1
+   '(kosong)' -> 'ꦲꦺꦴꦫꦏꦸꦤꦶꦁ꧈ꦲꦶꦉꦁ'  x1
+   '(kosong)' -> 'ꦝꦠꦼꦁꦔꦶꦥꦸꦤ꧀ꦠꦶꦠꦶ'  x1
+   '(kosong)' -> 'ꦥꦝꦏꦼꦠꦸꦫꦺꦴꦤ꧀\u200c꧈ꦲ'  x1
+   '(kosong)' -> 'ꦱꦺꦤ꧀ꦠꦼꦂꦱꦏ꧀ꦕꦤ꧀ꦝ'  x1
+   '(kosong)' -> 'ꦏꦶꦁꦱꦼꦤꦼꦔꦺ꧉ꦱꦶꦁꦝ'  x1
+   '(kosong)' -> 'ꦢꦶꦫꦱꦤꦸꦚ꧀ꦗꦼꦱ꧀ꦲꦠ'  x1
+   '(kosong)' -> 'ꦥꦸꦱ꧀ ꦢꦶꦭꦺꦴꦏ꧀ꦏꦏ'  x1
+   '(kosong)' -> 'ꦒꦶꦂꦥꦸꦭꦺꦴꦯꦸꦩꦠꦿꦲ'  x1
+   '(kosong)' -> '꧋ꦲꦏꦸꦏꦺꦭꦶꦁꦔꦤ꧀ꦥꦺ'  x1
+
+-- 5. Per sumber data --
+   nusa       n= 76 | CER 1.0000 (CI 1.0000-1.0000) | WER 1.0000 | benar 0.0%
+   manual_v1  n= 24 | CER 1.0000 (CI 1.0000-1.0000) | WER 1.0000 | benar 0.0%
+   manual_v2  n= 26 | CER 1.0000 (CI 1.0000-1.0000) | WER 1.0000 | benar 0.0%
+
+-- 6. 5 baris dengan CER tertinggi --
+   CER 1.000 | nusa | #28
+     pred : ''
+     acuan: 'ꦩꦼꦉꦥ꧀ꦧꦶꦭꦶꦃꦧꦺꦚ꧀ꦗꦶꦁꦲꦺꦚ꧀ꦗꦶꦁꦏꦶꦤꦧ꧀ꦱꦶꦪꦃ'
+   CER 1.000 | nusa | #35
+     pred : ''
+     acuan: 'ꦲꦺꦴꦫꦏꦸꦤꦶꦁ꧈ꦲꦶꦉꦁꦲꦺꦴꦫꦲꦶꦉꦁ꧉'
+   CER 1.000 | nusa | #71
+     pred : ''
+     acuan: 'ꦝꦠꦼꦁꦔꦶꦥꦸꦤ꧀ꦠꦶꦠꦶꦪꦁꦲꦶꦟ꧀ꦣꦸ ꦲꦶꦁꦠꦤꦃꦗꦮꦶꦱꦫꦤꦲꦔꦺ'
+   CER 1.000 | nusa | #75
+     pred : ''
+     acuan: 'ꦥꦝꦏꦼꦠꦸꦫꦺꦴꦤ꧀\u200c꧈ꦲꦺꦱꦸꦏ꧀ꦏꦺꦠꦔꦶꦤꦺꦄꦤ꧀ꦛ꧈ꦡꦺꦴꦠꦺꦴꦏ꧀ꦭꦤ꧀ꦯꦸ'
+   CER 1.000 | nusa | #91
+     pred : ''
+     acuan: 'ꦱꦺꦤ꧀ꦠꦼꦂꦱꦏ꧀ꦕꦤ꧀ꦝꦏ꧀ꦧꦚ꧀ꦗꦸꦂꦢꦏ꧀ꦕꦼꦏꦼꦭ꧀ꦏꦼꦚ꧀ꦕꦼꦁ꧉ꦱꦮꦶꦱ꧀ꦱꦺ ꦥꦩꦶꦠ꧀ꦩꦫꦁꦲ'
+Loading pre-trained CRNN from baudm/parseq...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+Mixed phase: full CNN and recognition head trainable.
+
+==============================================================================
+ANALISIS KESALAHAN VALIDASI - model utama
+==============================================================================
+n baris          : 126
+CER              : 1.0000  (95% CI bootstrap 1.0000-1.0000)
+WER              : 1.0000
+baris benar total: 0.0% (0/126)
+
+-- 1. Uji per kelompok properti teks (permutation test, alpha=0.05) --
+   mengandung sandhangan          n=120 (CER 1.0000) vs n=  6 (CER 1.0000)
+   [mengandung sandhangan] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=120 vs 6).
+   mengandung pangkon/pasangan    n= 95 (CER 1.0000) vs n= 31 (CER 1.0000)
+   [mengandung pangkon/pasangan] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=95 vs 31).
+   mengandung angka/pada          n= 72 (CER 1.0000) vs n= 54 (CER 1.0000)
+   [mengandung angka/pada] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=72 vs 54).
+   satu kata                      n= 86 (CER 1.0000) vs n= 40 (CER 1.0000)
+   [satu kata] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=86 vs 40).
+   baris panjang (> median)       n= 62 (CER 1.0000) vs n= 64 (CER 1.0000)
+   [baris panjang (> median)] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=62 vs 64).
+
+-- 2. Laju salah per kategori karakter (dari penjajaran prediksi-acuan) --
+   huruf dasar        salah 1295/1295 = 100.0%
+   sandhangan         salah  665/665  = 100.0%
+   pangkon/pasangan   salah  247/247  = 100.0%
+   angka/pada         salah  170/170  = 100.0%
+   spasi              salah   65/65   = 100.0%
+   lain               salah   84/84   = 100.0%
+   -> laju salah tertinggi: huruf dasar (100.0% dari 1295 karakter)
+
+-- 3. Karakter acuan yang paling sering salah (minimal 5 kemunculan) --
+   'ꦩ'  salah 100.0% dari 96 kemunculan (huruf dasar)
+   'ꦼ'  salah 100.0% dari 79 kemunculan (sandhangan)
+   'ꦉ'  salah 100.0% dari 8 kemunculan (lain)
+   'ꦥ'  salah 100.0% dari 76 kemunculan (huruf dasar)
+   '꧀'  salah 100.0% dari 247 kemunculan (pangkon/pasangan)
+   'ꦧ'  salah 100.0% dari 43 kemunculan (huruf dasar)
+   'ꦶ'  salah 100.0% dari 210 kemunculan (sandhangan)
+   'ꦭ'  salah 100.0% dari 78 kemunculan (huruf dasar)
+
+-- 4. 10 penggantian tersering (prediksi -> seharusnya) --
+   '(kosong)' -> 'ꦩꦼꦉꦥ꧀ꦧꦶꦭꦶꦃꦧꦺꦚ꧀'  x1
+   '(kosong)' -> 'ꦲꦺꦴꦫꦏꦸꦤꦶꦁ꧈ꦲꦶꦉꦁ'  x1
+   '(kosong)' -> 'ꦝꦠꦼꦁꦔꦶꦥꦸꦤ꧀ꦠꦶꦠꦶ'  x1
+   '(kosong)' -> 'ꦥꦝꦏꦼꦠꦸꦫꦺꦴꦤ꧀\u200c꧈ꦲ'  x1
+   '(kosong)' -> 'ꦱꦺꦤ꧀ꦠꦼꦂꦱꦏ꧀ꦕꦤ꧀ꦝ'  x1
+   '(kosong)' -> 'ꦏꦶꦁꦱꦼꦤꦼꦔꦺ꧉ꦱꦶꦁꦝ'  x1
+   '(kosong)' -> 'ꦢꦶꦫꦱꦤꦸꦚ꧀ꦗꦼꦱ꧀ꦲꦠ'  x1
+   '(kosong)' -> 'ꦥꦸꦱ꧀ ꦢꦶꦭꦺꦴꦏ꧀ꦏꦏ'  x1
+   '(kosong)' -> 'ꦒꦶꦂꦥꦸꦭꦺꦴꦯꦸꦩꦠꦿꦲ'  x1
+   '(kosong)' -> '꧋ꦲꦏꦸꦏꦺꦭꦶꦁꦔꦤ꧀ꦥꦺ'  x1
+
+-- 5. Per sumber data --
+   nusa       n= 76 | CER 1.0000 (CI 1.0000-1.0000) | WER 1.0000 | benar 0.0%
+   manual_v1  n= 24 | CER 1.0000 (CI 1.0000-1.0000) | WER 1.0000 | benar 0.0%
+   manual_v2  n= 26 | CER 1.0000 (CI 1.0000-1.0000) | WER 1.0000 | benar 0.0%
+
+-- 6. 5 baris dengan CER tertinggi --
+   CER 1.000 | nusa | #28
+     pred : ''
+     acuan: 'ꦩꦼꦉꦥ꧀ꦧꦶꦭꦶꦃꦧꦺꦚ꧀ꦗꦶꦁꦲꦺꦚ꧀ꦗꦶꦁꦏꦶꦤꦧ꧀ꦱꦶꦪꦃ'
+   CER 1.000 | nusa | #35
+     pred : ''
+     acuan: 'ꦲꦺꦴꦫꦏꦸꦤꦶꦁ꧈ꦲꦶꦉꦁꦲꦺꦴꦫꦲꦶꦉꦁ꧉'
+   CER 1.000 | nusa | #71
+     pred : ''
+     acuan: 'ꦝꦠꦼꦁꦔꦶꦥꦸꦤ꧀ꦠꦶꦠꦶꦪꦁꦲꦶꦟ꧀ꦣꦸ ꦲꦶꦁꦠꦤꦃꦗꦮꦶꦱꦫꦤꦲꦔꦺ'
+   CER 1.000 | nusa | #75
+     pred : ''
+     acuan: 'ꦥꦝꦏꦼꦠꦸꦫꦺꦴꦤ꧀\u200c꧈ꦲꦺꦱꦸꦏ꧀ꦏꦺꦠꦔꦶꦤꦺꦄꦤ꧀ꦛ꧈ꦡꦺꦴꦠꦺꦴꦏ꧀ꦭꦤ꧀ꦯꦸ'
+   CER 1.000 | nusa | #91
+     pred : ''
+     acuan: 'ꦱꦺꦤ꧀ꦠꦼꦂꦱꦏ꧀ꦕꦤ꧀ꦝꦏ꧀ꦧꦚ꧀ꦗꦸꦂꦢꦏ꧀ꦕꦼꦏꦼꦭ꧀ꦏꦼꦚ꧀ꦕꦼꦁ꧉ꦱꦮꦶꦱ꧀ꦱꦺ ꦥꦩꦶꦠ꧀ꦩꦫꦁꦲ'
+
+detail kesalahan validasi -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\val_errors_v6_4.csv
+
+########## cell 14: # CELL 14 - contoh visual: citra asli + acuan + prediksi kedua model ##########
+analisis kesalahan -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\error_analysis_v6_4.png
+
+########## cell 15: # CELL 15 - EVALUASI DATA UJI (TERKUNCI, disentuh satu kali) ##########
+Loading pre-trained CRNN from baudm/parseq...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+Mixed phase: full CNN and recognition head trainable.
+==================================================================
+HASIL DATA UJI (n=193 baris, terkunci)
+==================================================================
+
+Pembanding (dari nol)      CER **.** (disamarkan) | WER **.** (disamarkan) | seq_acc **.** (disamarkan)
+Utama (PARSeq pra-latih)   CER **.** (disamarkan) | WER **.** (disamarkan) | seq_acc **.** (disamarkan)
+
+Angka di atas sengaja disamarkan agar data uji tidak 'dilihat'
+selama pengembangan. Setel TAMPILKAN_HASIL_TEST = True lalu jalankan
+ulang sel ini (tanpa melatih lagi) untuk menampilkan angkanya.
+
+Angka lengkap tersimpan di file, bukan di layar:
+   D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\metrics_v6_4.csv
+
+artefak di: D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4
+
+########## cell 16: # CELL 16 - tabel pembanding final dan kesimpulan ##########
+                   model    split   n                CER                WER            seq_acc
+   Pembanding (dari nol) validasi 126             1.0000             1.0000             0.0000
+Utama (PARSeq pra-latih) validasi 126             1.0000             1.0000             0.0000
+   Pembanding (dari nol)     test 193 **.** (disamarkan) **.** (disamarkan) **.** (disamarkan)
+Utama (PARSeq pra-latih)     test 193 **.** (disamarkan) **.** (disamarkan) **.** (disamarkan)
+
+(baris 'test' disamarkan; setel TAMPILKAN_HASIL_TEST = True untuk laporan)
+
+tabel -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\tabel_final_v6_4.csv
+
+=== KESIMPULAN ===
+1. Pembanding dari nol mencapai CER validasi 1.0000.
+2. Model pra-latih mencapai CER validasi 1.0000.
+3. Pada validasi, transfer learning TIDAK lebih baik (selisih CER +0.0000); keduanya setara.
+4. Kategori karakter dengan laju salah tertinggi pada validasi: huruf dasar (100.0% karakter salah).
+5. Karakter yang paling sering salah: 'ꦩ' (100.0% dari 96 kemunculan).
+
+finished in 1.2 min | log D:\Code\Kuliah\CNN\ocr-aksara\log\notebook_v6_4_smoke.log
+==============================================================================
+notebook_v6_4 SMOKE | 2026-12-12 06:19:06 | log D:\Code\Kuliah\CNN\ocr-aksara\log\notebook_v6_4_smoke.log
+==============================================================================
+
+########## cell 0: # CELL 1 - configuration ##########
+NB_ROOT  : D:\Code\Kuliah\CNN\ocr-aksara
+DATA_DIR : D:\Code\Kuliah\CNN\ocr-aksara\data
+CONFIG   : {
+  "seed": 2026,
+  "torch_seed": 2026,
+  "synth_dataset": "javanese_synthetic_dataset_v2",
+  "synth_candidates": [
+    "C:\\Users\\ramap\\fast_dataset\\javanese_synthetic_dataset_v2",
+    "/kaggle/input/javanese-synthetic-v2",
+    "/content/data/javanese_synthetic_dataset_v2"
+  ],
+  "synth_in_train": 1.0,
+  "real_ratio_target": 0.4,
+  "train_frac": 0.75,
+  "val_frac": 0.1,
+  "test_frac": 0.15,
+  "image_height": 64,
+  "image_width": 512,
+  "batch_size": 64,
+  "num_workers": 0,
+  "prefetch_factor": 2,
+  "cnn_lr": 2e-05,
+  "head_lr": 0.0003,
+  "baseline_lr": 0.0003,
+  "weight_decay": 0.0001,
+  "scheduler_factor": 0.5,
+  "scheduler_patience": 3,
+  "min_lr": 1e-07,
+  "max_epochs": 14,
+  "early_stop_patience": 10,
+  "max_steps_per_epoch": 0,
+  "QUICK_TEST": true
+}
+
+########## cell 1: # CELL 2 - dependencies ##########
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'repr' attribute with value False was provided to the `Field()` function, which has no effect in the context it was used. 'repr' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+D:\anaconda3\envs\deeplearning\Lib\site-packages\pydantic\_internal\_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'frozen' attribute with value True was provided to the `Field()` function, which has no effect in the context it was used. 'frozen' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+all present
+torch 2.6.0+cu124 | device cuda
+datasets present
+
+########## cell 2: # CELL 3 - the v3.3.1 engine, imported verbatim ##########
+Backgrounds: 180 photos from D:\Code\Kuliah\CNN\ocr-aksara\data\backgrounds
+D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\engine\train.py:448: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  grad_scaler = torch.cuda.amp.GradScaler(enabled=device.type == "cuda")
+engine loaded from D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\engine
+device: cuda
+synthetic augmentation: Compose | real augmentation: Compose
+
+########## cell 3: # CELL 4 - data ##########
+synthetic v2: 150000 lines from C:\Users\ramap\fast_dataset\javanese_synthetic_dataset_v2
+Loading cached real dataset: D:\Code\Kuliah\CNN\ocr-aksara\data\real_javanese_cache.pkl
+cache: 1032 baris (216 manual v1, 816 NusaAksara)
+manual v2: 265 baris dipakai
+  sumber nusa     :  816 baris
+  sumber manual_v1:  216 baris
+  sumber manual_v2:  265 baris
+total baris nyata: 1297 | transkrip unik: 1260
+real lines written as PNG: C:\Users\ramap\fast_dataset\real_lines_v6_4
+
+########## cell 4: # CELL 5 - vocabulary, then the 80/5/15 split grouped by text ##########
+Unified Vocab built: 114 chars | Total classes: 115
+vocab: 114 chars | 115 classes -> D:\Code\Kuliah\CNN\ocr-aksara\models\models_v6_4\vocab_v6_4.json
+split dimuat dan cocok dengan data\splits\split_v6_4.json
+train  978 lines |  945 unique texts | manual 367, NusaAksara 611
+val    126 lines |  126 unique texts | manual 50, NusaAksara 76
+test   193 lines |  189 unique texts | manual 64, NusaAksara 129
+split -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\split_v6_4.json
+
+########## cell 5: # CELL 6 - loaders (real oversampled to CONFIG['real_ratio_target']) ##########
+mixed epoch: synth=512 + real=384 (base 64 x6) = 896 | effective real ratio=0.429 (target 0.400)
+steps/epoch: 14 | val batches: 2 | test batches: 4 | loader workers: 0
+
+########## cell 6: cell 6 ##########
+data sintetis dan manual sudah tersedia, tidak perlu mengunduh
+
+########## cell 7: # CELL 7 - EDA (Exploratory Data Analysis) ##########
+font aksara Jawa terpasang: Noto Sans Javanese
+=== Sebaran panjang transkrip (jumlah karakter) ===
+sintetis  n=   512 | rata-rata  14.7 | median   8.0 | p95   40 | maks  47
+nyata     n=  1297 | rata-rata  21.3 | median  21.0 | p95   41 | maks  61
+
+gambar EDA -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\eda_v6_4.png
+
+=== Ukuran kosakata ===
+sintetis: 29 karakter unik
+nyata   : 114 karakter unik
+kosakata gabungan: 114 karakter -> 115 kelas (termasuk blank)
+contoh citra -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\eda_contoh_v6_4.png
+train   978 baris |  945 transkrip unik
+val     126 baris |  126 transkrip unik
+test    193 baris |  189 transkrip unik
+
+########## cell 8: # CELL 8 - model utama (pra-latih) dan pembanding (dari nol) ##########
+
+########## cell 9: # CELL 9 - metrik: CER, WER, dan akurasi urutan ##########
+
+########## cell 10: # CELL 10 - loop pelatihan (cetak CER dan WER tiap epok) ##########
+
+########## cell 11: # CELL 11 - latih pembanding (dari nol) ##########
+parameter pembanding (dari nol): 8,382,841 | BiLSTM hidden 465 | model pra-latih 8,370,161 | rasio 1.002x
+pembanding mulai dari nol
+  baseline e1 14/14 | 3.42 langkah/detik | 0.1 menit | sisa ~0 menit
+EPOK 1/1 | train_loss 33.5127 | val_loss 4.8093 | val_CER 1.0000 | val_WER 1.0000 | seq_acc   0.0% | lr 3.00e-04 | 0.1 menit
+  -> CER validasi terbaik 1.0000 (disimpan)
+kurva -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\curves_baseline_v6_4.png
+
+########## cell 12: # CELL 12 - latih model utama (PARSeq pra-latih) ##########
+Loading pre-trained CRNN from baudm/parseq...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+Mixed phase: full CNN and recognition head trainable.
+parameter model utama (pra-latih): 8,371,187
+model utama mulai dari bobot pra-latih PARSeq
+kapasitas: pembanding 8,382,841 parameter vs utama 8,371,187 parameter (rasio 1.00x)
+  main e1 14/14 | 2.96 langkah/detik | 0.1 menit | sisa ~0 menit
+EPOK 1/1 | train_loss 44.7480 | val_loss 34.3489 | val_CER 1.0000 | val_WER 1.0000 | seq_acc   0.0% | lr 2.00e-05 | 0.1 menit
+  -> CER validasi terbaik 1.0000 (disimpan)
+kurva -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\curves_main_v6_4.png
+
+########## cell 13: # CELL 13 - analisis kesalahan pada data VALIDASI ##########
+
+==============================================================================
+ANALISIS KESALAHAN VALIDASI - pembanding
+==============================================================================
+n baris          : 126
+CER              : 1.0000  (95% CI bootstrap 1.0000-1.0000)
+WER              : 1.0000
+baris benar total: 0.0% (0/126)
+
+-- 1. Uji per kelompok properti teks (permutation test, alpha=0.05) --
+   mengandung sandhangan          n=120 (CER 1.0000) vs n=  6 (CER 1.0000)
+   [mengandung sandhangan] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=120 vs 6).
+   mengandung pangkon/pasangan    n= 95 (CER 1.0000) vs n= 31 (CER 1.0000)
+   [mengandung pangkon/pasangan] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=95 vs 31).
+   mengandung angka/pada          n= 72 (CER 1.0000) vs n= 54 (CER 1.0000)
+   [mengandung angka/pada] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=72 vs 54).
+   satu kata                      n= 86 (CER 1.0000) vs n= 40 (CER 1.0000)
+   [satu kata] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=86 vs 40).
+   baris panjang (> median)       n= 62 (CER 1.0000) vs n= 64 (CER 1.0000)
+   [baris panjang (> median)] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=62 vs 64).
+
+-- 2. Laju salah per kategori karakter (dari penjajaran prediksi-acuan) --
+   huruf dasar        salah 1295/1295 = 100.0%
+   sandhangan         salah  665/665  = 100.0%
+   pangkon/pasangan   salah  247/247  = 100.0%
+   angka/pada         salah  170/170  = 100.0%
+   spasi              salah   65/65   = 100.0%
+   lain               salah   84/84   = 100.0%
+   -> laju salah tertinggi: huruf dasar (100.0% dari 1295 karakter)
+
+-- 3. Karakter acuan yang paling sering salah (minimal 5 kemunculan) --
+   'ꦩ'  salah 100.0% dari 96 kemunculan (huruf dasar)
+   'ꦼ'  salah 100.0% dari 79 kemunculan (sandhangan)
+   'ꦉ'  salah 100.0% dari 8 kemunculan (lain)
+   'ꦥ'  salah 100.0% dari 76 kemunculan (huruf dasar)
+   '꧀'  salah 100.0% dari 247 kemunculan (pangkon/pasangan)
+   'ꦧ'  salah 100.0% dari 43 kemunculan (huruf dasar)
+   'ꦶ'  salah 100.0% dari 210 kemunculan (sandhangan)
+   'ꦭ'  salah 100.0% dari 78 kemunculan (huruf dasar)
+
+-- 4. 10 penggantian tersering (prediksi -> seharusnya) --
+   '(kosong)' -> 'ꦩꦼꦉꦥ꧀ꦧꦶꦭꦶꦃꦧꦺꦚ꧀'  x1
+   '(kosong)' -> 'ꦲꦺꦴꦫꦏꦸꦤꦶꦁ꧈ꦲꦶꦉꦁ'  x1
+   '(kosong)' -> 'ꦝꦠꦼꦁꦔꦶꦥꦸꦤ꧀ꦠꦶꦠꦶ'  x1
+   '(kosong)' -> 'ꦥꦝꦏꦼꦠꦸꦫꦺꦴꦤ꧀\u200c꧈ꦲ'  x1
+   '(kosong)' -> 'ꦱꦺꦤ꧀ꦠꦼꦂꦱꦏ꧀ꦕꦤ꧀ꦝ'  x1
+   '(kosong)' -> 'ꦏꦶꦁꦱꦼꦤꦼꦔꦺ꧉ꦱꦶꦁꦝ'  x1
+   '(kosong)' -> 'ꦢꦶꦫꦱꦤꦸꦚ꧀ꦗꦼꦱ꧀ꦲꦠ'  x1
+   '(kosong)' -> 'ꦥꦸꦱ꧀ ꦢꦶꦭꦺꦴꦏ꧀ꦏꦏ'  x1
+   '(kosong)' -> 'ꦒꦶꦂꦥꦸꦭꦺꦴꦯꦸꦩꦠꦿꦲ'  x1
+   '(kosong)' -> '꧋ꦲꦏꦸꦏꦺꦭꦶꦁꦔꦤ꧀ꦥꦺ'  x1
+
+-- 5. Per sumber data --
+   nusa       n= 76 | CER 1.0000 (CI 1.0000-1.0000) | WER 1.0000 | benar 0.0%
+   manual_v1  n= 24 | CER 1.0000 (CI 1.0000-1.0000) | WER 1.0000 | benar 0.0%
+   manual_v2  n= 26 | CER 1.0000 (CI 1.0000-1.0000) | WER 1.0000 | benar 0.0%
+
+-- 6. 5 baris dengan CER tertinggi --
+   CER 1.000 | nusa | #28
+     pred : ''
+     acuan: 'ꦩꦼꦉꦥ꧀ꦧꦶꦭꦶꦃꦧꦺꦚ꧀ꦗꦶꦁꦲꦺꦚ꧀ꦗꦶꦁꦏꦶꦤꦧ꧀ꦱꦶꦪꦃ'
+   CER 1.000 | nusa | #35
+     pred : ''
+     acuan: 'ꦲꦺꦴꦫꦏꦸꦤꦶꦁ꧈ꦲꦶꦉꦁꦲꦺꦴꦫꦲꦶꦉꦁ꧉'
+   CER 1.000 | nusa | #71
+     pred : ''
+     acuan: 'ꦝꦠꦼꦁꦔꦶꦥꦸꦤ꧀ꦠꦶꦠꦶꦪꦁꦲꦶꦟ꧀ꦣꦸ ꦲꦶꦁꦠꦤꦃꦗꦮꦶꦱꦫꦤꦲꦔꦺ'
+   CER 1.000 | nusa | #75
+     pred : ''
+     acuan: 'ꦥꦝꦏꦼꦠꦸꦫꦺꦴꦤ꧀\u200c꧈ꦲꦺꦱꦸꦏ꧀ꦏꦺꦠꦔꦶꦤꦺꦄꦤ꧀ꦛ꧈ꦡꦺꦴꦠꦺꦴꦏ꧀ꦭꦤ꧀ꦯꦸ'
+   CER 1.000 | nusa | #91
+     pred : ''
+     acuan: 'ꦱꦺꦤ꧀ꦠꦼꦂꦱꦏ꧀ꦕꦤ꧀ꦝꦏ꧀ꦧꦚ꧀ꦗꦸꦂꦢꦏ꧀ꦕꦼꦏꦼꦭ꧀ꦏꦼꦚ꧀ꦕꦼꦁ꧉ꦱꦮꦶꦱ꧀ꦱꦺ ꦥꦩꦶꦠ꧀ꦩꦫꦁꦲ'
+Loading pre-trained CRNN from baudm/parseq...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+Mixed phase: full CNN and recognition head trainable.
+
+==============================================================================
+ANALISIS KESALAHAN VALIDASI - model utama
+==============================================================================
+n baris          : 126
+CER              : 1.0000  (95% CI bootstrap 1.0000-1.0000)
+WER              : 1.0000
+baris benar total: 0.0% (0/126)
+
+-- 1. Uji per kelompok properti teks (permutation test, alpha=0.05) --
+   mengandung sandhangan          n=120 (CER 1.0000) vs n=  6 (CER 1.0000)
+   [mengandung sandhangan] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=120 vs 6).
+   mengandung pangkon/pasangan    n= 95 (CER 1.0000) vs n= 31 (CER 1.0000)
+   [mengandung pangkon/pasangan] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=95 vs 31).
+   mengandung angka/pada          n= 72 (CER 1.0000) vs n= 54 (CER 1.0000)
+   [mengandung angka/pada] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=72 vs 54).
+   satu kata                      n= 86 (CER 1.0000) vs n= 40 (CER 1.0000)
+   [satu kata] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=86 vs 40).
+   baris panjang (> median)       n= 62 (CER 1.0000) vs n= 64 (CER 1.0000)
+   [baris panjang (> median)] tidak berbeda signifikan (selisih rata-rata CER +0.0000, p=1.0000, n=62 vs 64).
+
+-- 2. Laju salah per kategori karakter (dari penjajaran prediksi-acuan) --
+   huruf dasar        salah 1295/1295 = 100.0%
+   sandhangan         salah  665/665  = 100.0%
+   pangkon/pasangan   salah  247/247  = 100.0%
+   angka/pada         salah  170/170  = 100.0%
+   spasi              salah   65/65   = 100.0%
+   lain               salah   84/84   = 100.0%
+   -> laju salah tertinggi: huruf dasar (100.0% dari 1295 karakter)
+
+-- 3. Karakter acuan yang paling sering salah (minimal 5 kemunculan) --
+   'ꦩ'  salah 100.0% dari 96 kemunculan (huruf dasar)
+   'ꦼ'  salah 100.0% dari 79 kemunculan (sandhangan)
+   'ꦉ'  salah 100.0% dari 8 kemunculan (lain)
+   'ꦥ'  salah 100.0% dari 76 kemunculan (huruf dasar)
+   '꧀'  salah 100.0% dari 247 kemunculan (pangkon/pasangan)
+   'ꦧ'  salah 100.0% dari 43 kemunculan (huruf dasar)
+   'ꦶ'  salah 100.0% dari 210 kemunculan (sandhangan)
+   'ꦭ'  salah 100.0% dari 78 kemunculan (huruf dasar)
+
+-- 4. 10 penggantian tersering (prediksi -> seharusnya) --
+   '(kosong)' -> 'ꦩꦼꦉꦥ꧀ꦧꦶꦭꦶꦃꦧꦺꦚ꧀'  x1
+   '(kosong)' -> 'ꦲꦺꦴꦫꦏꦸꦤꦶꦁ꧈ꦲꦶꦉꦁ'  x1
+   '(kosong)' -> 'ꦝꦠꦼꦁꦔꦶꦥꦸꦤ꧀ꦠꦶꦠꦶ'  x1
+   '(kosong)' -> 'ꦥꦝꦏꦼꦠꦸꦫꦺꦴꦤ꧀\u200c꧈ꦲ'  x1
+   '(kosong)' -> 'ꦱꦺꦤ꧀ꦠꦼꦂꦱꦏ꧀ꦕꦤ꧀ꦝ'  x1
+   '(kosong)' -> 'ꦏꦶꦁꦱꦼꦤꦼꦔꦺ꧉ꦱꦶꦁꦝ'  x1
+   '(kosong)' -> 'ꦢꦶꦫꦱꦤꦸꦚ꧀ꦗꦼꦱ꧀ꦲꦠ'  x1
+   '(kosong)' -> 'ꦥꦸꦱ꧀ ꦢꦶꦭꦺꦴꦏ꧀ꦏꦏ'  x1
+   '(kosong)' -> 'ꦒꦶꦂꦥꦸꦭꦺꦴꦯꦸꦩꦠꦿꦲ'  x1
+   '(kosong)' -> '꧋ꦲꦏꦸꦏꦺꦭꦶꦁꦔꦤ꧀ꦥꦺ'  x1
+
+-- 5. Per sumber data --
+   nusa       n= 76 | CER 1.0000 (CI 1.0000-1.0000) | WER 1.0000 | benar 0.0%
+   manual_v1  n= 24 | CER 1.0000 (CI 1.0000-1.0000) | WER 1.0000 | benar 0.0%
+   manual_v2  n= 26 | CER 1.0000 (CI 1.0000-1.0000) | WER 1.0000 | benar 0.0%
+
+-- 6. 5 baris dengan CER tertinggi --
+   CER 1.000 | nusa | #28
+     pred : ''
+     acuan: 'ꦩꦼꦉꦥ꧀ꦧꦶꦭꦶꦃꦧꦺꦚ꧀ꦗꦶꦁꦲꦺꦚ꧀ꦗꦶꦁꦏꦶꦤꦧ꧀ꦱꦶꦪꦃ'
+   CER 1.000 | nusa | #35
+     pred : ''
+     acuan: 'ꦲꦺꦴꦫꦏꦸꦤꦶꦁ꧈ꦲꦶꦉꦁꦲꦺꦴꦫꦲꦶꦉꦁ꧉'
+   CER 1.000 | nusa | #71
+     pred : ''
+     acuan: 'ꦝꦠꦼꦁꦔꦶꦥꦸꦤ꧀ꦠꦶꦠꦶꦪꦁꦲꦶꦟ꧀ꦣꦸ ꦲꦶꦁꦠꦤꦃꦗꦮꦶꦱꦫꦤꦲꦔꦺ'
+   CER 1.000 | nusa | #75
+     pred : ''
+     acuan: 'ꦥꦝꦏꦼꦠꦸꦫꦺꦴꦤ꧀\u200c꧈ꦲꦺꦱꦸꦏ꧀ꦏꦺꦠꦔꦶꦤꦺꦄꦤ꧀ꦛ꧈ꦡꦺꦴꦠꦺꦴꦏ꧀ꦭꦤ꧀ꦯꦸ'
+   CER 1.000 | nusa | #91
+     pred : ''
+     acuan: 'ꦱꦺꦤ꧀ꦠꦼꦂꦱꦏ꧀ꦕꦤ꧀ꦝꦏ꧀ꦧꦚ꧀ꦗꦸꦂꦢꦏ꧀ꦕꦼꦏꦼꦭ꧀ꦏꦼꦚ꧀ꦕꦼꦁ꧉ꦱꦮꦶꦱ꧀ꦱꦺ ꦥꦩꦶꦠ꧀ꦩꦫꦁꦲ'
+
+detail kesalahan validasi -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\val_errors_v6_4.csv
+
+########## cell 14: # CELL 14 - contoh visual: citra asli + acuan + prediksi kedua model ##########
+analisis kesalahan -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\error_analysis_v6_4.png
+
+########## cell 15: # CELL 15 - EVALUASI DATA UJI (TERKUNCI, disentuh satu kali) ##########
+Loading pre-trained CRNN from baudm/parseq...
+Using cache found in D:\Models\torch\hub\baudm_parseq_main
+Mixed phase: full CNN and recognition head trainable.
+==================================================================
+HASIL DATA UJI (n=193 baris, terkunci)
+==================================================================
+
+Pembanding (dari nol)      CER **.** (disamarkan) | WER **.** (disamarkan) | seq_acc **.** (disamarkan)
+Utama (PARSeq pra-latih)   CER **.** (disamarkan) | WER **.** (disamarkan) | seq_acc **.** (disamarkan)
+
+Angka di atas disamarkan karena sel ini dijalankan headless
+(variabel lingkungan AKSARA_HIDE_TEST=1), supaya hasil uji tidak
+memengaruhi keputusan pemodelan saat log dipantau. Buka notebook ini
+di Colab/Jupyter lalu jalankan sel ini lagi tanpa melatih ulang untuk
+melihat angkanya.
+
+Angka lengkap tersimpan di file, bukan di layar:
+   D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\metrics_v6_4.csv
+
+artefak di: D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4
+
+########## cell 16: # CELL 16 - tabel pembanding final dan kesimpulan ##########
+                   model    split   n                CER                WER            seq_acc
+   Pembanding (dari nol) validasi 126             1.0000             1.0000             0.0000
+Utama (PARSeq pra-latih) validasi 126             1.0000             1.0000             0.0000
+   Pembanding (dari nol)     test 193 **.** (disamarkan) **.** (disamarkan) **.** (disamarkan)
+Utama (PARSeq pra-latih)     test 193 **.** (disamarkan) **.** (disamarkan) **.** (disamarkan)
+
+(baris 'test' disamarkan; setel TAMPILKAN_HASIL_TEST = True untuk laporan)
+
+tabel -> D:\Code\Kuliah\CNN\ocr-aksara\inferences\notebook_v6_4\tabel_final_v6_4.csv
+
+=== KESIMPULAN ===
+1. Pembanding dari nol mencapai CER validasi 1.0000.
+2. Model pra-latih mencapai CER validasi 1.0000.
+3. Pada validasi, transfer learning TIDAK lebih baik (selisih CER +0.0000); keduanya setara.
+4. Kategori karakter dengan laju salah tertinggi pada validasi: huruf dasar (100.0% karakter salah).
+5. Karakter yang paling sering salah: 'ꦩ' (100.0% dari 96 kemunculan).
+
+finished in 2.4 min | log D:\Code\Kuliah\CNN\ocr-aksara\log\notebook_v6_4_smoke.log
