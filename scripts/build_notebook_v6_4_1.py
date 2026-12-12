@@ -1446,36 +1446,57 @@ pd.DataFrame([
      "pred": prediction, "truth": truth}
     for index, prediction, truth in zip(SPLIT["test"], test_main["preds"],
                                         test_main["truths"])
-]).to_csv(OUT_DIR / "test_results_v6_4.csv", index=False, encoding="utf-8-sig")
-TABEL_HASIL.to_csv(OUT_DIR / "metrics_v6_4.csv", index=False)
+]).to_csv(OUT_DIR / "test_results_v6_4_1.csv", index=False, encoding="utf-8-sig")
+TABEL_HASIL.to_csv(OUT_DIR / "metrics_v6_4_1.csv", index=False)
 
-print("=" * 66)
-print(f"HASIL DATA UJI (n={len(test_main['truths'])} baris, terkunci)")
-print("=" * 66)
+def blok_uji(masking):
+    """Baris hasil uji. `masking=True` menyamarkan semua angka uji.
+
+    Satu fungsi untuk dua tujuan: yang dicetak ke layar (bisa disamarkan) dan
+    yang ditulis ke berkas log (selalu apa adanya). Isinya identik baris per
+    baris, hanya angkanya yang berbeda, jadi tidak mungkin kedua versi
+    melaporkan hal yang berbeda.
+    """
+    def angka(nilai, format_angka="{:.4f}"):
+        if masking:
+            return "**.** (disamarkan)"
+        return format_angka.format(nilai)
+
+    baris = ["=" * 66,
+             f"HASIL DATA UJI (n={len(test_main['truths'])} baris, terkunci)",
+             "=" * 66,
+             ""]
+    for nama, hasil in (("Pembanding (dari nol)", test_baseline),
+                        ("Utama (PARSeq pra-latih)", test_main)):
+        baris.append(f"{nama:<26} CER {angka(hasil['cer'])} | "
+                     f"WER {angka(hasil['wer'])} | "
+                     f"seq_acc {angka(hasil['seq_acc'], '{:.1%}')}")
+
+    if masking:
+        baris += ["",
+                  "Angka di atas disamarkan karena sel ini dijalankan headless",
+                  "(variabel lingkungan AKSARA_HIDE_TEST=1), supaya hasil uji tidak",
+                  "memengaruhi keputusan pemodelan saat log dipantau. Angka lengkap",
+                  "ada di log uji tanpa penyamaran dan di metrics_v6_4_1.csv."]
+    else:
+        baris += ["",
+                  TABEL_HASIL.to_string(index=False,
+                                        float_format=lambda x: f"{x:.4f}")]
+    return baris
+
+
+for teks in blok_uji(not TAMPILKAN_HASIL_TEST):
+    print(teks)
+
+# Log kedua: isinya sama persis, hanya angkanya tidak disamarkan, dan hanya
+# bagian evaluasi uji (bukan seluruh log latihan). Selalu ditulis, termasuk saat
+# penyamaran menyala, supaya laporan punya satu sumber angka yang bisa dikutip.
+LOG_UJI = NB_ROOT / "log" / "notebook_v6_4_1_test_uncensored.log"
+LOG_UJI.parent.mkdir(parents=True, exist_ok=True)
+LOG_UJI.write_text(chr(10).join(blok_uji(False)) + chr(10), encoding="utf-8")
 print()
-
-# catatan: format angka disamarkan bila TAMPILKAN_HASIL_TEST = False
-def tampil(nilai, format_angka="{:.4f}"):
-    return format_angka.format(nilai) if TAMPILKAN_HASIL_TEST else "**.** (disamarkan)"
-
-for nama, hasil in (("Pembanding (dari nol)", test_baseline),
-                    ("Utama (PARSeq pra-latih)", test_main)):
-    print(f"{nama:<26} CER {tampil(hasil['cer'])} | WER {tampil(hasil['wer'])} | "
-          f"seq_acc {tampil(hasil['seq_acc'], '{:.1%}')}")
-
-if not TAMPILKAN_HASIL_TEST:
-    print("\nAngka di atas disamarkan karena sel ini dijalankan headless")
-    print("(variabel lingkungan AKSARA_HIDE_TEST=1), supaya hasil uji tidak")
-    print("memengaruhi keputusan pemodelan saat log dipantau. Buka notebook ini")
-    print("di Colab/Jupyter lalu jalankan sel ini lagi tanpa melatih ulang untuk")
-    print("melihat angkanya.")
-    print(f"\nAngka lengkap tersimpan di file, bukan di layar:")
-    print("  ", OUT_DIR / "metrics_v6_4.csv")
-else:
-    print()
-    print(TABEL_HASIL.to_string(index=False, float_format=lambda x: f"{x:.4f}"))
-
-print("\nartefak di:", OUT_DIR)
+print("log uji tanpa penyamaran ->", LOG_UJI)
+print("artefak di:", OUT_DIR)
 ''')
 
 # =============================================================================
