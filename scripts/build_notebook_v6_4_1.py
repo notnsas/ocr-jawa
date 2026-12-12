@@ -335,6 +335,22 @@ for index, cell in enumerate(reused, start=1):
         # Di lokal/Colab 1 GPU nilainya tidak berpengaruh: jalur lama.
         text = text.replace('"QUICK_TEST": False,',
                             '"multi_gpu": True,\n    "QUICK_TEST": False,')
+        # v6.4.1: samakan masking hasil uji dengan runner lokal. Tanpa ini, sel
+        # evaluasi uji di Colab/Kaggle mencetak angka test yang sebenarnya.
+        text = text.replace(
+            'import numpy as np',
+            'import numpy as np\n'
+            '\n'
+            '# =============================================================================\n'
+            '# MASKING HASIL UJI.\n'
+            '# "1" = angka data uji dicetak sebagai **.** (disamarkan). Ini setara\n'
+            '# dengan AKSARA_HIDE_TEST=1 yang dipakai runner headless di mesin lokal.\n'
+            '# Kalau SUDAH siap melihat angka uji untuk laporan, ubah ke "0" (atau hapus\n'
+            '# dua baris os.environ di bawah), lalu jalankan ulang sel ini dan sel\n'
+            '# evaluasi uji. Tidak ada angka yang hilang: semuanya tetap tersimpan di\n'
+            '# metrics_v6_4_1.csv walau di layar disamarkan.\n'
+            '# =============================================================================\n'
+            'os.environ["AKSARA_HIDE_TEST"] = "1"')
 
     if index == 2:
         # Determinisme: kernel cuDNN yang sama dipilih di setiap run, tanpa
