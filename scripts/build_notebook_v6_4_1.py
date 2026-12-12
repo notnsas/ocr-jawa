@@ -294,9 +294,26 @@ if missing:
 else:
     print("data sintetis dan manual sudah tersedia, tidak perlu mengunduh")
 
+# Berkas split beku ikut diunduh. Tanpa berkas ini di Colab, notebook akan
+# menghitung split dari seed - dan hasilnya BUKAN split yang dipakai di lokal,
+# karena split lokal diperluas secara inkremental saat data baru masuk. Akibatnya
+# baris uji bisa berbeda antar mesin. Jadi berkas ini wajib ikut.
+SPLIT_ARCHIVE = "split_v6_4.json"
+split_target = DATA_DIR / "splits" / SPLIT_ARCHIVE
+if not split_target.exists():
+    from huggingface_hub import hf_hub_download as _unduh
+    import shutil as _shutil
+    split_target.parent.mkdir(parents=True, exist_ok=True)
+    _shutil.copy2(_unduh(repo_id=DATASET_REPO, filename=SPLIT_ARCHIVE,
+                         repo_type="dataset"), split_target)
+    print(f"  {SPLIT_ARCHIVE:<28} diunduh ke {split_target}")
+else:
+    print(f"  {SPLIT_ARCHIVE:<28} sudah ada")
+
 print("data siap dipakai:")
 for folder, _ in NEEDED:
     print(f"  {folder:<32} {(DATA_DIR / folder / 'labels.csv').exists()}")
+print(f"  {'split_v6_4.json':<32} {split_target.exists()}")
 '''
 
 RENAMES = {
@@ -333,8 +350,15 @@ for index, cell in enumerate(reused, start=1):
                             '"early_stop_patience": 12,')
         # v6.4.1: DataParallel otomatis kalau ada >1 GPU (Kaggle 2xT4).
         # Di lokal/Colab 1 GPU nilainya tidak berpengaruh: jalur lama.
-        text = text.replace('"QUICK_TEST": False,',
-                            '"multi_gpu": True,\n    "QUICK_TEST": False,')
+        # v6.4.1 juga menambah tombol penguatan data nyata (dipakai sel CELL 3b):
+        # "kuat" menyalakan tipe-x, coretan, kertas basah, bayangan, garis acak,
+        # JPEG dan blur; "mati" mengembalikan perilaku v6.4.
+        text = text.replace(
+            '"QUICK_TEST": False,',
+            '"multi_gpu": True,\n'
+            '    "aug_nyata": "kuat",\n'
+            '    "QUICK_TEST": False,'
+        )
         # v6.4.1: samakan masking hasil uji dengan runner lokal. Tanpa ini, sel
         # evaluasi uji di Colab/Kaggle mencetak angka test yang sebenarnya.
         text = text.replace(
@@ -485,6 +509,7 @@ for index, image in enumerate(real_images):
 # NusaAksara sendiri), sedangkan himpunan transkripnya sama, jadi pembagiannya
 # identik. Berkas di bawah ini yang menjadi acuan dan dipakai lagi oleh v6.5+.
 SPLIT_FILE = DATA_DIR / "splits" / "split_v6_4.json"
+SPLIT_HITUNG = SPLIT  # hasil hitung ulang dari seed; hanya untuk pembanding
 SPLIT_RECORD = {
     "seed": CONFIG["seed"],
     "unit": "unique_transcription",
@@ -494,16 +519,55 @@ SPLIT_RECORD = {
     "texts": {name: SPLIT["keys"][name] for name in ("train", "val", "test")},
 }
 
+import itertools
+
 if SPLIT_FILE.exists():
     SPLIT_BEKU = json.loads(SPLIT_FILE.read_text(encoding="utf-8"))
     assert SPLIT_BEKU["seed"] == CONFIG["seed"], "seed split tidak sama dengan CONFIG"
-    assert SPLIT_BEKU["counts"] == SPLIT_RECORD["counts"], (
-        f"jumlah baris per split berbeda dari {SPLIT_FILE.name}: "
-        f"{SPLIT_BEKU['counts']} vs {SPLIT_RECORD['counts']}")
-    for name in ("train", "val", "test"):
-        assert SPLIT_BEKU["texts"][name] == SPLIT["keys"][name], (
-            f"split {name} berbeda dari {SPLIT_FILE.name}")
-    print(f"split dimuat dan cocok dengan {SPLIT_FILE.relative_to(NB_ROOT)}")
+
+    # BERKAS ADALAH ACUAN, bukan hasil hitung ulang dari seed.
+    # Saat data nyata bertambah, split diperluas secara INKREMENTAL
+    # (scripts/extend_split_v6_4.py): transkrip yang sudah ada tidak dipindah,
+    # dan transkrip baru masuk ke train/val, tidak pernah ke test. Hitung ulang
+    # dari seed akan mengacak seluruh penugasan - termasuk memindahkan baris uji
+    # v6.4 ke train - sehingga justru dilarang.
+    SPLIT = {
+        "train": list(SPLIT_BEKU["indices"]["train"]),
+        "val": list(SPLIT_BEKU["indices"]["val"]),
+        "test": list(SPLIT_BEKU["indices"]["test"]),
+        "keys": {nama: list(SPLIT_BEKU["texts"][nama])
+                 for nama in ("train", "val", "test")},
+    }
+
+    # --- pemeriksaan: partisi utuh dan tidak ada kebocoran ------------------
+    semua_indeks = SPLIT["train"] + SPLIT["val"] + SPLIT["test"]
+    assert sorted(semua_indeks) == list(range(len(real_texts))), (
+        f"split tidak menutup seluruh pool: {len(semua_indeks)} indeks untuk "
+        f"{len(real_texts)} baris")
+    for satu, dua in itertools.combinations(("train", "val", "test"), 2):
+        irisan = set(SPLIT["keys"][satu]) & set(SPLIT["keys"][dua])
+        assert not irisan, (
+            f"bocor: {satu} dan {dua} berbagi {len(irisan)} transkrip")
+    teks_pool = {unicodedata.normalize("NFC", str(t)) for t in real_texts}
+    teks_split = set().union(*(set(SPLIT["keys"][n])
+                               for n in ("train", "val", "test")))
+    assert teks_split == teks_pool, (
+        "ada transkrip di pool yang tidak masuk split, atau sebaliknya")
+
+    n_baris = {nama: len(SPLIT[nama]) for nama in ("train", "val", "test")}
+    total_baris = sum(n_baris.values())
+    print(f"split dimuat dari {SPLIT_FILE.relative_to(NB_ROOT)} (acuan beku)")
+    print("  baris : " + " ".join(f"{k} {v}" for k, v in n_baris.items())
+          + f" = {total_baris}")
+    print("  rasio : " + " ".join(f"{k} {v / total_baris:.1%}"
+                                 for k, v in n_baris.items()))
+    print(f"  transkrip unik: {len(teks_split)} | tidak ada irisan antar split")
+    selisih = [nama for nama in ("train", "val", "test")
+               if SPLIT["keys"][nama] != SPLIT_HITUNG["keys"][nama]]
+    if selisih:
+        print(f"  catatan: hasil hitung ulang dari seed berbeda pada "
+              f"{', '.join(selisih)} - itu wajar dan disengaja, karena split "
+              f"diperluas tanpa memindahkan baris uji")
 else:
     SPLIT_FILE.parent.mkdir(parents=True, exist_ok=True)
     SPLIT_FILE.write_text(json.dumps(SPLIT_RECORD, ensure_ascii=False, indent=2),
@@ -512,6 +576,12 @@ else:
 
 # --- the split must be leak-free and reproducible ----------------------------''')
     code(text)
+
+    if index == 3:
+        # Sel penguatan data nyata: butuh base/v33 dari sel engine (index 3) dan
+        # harus terpasang sebelum loader di CELL 6 dibentuk.
+        code((ROOT / "scripts" / "_v641_new" / "cell03b_augment.py")
+             .read_text(encoding="utf-8"))
 
     if index == 1:
         # Sel unduh data harus jalan lebih dulu: sel engine (CELL 3) dan sel data
