@@ -164,6 +164,60 @@ dan memakai seed tetap, sehingga hasilnya dapat diulang.
 source_notebook = json.loads(SOURCE.read_text(encoding="utf-8"))
 reused = [c for c in source_notebook["cells"] if c["cell_type"] == "code"][:6]
 
+# Sel ini ditaruh tepat setelah CELL 1 (konfigurasi) karena hanya bergantung pada
+# DATA_DIR; tidak butuh torch maupun paket lain dari CELL 2.
+DATASET_DOWNLOAD_CELL = r'''
+# =============================================================================
+# CELL 1b - unduh dataset pendukung dari Hugging Face (Colab / Kaggle)
+# =============================================================================
+# Di mesin lokal folder data sudah lengkap, jadi sel ini tidak melakukan apa pun.
+# Di Colab/Kaggle folder itu belum ada: dataset sintetis v2 (623 MB) dan dua
+# anotasi manual tidak tersedia publik, jadi diunduh dari HF Hub di sini.
+# Data nyata NusaAksara diunduh sendiri oleh engine di CELL 3.
+# =============================================================================
+import subprocess
+import sys
+import zipfile
+
+DATASET_REPO = "Hamusssss12/aksara-jawa-v6"
+
+NEEDED = [
+    ("javanese_synthetic_dataset_v2", "javanese_synthetic_dataset_v2.zip"),
+    ("manual_label_dataset_v1", "manual_label_dataset_v1.zip"),
+    ("manual_label_dataset_v2_dup_50", "manual_label_dataset_v2_dup_50.zip"),
+]
+
+missing = [(folder, archive) for folder, archive in NEEDED
+           if not (DATA_DIR / folder / "labels.csv").exists()]
+
+if missing:
+    try:
+        from huggingface_hub import hf_hub_download
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q",
+                        "huggingface_hub"], check=True)
+        from huggingface_hub import hf_hub_download
+
+    for folder, archive in missing:
+        print(f"mengunduh {archive} dari {DATASET_REPO} ...", flush=True)
+        # Folder tujuan harus ada sebelum ekstraksi.
+        (DATA_DIR / folder).mkdir(parents=True, exist_ok=True)
+        local = hf_hub_download(repo_id=DATASET_REPO, filename=archive,
+                                repo_type="dataset")
+        with zipfile.ZipFile(local) as zipped:
+            zipped.extractall(DATA_DIR)
+        assert (DATA_DIR / folder / "labels.csv").exists(), (
+            f"{folder} tidak ditemukan setelah ekstraksi; isi zip berbeda "
+            f"dari yang diharapkan")
+        print(f"  {folder} siap", flush=True)
+else:
+    print("data sintetis dan manual sudah tersedia, tidak perlu mengunduh")
+
+print("data siap dipakai:")
+for folder, _ in NEEDED:
+    print(f"  {folder:<32} {(DATA_DIR / folder / 'labels.csv').exists()}")
+'''
+
 RENAMES = {
     'inferences" / "notebook_v6"': 'inferences" / "notebook_v6_4"',
     'models" / "models_v6"': 'models" / "models_v6_4"',
@@ -282,6 +336,11 @@ for index, image in enumerate(real_images):
         image.convert("L").save(target)''')
 
     if index == 5:
+        # Komentar lama masih menyebut 80/5/15; split v6.4 adalah 75/10/15.
+        text = text.replace("the 80/5/15 split grouped by text",
+                            "the 75/10/15 split grouped by text")
+        text = text.replace("80/5/15", "75/10/15")
+
         # Kunci pembagian data: test harus identik dengan pembagian v6/v6.2, dan
         # val lama harus tetap berada di dalam val baru. Dihitung ulang dari seed
         # yang sama, jadi pemeriksaan ini jalan juga di Colab/Kaggle tanpa file lama.
@@ -320,50 +379,12 @@ else:
 # --- the split must be leak-free and reproducible ----------------------------''')
     code(text)
 
-# =============================================================================
-# 2b - dataset dari HF Hub bila di Colab
-# =============================================================================
-code(r'''
-# =============================================================================
-# SEL TAMBAHAN - unduh data bila dijalankan di Colab/Kaggle
-# =============================================================================
-# Di mesin lokal folder data sudah ada, jadi sel ini tidak melakukan apa pun.
-# Di Colab, dua dataset yang tidak tersedia publik (sintetis v2 dan anotasi
-# manual) diunduh dari HF Hub. Data nyata NusaAksara diunduh oleh engine.
-# =============================================================================
-import subprocess
-import sys
-import zipfile
-
-DATASET_REPO = "Hamusssss12/aksara-jawa-v6"
-
-NEEDED = [
-    ("javanese_synthetic_dataset_v2", "javanese_synthetic_dataset_v2.zip"),
-    ("manual_label_dataset_v1", "manual_label_dataset_v1.zip"),
-    ("manual_label_dataset_v2_dup_50", "manual_label_dataset_v2_dup_50.zip"),
-]
-
-missing = [(folder, archive) for folder, archive in NEEDED
-           if not (DATA_DIR / folder / "labels.csv").exists()]
-
-if missing:
-    try:
-        from huggingface_hub import hf_hub_download
-    except ImportError:
-        subprocess.run([sys.executable, "-m", "pip", "install", "-q",
-                        "huggingface_hub"], check=True)
-        from huggingface_hub import hf_hub_download
-
-    for folder, archive in missing:
-        print(f"mengunduh {archive} ...", flush=True)
-        local = hf_hub_download(repo_id=DATASET_REPO, filename=archive,
-                                repo_type="dataset")
-        with zipfile.ZipFile(local) as zipped:
-            zipped.extractall(DATA_DIR)
-        print(f"  {folder} siap", flush=True)
-else:
-    print("data sintetis dan manual sudah tersedia, tidak perlu mengunduh")
-''')
+    if index == 1:
+        # Sel unduh data harus jalan lebih dulu: sel engine (CELL 3) dan sel data
+        # (CELL 4) langsung berhenti kalau folder sintetis belum ada, dan di Colab
+        # folder itu memang belum ada. Versi sebelumnya menaruh sel ini SETELAH
+        # CELL 4 sehingga Colab gagal sebelum sempat mengunduh apa pun.
+        code(DATASET_DOWNLOAD_CELL)
 
 # =============================================================================
 # 7 - EDA

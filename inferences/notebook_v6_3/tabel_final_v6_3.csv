@@ -1,0 +1,5 @@
+model,split,n,CER,WER,seq_acc
+Pembanding (dari nol),validasi,107,1.0,1.0,0.0
+Utama (PARSeq pra-latih),validasi,107,0.9997329773030708,1.0,0.0
+Pembanding (dari nol),test,156,1.0,1.0,0.0
+Utama (PARSeq pra-latih),test,156,0.9998168498168497,1.0,0.0
