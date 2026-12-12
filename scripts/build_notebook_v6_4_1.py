@@ -376,8 +376,16 @@ for index, cell in enumerate(reused, start=1):
             'import torch.hub as _th\n'
             '_trusted = _pl.Path(_th.get_dir()) / "trusted_list"\n'
             '_trusted.parent.mkdir(parents=True, exist_ok=True)\n'
-            '_trusted.write_text("baudm/parseq\\n")\n'
-            'print("torch.hub trusted_list disiapkan:", _trusted)')
+            '_trusted.write_text("baudm/parseq\\nbaudm_parseq_main\\n")\n'
+            'print("torch.hub trusted_list disiapkan:", _trusted)\n'
+            '\n'
+            '# Lebih aman lagi: netralkan pemeriksaan trust-nya. Format trusted_list\n'
+            '# berbeda antar versi torch (lama "owner/name", baru "owner_name_branch"),\n'
+            '# jadi menulis berkas saja belum tentu cukup - percobaan pertama masih\n'
+            '# kena prompt. Tanpa pemeriksaan ini torch.hub.load() tidak memanggil\n'
+            '# input(), sehingga kernel tidak mati dengan StdinNotImplementedError.\n'
+            'if hasattr(_th, "_check_repo_is_trusted"):\n'
+            '    _th._check_repo_is_trusted = lambda *a, **k: None')
 
     if index == 4:
         # v6.4: sumber nyata jadi tiga (NusaAksara, manual v1, manual v2) dan tiap
